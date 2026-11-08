@@ -52,10 +52,10 @@ function CopyButton({ value }: { value: string }) {
       aria-label={
         copied ? t('campaignDetail.copied') : t('campaignDetail.copy')
       }
-      className="inline-flex items-center gap-1 rounded border border-gray-300 px-2 py-1 text-xs text-gray-500 hover:bg-gray-50"
+      className="inline-flex items-center gap-1 rounded border border-border px-2 py-1 text-xs text-muted-foreground hover:bg-muted"
     >
       {copied ? (
-        <Check size={12} aria-hidden className="text-green-600" />
+        <Check size={12} aria-hidden className="text-success" />
       ) : (
         <Copy size={12} aria-hidden />
       )}
@@ -148,14 +148,14 @@ function CampaignDetailContent() {
       <div className="mx-auto max-w-3xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
         <Link
           href="/campaigns"
-          className="font-medium text-indigo-600 hover:text-indigo-700"
+          className="font-medium text-primary hover:text-primary"
         >
           {t('campaignDetail.back')}
         </Link>
 
         {loading && (
           <div
-            className="py-12 text-center text-gray-500"
+            className="py-12 text-center text-muted-foreground"
             role="status"
             aria-live="polite"
           >
@@ -165,10 +165,10 @@ function CampaignDetailContent() {
 
         {error && (
           <div className="space-y-4 py-12 text-center" role="alert">
-            <h1 className="text-2xl font-bold text-gray-900">
+            <h1 className="text-2xl font-bold text-foreground">
               {t('campaignDetail.notAvailableTitle')}
             </h1>
-            <p className="text-gray-600">{error}</p>
+            <p className="text-muted-foreground">{error}</p>
           </div>
         )}
 
@@ -176,26 +176,26 @@ function CampaignDetailContent() {
           <article className="space-y-8">
             <header className="space-y-3">
               <div className="flex items-start justify-between gap-4">
-                <h1 className="text-3xl font-bold text-gray-900">
+                <h1 className="text-3xl font-bold text-foreground">
                   {campaign.title}
                 </h1>
                 {campaign.is_zakat_eligible && (
-                  <span className="shrink-0 rounded-full bg-green-100 px-3 py-1 text-sm font-medium text-green-800">
+                  <span className="shrink-0 rounded-full bg-success/10 px-3 py-1 text-sm font-medium text-success">
                     {t('campaignDetail.zakatEligible')}
                   </span>
                 )}
               </div>
-              <p className="text-gray-500">
+              <p className="text-muted-foreground">
                 {t('campaignDetail.by')}{' '}
                 <Link
                   href={`/orgs?slug=${encodeURIComponent(campaign.org_slug)}`}
-                  className="text-indigo-600 hover:underline"
+                  className="text-primary hover:underline"
                 >
                   {campaign.org_name}
                 </Link>
               </p>
               {campaign.address && (
-                <p className="flex items-center gap-1.5 text-sm text-gray-500">
+                <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
                   <MapPin className="h-4 w-4" aria-hidden="true" />
                   <span>
                     <span className="sr-only">
@@ -208,7 +208,7 @@ function CampaignDetailContent() {
               {canEditCampaign && (
                 <Link
                   href={`/dashboard/campaigns/edit?id=${campaign.id}`}
-                  className="inline-block rounded-md bg-gray-100 px-3 py-1 text-sm font-medium text-gray-700 hover:bg-gray-200"
+                  className="inline-block rounded-md bg-muted px-3 py-1 text-sm font-medium text-foreground hover:bg-muted"
                 >
                   {t('campaignDetail.editCampaign')}
                 </Link>
@@ -235,20 +235,20 @@ function CampaignDetailContent() {
             <button
               type="button"
               onClick={() => setShowAbuseDialog(true)}
-              className="text-xs text-gray-500 hover:text-gray-700 hover:underline"
+              className="text-xs text-muted-foreground hover:text-foreground hover:underline"
             >
               {t('campaignReport.cta')}
             </button>
 
             {campaign.description && (
-              <p className="whitespace-pre-line leading-relaxed text-gray-700">
+              <p className="whitespace-pre-line leading-relaxed text-foreground">
                 {campaign.description}
               </p>
             )}
 
             {campaign.goal_amount != null && (
               <div className="space-y-1">
-                <div className="flex items-center justify-between text-sm text-gray-600">
+                <div className="flex items-center justify-between text-sm text-muted-foreground">
                   <span>
                     {t('campaignCard.raised', {
                       amount: (campaign.raised_amount ?? 0).toLocaleString(),
@@ -263,15 +263,15 @@ function CampaignDetailContent() {
                     })}
                   </span>
                 </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-gray-200">
+                <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
                   <div className="flex h-full">
                     <div
-                      className="h-full bg-indigo-600"
+                      className="h-full bg-primary"
                       style={{ width: `${pct}%` }}
                     />
                     {pending > 0 && (
                       <div
-                        className="h-full bg-indigo-300"
+                        className="h-full bg-primary/40"
                         style={{ width: `${pendingPct}%` }}
                         title={t('campaignDetail.pendingLegend', {
                           amount: pending.toLocaleString(),
@@ -282,10 +282,10 @@ function CampaignDetailContent() {
                   </div>
                 </div>
                 {pending > 0 && (
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
                     <span className="flex items-center gap-1.5">
                       <span
-                        className="h-2 w-2 rounded-full bg-indigo-600"
+                        className="h-2 w-2 rounded-full bg-primary"
                         aria-hidden="true"
                       />
                       {t('campaignDetail.confirmedLegend', {
@@ -295,7 +295,7 @@ function CampaignDetailContent() {
                     </span>
                     <span className="flex items-center gap-1.5">
                       <span
-                        className="h-2 w-2 rounded-full bg-indigo-300"
+                        className="h-2 w-2 rounded-full bg-primary/40"
                         aria-hidden="true"
                       />
                       {t('campaignDetail.pendingLegend', {
@@ -308,16 +308,16 @@ function CampaignDetailContent() {
               </div>
             )}
 
-            <div className="flex flex-wrap gap-4 text-sm text-gray-600">
+            <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
               {campaign.start_date && (
-                <span className="rounded-md bg-gray-100 px-3 py-1">
+                <span className="rounded-md bg-muted px-3 py-1">
                   {t('campaignDetail.starts', {
                     date: new Date(campaign.start_date).toLocaleDateString(),
                   })}
                 </span>
               )}
               {campaign.end_date && (
-                <span className="rounded-md bg-gray-100 px-3 py-1">
+                <span className="rounded-md bg-muted px-3 py-1">
                   {t('campaignDetail.ends', {
                     date: new Date(campaign.end_date).toLocaleDateString(),
                   })}
@@ -330,7 +330,7 @@ function CampaignDetailContent() {
                 {campaign.tags.map(tag => (
                   <span
                     key={tag.id}
-                    className="rounded-full bg-indigo-50 px-3 py-1 text-sm text-indigo-700"
+                    className="rounded-full bg-primary/10 px-3 py-1 text-sm text-primary"
                   >
                     {tag.label}
                   </span>
@@ -338,44 +338,44 @@ function CampaignDetailContent() {
               </div>
             )}
 
-            <section className="space-y-4 rounded-lg bg-white p-6 shadow">
+            <section className="space-y-4 rounded-lg bg-card p-6 shadow">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="text-xl font-semibold text-gray-900">
+                <h2 className="text-xl font-semibold text-foreground">
                   {t('campaignDetail.donateTitle')}
                 </h2>
                 <button
                   type="button"
                   onClick={() => setShowReportDialog(true)}
-                  className="rounded-md border border-indigo-600 px-4 py-2 text-sm font-medium text-indigo-600 hover:bg-indigo-50"
+                  className="rounded-md border border-primary px-4 py-2 text-sm font-medium text-primary hover:bg-primary/10"
                 >
                   {t('donationReport.cta')}
                 </button>
               </div>
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-muted-foreground">
                 {t('campaignDetail.donateNote')}
               </p>
               <DonationMethods info={campaign.donation_methods} />
               {raised > 0 && (
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-muted-foreground">
                   {t('campaignDetail.raisedNote')}
                 </p>
               )}
               {confirmedReports.length > 0 && (
                 <div className="space-y-2 border-t pt-4">
-                  <h3 className="text-sm font-semibold text-gray-900">
+                  <h3 className="text-sm font-semibold text-foreground">
                     {t('donationReport.confirmedHeading')}
                   </h3>
                   <ul className="space-y-1">
                     {confirmedReports.map(r => (
                       <li
                         key={r.id}
-                        className="flex flex-wrap items-center justify-between gap-2 text-sm text-gray-600"
+                        className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground"
                       >
                         <span>
                           {r.currency} {r.amount.toLocaleString()} · {r.method}
                           {r.donor_name ? ` · ${r.donor_name}` : ''}
                         </span>
-                        <span className="text-xs text-gray-400">
+                        <span className="text-xs text-muted-foreground">
                           {new Date(r.created_at).toLocaleDateString()}
                         </span>
                       </li>
@@ -426,9 +426,9 @@ function MethodRow({
     // Stack label/value on phones — long account numbers + holder names
     // must wrap freely (overflow-wrap) instead of fighting for one row.
     <div className="flex flex-col gap-1.5 border-b pb-2 last:border-b-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
-      <span className="shrink-0 text-gray-500">{label}</span>
+      <span className="shrink-0 text-muted-foreground">{label}</span>
       <span className="flex flex-wrap items-center gap-2 sm:justify-end sm:text-right">
-        <span className="min-w-0 font-medium text-gray-900 [overflow-wrap:anywhere]">
+        <span className="min-w-0 font-medium text-foreground [overflow-wrap:anywhere]">
           {value}
         </span>
         {copyValue && <CopyButton value={copyValue} />}
@@ -453,13 +453,15 @@ function DonationMethods({
     !!info?.instructions
 
   if (!hasAny) {
-    return <p className="text-gray-500">{t('campaignDetail.noMethods')}</p>
+    return (
+      <p className="text-muted-foreground">{t('campaignDetail.noMethods')}</p>
+    )
   }
 
   return (
     <div className="space-y-4">
       {info?.is_preferred && (
-        <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-xs font-medium text-indigo-800">
+        <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
           {t('campaignDetail.preferred')}
         </span>
       )}
@@ -468,7 +470,7 @@ function DonationMethods({
           href={info.donation_url}
           target="_blank"
           rel="noreferrer"
-          className="inline-block rounded-md bg-indigo-600 px-6 py-3 font-medium text-white hover:bg-indigo-700"
+          className="inline-block rounded-md bg-primary px-6 py-3 font-medium text-white hover:bg-primary/90"
         >
           {t('campaignDetail.donateVia', {
             host: donationUrlLabel(info.donation_url),
@@ -477,7 +479,7 @@ function DonationMethods({
       )}
       {mobile.length > 0 && (
         <div className="space-y-3 rounded-md border p-4">
-          <h3 className="text-sm font-semibold text-gray-900">
+          <h3 className="text-sm font-semibold text-foreground">
             {t('campaignDetail.mobileTitle')}
           </h3>
           {mobile.map(ch => (
@@ -496,7 +498,7 @@ function DonationMethods({
         <div className="space-y-3 rounded-md border p-4">
           {/* Bank details render as one grouped block — an account is
               name+number+routing+branch together, not loose columns. */}
-          <h3 className="text-sm font-semibold text-gray-900">
+          <h3 className="text-sm font-semibold text-foreground">
             {t('campaignDetail.bankTitle')}
           </h3>
           {bank.bank_name && (
@@ -534,7 +536,7 @@ function DonationMethods({
         </div>
       )}
       {info?.instructions && (
-        <p className="text-sm text-gray-600">{info.instructions}</p>
+        <p className="text-sm text-muted-foreground">{info.instructions}</p>
       )}
       {info?.qr_image_url && (
         // eslint-disable-next-line @next/next/no-img-element
@@ -556,7 +558,7 @@ export default function CampaignDetailPage() {
       fallback={
         <AppLayout>
           <div
-            className="py-12 text-center text-gray-500"
+            className="py-12 text-center text-muted-foreground"
             role="status"
             aria-live="polite"
           >

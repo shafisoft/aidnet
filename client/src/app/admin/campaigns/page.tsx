@@ -35,7 +35,7 @@ function AdminCampaignsContent() {
   if (adminLoading) {
     return (
       <ConsoleShell variant="admin">
-        <div className="py-12 text-center text-gray-500">
+        <div className="py-12 text-center text-muted-foreground">
           {t('admin.checkingPermissions')}
         </div>
       </ConsoleShell>
@@ -46,11 +46,13 @@ function AdminCampaignsContent() {
     return (
       <ConsoleShell variant="admin">
         <div className="mx-auto max-w-3xl space-y-4 px-4 py-12 text-center">
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="text-2xl font-bold text-foreground">
             {t('errors.accessDenied')}
           </h1>
-          <p className="text-gray-600">{t('errors.systemAdminRequired')}</p>
-          <Link href="/" className="text-indigo-600 hover:underline">
+          <p className="text-muted-foreground">
+            {t('errors.systemAdminRequired')}
+          </p>
+          <Link href="/" className="text-primary hover:underline">
             {t('common.goHome')}
           </Link>
         </div>
@@ -103,17 +105,19 @@ function AdminCampaignsContent() {
     <ConsoleShell variant="admin">
       <div className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          <h1 className="text-3xl font-bold text-gray-900">
+          <h1 className="text-3xl font-bold text-foreground">
             {t('admin.queueTitle')}
           </h1>
         </div>
 
         {loading && (
-          <div className="py-8 text-gray-500">{t('admin.loadingPending')}</div>
+          <div className="py-8 text-muted-foreground">
+            {t('admin.loadingPending')}
+          </div>
         )}
-        {error && <div className="py-8 text-red-600">{error}</div>}
+        {error && <div className="py-8 text-destructive">{error}</div>}
         {feedback && (
-          <div className="rounded-md bg-blue-50 p-3 text-blue-800">
+          <div className="rounded-md bg-primary/10 p-3 text-primary">
             {feedback}
           </div>
         )}
@@ -121,7 +125,7 @@ function AdminCampaignsContent() {
         {!loading && !selected && (
           <div className="space-y-3">
             {pending.length === 0 ? (
-              <div className="rounded-lg bg-white p-8 text-center text-gray-500 shadow">
+              <div className="rounded-lg bg-card p-8 text-center text-muted-foreground shadow">
                 {t('admin.noPending')}
               </div>
             ) : (
@@ -129,14 +133,18 @@ function AdminCampaignsContent() {
                 <Link
                   key={c.id}
                   href={`/admin/campaigns?slug=${encodeURIComponent(c.slug)}`}
-                  className="block rounded-lg bg-white p-4 shadow hover:shadow-md"
+                  className="block rounded-lg bg-card p-4 shadow hover:shadow-md"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-medium text-gray-900">{c.title}</span>
-                    <span className="text-sm text-gray-500">/{c.slug}</span>
+                    <span className="font-medium text-foreground">
+                      {c.title}
+                    </span>
+                    <span className="text-sm text-muted-foreground">
+                      /{c.slug}
+                    </span>
                   </div>
                   {c.is_zakat_eligible && (
-                    <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-800">
+                    <span className="rounded-full bg-success/10 px-2 py-0.5 text-xs text-success">
                       {t('campaignCard.zakatBadge')}
                     </span>
                   )}
@@ -150,27 +158,29 @@ function AdminCampaignsContent() {
             queue, so they surface here once live. */}
         {!loading && !selected && personal.length > 0 && (
           <section className="space-y-3">
-            <h2 className="text-lg font-semibold text-gray-900">
+            <h2 className="text-lg font-semibold text-foreground">
               {t('admin.personalTitle')}
             </h2>
             {personal.map(c => (
               <div
                 key={c.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-white p-4 shadow"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-card p-4 shadow"
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-medium text-gray-900">{c.title}</span>
+                    <span className="font-medium text-foreground">
+                      {c.title}
+                    </span>
                     <StatusChip status={c.status} />
                   </div>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-muted-foreground">
                     /{c.slug} · {c.org_name}
                   </p>
                 </div>
                 <div className="flex flex-none items-center gap-3">
                   <Link
                     href={`/campaigns/detail/?slug=${encodeURIComponent(c.slug)}`}
-                    className="text-sm text-indigo-600 hover:underline"
+                    className="text-sm text-primary hover:underline"
                   >
                     {t('admin.viewPublic')}
                   </Link>
@@ -179,7 +189,7 @@ function AdminCampaignsContent() {
                       type="button"
                       disabled={actionLoading}
                       onClick={() => handleTakeDown(c.title, c.id)}
-                      className="rounded-md border border-red-300 px-3 py-1.5 text-sm font-medium text-red-600 hover:bg-red-50 disabled:opacity-50"
+                      className="rounded-md border border-destructive/40 px-3 py-1.5 text-sm font-medium text-destructive hover:bg-destructive/10 disabled:opacity-50"
                     >
                       {t('admin.takeDown')}
                     </button>
@@ -193,32 +203,32 @@ function AdminCampaignsContent() {
         {/* The public's fraud flags — resolve after reviewing the campaign. */}
         {!loading && !selected && abuseReports.length > 0 && (
           <section className="space-y-3">
-            <h2 className="text-lg font-semibold text-gray-900">
+            <h2 className="text-lg font-semibold text-foreground">
               {t('admin.abuseTitle')}
             </h2>
             {abuseReports.map(r => (
               <div
                 key={r.id}
-                className={`flex flex-wrap items-start justify-between gap-3 rounded-lg p-4 shadow ${r.resolved_at ? 'bg-gray-50 opacity-70' : 'bg-white'}`}
+                className={`flex flex-wrap items-start justify-between gap-3 rounded-lg p-4 shadow ${r.resolved_at ? 'bg-muted opacity-70' : 'bg-card'}`}
               >
                 <div className="min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700">
+                    <span className="rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive">
                       {t(`admin.abuseReason.${r.reason}`)}
                     </span>
                     <Link
                       href={`/campaigns/detail/?slug=${encodeURIComponent(r.campaign_slug)}`}
-                      className="font-medium text-indigo-600 hover:underline"
+                      className="font-medium text-primary hover:underline"
                     >
                       {r.campaign_title}
                     </Link>
                   </div>
                   {r.details && (
-                    <p className="whitespace-pre-line text-sm text-gray-600">
+                    <p className="whitespace-pre-line text-sm text-muted-foreground">
                       {r.details}
                     </p>
                   )}
-                  <p className="text-xs text-gray-400">
+                  <p className="text-xs text-muted-foreground">
                     {new Date(r.created_at).toLocaleString()}
                     {r.contact ? ` · ${r.contact}` : ''}
                   </p>
@@ -228,7 +238,7 @@ function AdminCampaignsContent() {
                     type="button"
                     disabled={actionLoading}
                     onClick={() => handleResolveReport(r.id)}
-                    className="flex-none rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+                    className="flex-none rounded-md border border-border px-3 py-1.5 text-sm font-medium text-foreground hover:bg-muted disabled:opacity-50"
                   >
                     {t('admin.resolve')}
                   </button>
@@ -239,27 +249,27 @@ function AdminCampaignsContent() {
         )}
 
         {selected && (
-          <div className="space-y-4 rounded-lg bg-white p-6 shadow">
+          <div className="space-y-4 rounded-lg bg-card p-6 shadow">
             <div className="flex items-center justify-between">
-              <h2 className="text-2xl font-bold text-gray-900">
+              <h2 className="text-2xl font-bold text-foreground">
                 {selected.title}
               </h2>
               <Link
                 href="/admin/campaigns"
-                className="text-sm text-indigo-600 hover:underline"
+                className="text-sm text-primary hover:underline"
               >
                 {t('admin.backToQueue')}
               </Link>
             </div>
-            <p className="text-sm text-gray-500">/{selected.slug}</p>
+            <p className="text-sm text-muted-foreground">/{selected.slug}</p>
             {selected.description && (
-              <p className="whitespace-pre-line text-gray-700">
+              <p className="whitespace-pre-line text-foreground">
                 {selected.description}
               </p>
             )}
-            <div className="flex flex-wrap gap-3 text-sm text-gray-600">
+            <div className="flex flex-wrap gap-3 text-sm text-muted-foreground">
               {selected.goal_amount != null && (
-                <span className="rounded-md bg-gray-100 px-3 py-1">
+                <span className="rounded-md bg-muted px-3 py-1">
                   {t('campaignDetail.goal', {
                     amount: selected.goal_amount.toLocaleString(),
                     currency: selected.currency,
@@ -267,7 +277,7 @@ function AdminCampaignsContent() {
                 </span>
               )}
               {selected.is_zakat_eligible && (
-                <span className="rounded-md bg-green-100 px-3 py-1 text-green-800">
+                <span className="rounded-md bg-success/10 px-3 py-1 text-success">
                   {t('campaignCard.zakatBadge')}
                 </span>
               )}
@@ -276,11 +286,11 @@ function AdminCampaignsContent() {
             <BeneficiaryPanel campaignId={selected.id} />
 
             <label className="block space-y-1">
-              <span className="text-sm font-medium text-gray-700">
+              <span className="text-sm font-medium text-foreground">
                 {t('admin.verificationNotes')}
               </span>
               <textarea
-                className="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-md border border-border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-ring"
                 rows={3}
                 value={notes}
                 onChange={e => setNotes(e.target.value)}
@@ -292,14 +302,14 @@ function AdminCampaignsContent() {
               <button
                 disabled={actionLoading}
                 onClick={() => handleVerify(selected.id)}
-                className="rounded-md bg-green-600 px-5 py-2 text-white hover:bg-green-700 disabled:opacity-50"
+                className="rounded-md bg-success px-5 py-2 text-white hover:bg-success/90 disabled:opacity-50"
               >
                 {t('admin.verifyPublish')}
               </button>
               <button
                 disabled={actionLoading}
                 onClick={() => handleReject(selected.id)}
-                className="rounded-md bg-red-600 px-5 py-2 text-white hover:bg-red-700 disabled:opacity-50"
+                className="rounded-md bg-destructive px-5 py-2 text-white hover:bg-destructive/90 disabled:opacity-50"
               >
                 {t('admin.reject')}
               </button>
@@ -314,11 +324,11 @@ function AdminCampaignsContent() {
 function StatusChip({ status }: { status: string }) {
   const { t } = useTranslation()
   const map: Record<string, string> = {
-    draft: 'bg-gray-100 text-gray-600',
-    pending_review: 'bg-amber-100 text-amber-700',
-    live: 'bg-green-100 text-green-700',
-    rejected: 'bg-red-100 text-red-700',
-    closed: 'bg-gray-100 text-gray-600',
+    draft: 'bg-muted text-muted-foreground',
+    pending_review: 'bg-warning/10 text-warning',
+    live: 'bg-success/10 text-success',
+    rejected: 'bg-destructive/10 text-destructive',
+    closed: 'bg-muted text-muted-foreground',
   }
   return (
     <span
@@ -353,14 +363,18 @@ function BeneficiaryPanel({ campaignId }: { campaignId: string }) {
 
   if (loading) {
     return (
-      <p className="text-sm text-gray-500" role="status">
+      <p className="text-sm text-muted-foreground" role="status">
         {t('common.loading')}
       </p>
     )
   }
 
   if (!ben) {
-    return <p className="text-sm text-gray-500">{t('admin.beneficiaryNone')}</p>
+    return (
+      <p className="text-sm text-muted-foreground">
+        {t('admin.beneficiaryNone')}
+      </p>
+    )
   }
 
   const rows: Array<[string, string | null]> = [
@@ -372,16 +386,16 @@ function BeneficiaryPanel({ campaignId }: { campaignId: string }) {
   ]
 
   return (
-    <dl className="space-y-1 rounded-md border border-amber-200 bg-amber-50 p-4 text-sm">
-      <dt className="font-medium text-gray-700">
+    <dl className="space-y-1 rounded-md border border-warning/30 bg-warning/10 p-4 text-sm">
+      <dt className="font-medium text-foreground">
         {t('admin.beneficiaryTitle')}
       </dt>
       {rows
         .filter(([, value]) => value)
         .map(([label, value]) => (
           <div key={label} className="flex gap-2">
-            <dt className="text-gray-500">{label}:</dt>
-            <dd className="break-all font-medium text-gray-900">{value}</dd>
+            <dt className="text-muted-foreground">{label}:</dt>
+            <dd className="break-all font-medium text-foreground">{value}</dd>
           </div>
         ))}
     </dl>
@@ -394,7 +408,7 @@ export default function AdminCampaignsPage() {
     <Suspense
       fallback={
         <ConsoleShell variant="admin">
-          <div className="py-12 text-center text-gray-500">
+          <div className="py-12 text-center text-muted-foreground">
             {t('common.loading')}
           </div>
         </ConsoleShell>

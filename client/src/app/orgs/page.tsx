@@ -32,34 +32,34 @@ function OrgCampaignsPanel({
   return (
     <div className="space-y-6">
       {!loading && !error && campaigns.length > 0 && (
-        <dl className="grid grid-cols-1 gap-4 rounded-lg bg-white p-6 shadow sm:grid-cols-3">
+        <dl className="grid grid-cols-1 gap-4 rounded-lg bg-card p-6 shadow sm:grid-cols-3">
           <div className="text-center">
-            <dd className="text-2xl font-bold text-gray-900">
+            <dd className="text-2xl font-bold text-foreground">
               {campaigns.length}
             </dd>
-            <dt className="text-sm text-gray-500">
+            <dt className="text-sm text-muted-foreground">
               {t('orgPublic.statCampaigns')}
             </dt>
           </div>
           <div className="text-center">
-            <dd className="text-2xl font-bold text-gray-900">
+            <dd className="text-2xl font-bold text-foreground">
               {t('orgPublic.statMoney', {
                 amount: totalRaised.toLocaleString(),
                 currency,
               })}
             </dd>
-            <dt className="text-sm text-gray-500">
+            <dt className="text-sm text-muted-foreground">
               {t('orgPublic.statRaisedLabel')}
             </dt>
           </div>
           <div className="text-center">
-            <dd className="text-2xl font-bold text-gray-900">
+            <dd className="text-2xl font-bold text-foreground">
               {t('orgPublic.statMoney', {
                 amount: totalGoal.toLocaleString(),
                 currency,
               })}
             </dd>
-            <dt className="text-sm text-gray-500">
+            <dt className="text-sm text-muted-foreground">
               {t('orgPublic.statGoalLabel')}
             </dt>
           </div>
@@ -68,31 +68,31 @@ function OrgCampaignsPanel({
 
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-gray-900">
+          <h2 className="text-lg font-semibold text-foreground">
             {t('orgPublic.campaignsBy', { name: orgName })}
           </h2>
           <Link
             href={`/campaigns?org=${encodeURIComponent(orgId)}`}
-            className="text-sm font-medium text-indigo-600 hover:text-indigo-700"
+            className="text-sm font-medium text-primary hover:text-primary"
           >
             {t('orgPublic.seeAll')}
           </Link>
         </div>
 
         {loading && (
-          <div className="py-6 text-center text-gray-500">
+          <div className="py-6 text-center text-muted-foreground">
             {t('campaigns.loading')}
           </div>
         )}
 
         {error && (
-          <div className="py-6 text-center text-red-600" role="alert">
+          <div className="py-6 text-center text-destructive" role="alert">
             {t('campaigns.error')}
           </div>
         )}
 
         {!loading && !error && campaigns.length === 0 && (
-          <p className="text-gray-500">{t('orgPublic.noCampaigns')}</p>
+          <p className="text-muted-foreground">{t('orgPublic.noCampaigns')}</p>
         )}
 
         {!loading && !error && campaigns.length > 0 && (
@@ -133,17 +133,19 @@ function PublicOrgContent({ slug }: { slug: string }) {
       <div className="mx-auto max-w-5xl space-y-8">
         {loading && (
           <div className="py-12 text-center" role="status" aria-live="polite">
-            <div className="text-gray-500">{t('orgPublic.loading')}</div>
+            <div className="text-muted-foreground">
+              {t('orgPublic.loading')}
+            </div>
           </div>
         )}
 
         {error && (
           <div className="space-y-4 py-12 text-center" role="alert">
-            <h1 className="text-2xl font-bold text-gray-900">
+            <h1 className="text-2xl font-bold text-foreground">
               {t('orgPublic.notFoundTitle')}
             </h1>
-            <p className="text-gray-600">{t('orgPublic.loadFailed')}</p>
-            <Link href="/" className="text-indigo-600 hover:underline">
+            <p className="text-muted-foreground">{t('orgPublic.loadFailed')}</p>
+            <Link href="/" className="text-primary hover:underline">
               {t('common.goHome')}
             </Link>
           </div>
@@ -160,17 +162,17 @@ function PublicOrgContent({ slug }: { slug: string }) {
                   className="mx-auto h-20 w-20 rounded-full object-cover"
                 />
               ) : (
-                <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-indigo-100 text-2xl font-bold text-indigo-700">
+                <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 text-2xl font-bold text-primary">
                   {initials}
                 </div>
               )}
-              <h1 className="text-3xl font-bold text-gray-900">{org.name}</h1>
+              <h1 className="text-3xl font-bold text-foreground">{org.name}</h1>
               {org.description && (
-                <p className="mx-auto max-w-2xl text-lg text-gray-600">
+                <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
                   {org.description}
                 </p>
               )}
-              <p className="text-sm text-gray-400">
+              <p className="text-sm text-muted-foreground">
                 {t('orgPublic.created', { date: createdAt })}
               </p>
             </div>
@@ -193,28 +195,30 @@ function OrgDirectory() {
     <AppLayout>
       <div className="mx-auto max-w-5xl space-y-8">
         <header className="space-y-2 text-center">
-          <h1 className="text-3xl font-bold text-gray-900">
+          <h1 className="text-3xl font-bold text-foreground">
             {t('orgDirectory.title')}
           </h1>
-          <p className="mx-auto max-w-xl text-gray-600">
+          <p className="mx-auto max-w-xl text-muted-foreground">
             {t('orgDirectory.subtitle')}
           </p>
         </header>
 
         {loading && (
           <div className="py-12 text-center" role="status" aria-live="polite">
-            <div className="text-gray-500">{t('common.loading')}</div>
+            <div className="text-muted-foreground">{t('common.loading')}</div>
           </div>
         )}
 
         {error && (
           <div className="py-12 text-center" role="alert">
-            <div className="text-red-600">{t('orgDirectory.loadFailed')}</div>
+            <div className="text-destructive">
+              {t('orgDirectory.loadFailed')}
+            </div>
           </div>
         )}
 
         {!loading && !error && orgs.length === 0 && (
-          <p className="py-12 text-center text-gray-500">
+          <p className="py-12 text-center text-muted-foreground">
             {t('orgDirectory.empty')}
           </p>
         )}
@@ -225,17 +229,17 @@ function OrgDirectory() {
               <Link
                 key={org.id}
                 href={`/orgs?slug=${encodeURIComponent(org.slug)}`}
-                className="flex flex-col rounded-lg bg-white p-6 shadow transition-shadow hover:shadow-md"
+                className="flex flex-col rounded-lg bg-card p-6 shadow transition-shadow hover:shadow-md"
               >
-                <h2 className="text-lg font-semibold text-gray-900">
+                <h2 className="text-lg font-semibold text-foreground">
                   {org.name}
                 </h2>
                 {org.description && (
-                  <p className="mt-1 line-clamp-3 text-sm text-gray-600">
+                  <p className="mt-1 line-clamp-3 text-sm text-muted-foreground">
                     {org.description}
                   </p>
                 )}
-                <span className="mt-4 text-sm font-medium text-indigo-600">
+                <span className="mt-4 text-sm font-medium text-primary">
                   {t('orgDirectory.viewOrg')}
                 </span>
               </Link>
@@ -275,7 +279,7 @@ export default function OrgsPage() {
       fallback={
         <AppLayout>
           <div className="py-12 text-center">
-            <div className="text-gray-500">{t('common.loading')}</div>
+            <div className="text-muted-foreground">{t('common.loading')}</div>
           </div>
         </AppLayout>
       }

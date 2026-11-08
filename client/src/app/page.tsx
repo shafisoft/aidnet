@@ -18,7 +18,7 @@ function LandingCampaigns() {
   if (loading) {
     return (
       <div
-        className="py-8 text-center text-gray-500"
+        className="py-8 text-center text-muted-foreground"
         role="status"
         aria-live="polite"
       >
@@ -51,19 +51,19 @@ function HowGivingWorks() {
 
   return (
     <section className="mt-20">
-      <h2 className="text-center text-2xl font-bold text-gray-900">
+      <h2 className="text-center text-2xl font-bold text-foreground">
         {t('home.howTitle')}
       </h2>
       <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
         {steps.map((step, index) => (
           <div key={step.title} className="text-center">
-            <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-indigo-600 text-lg font-bold text-white">
+            <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-primary text-lg font-bold text-white">
               {index + 1}
             </div>
-            <h3 className="mt-4 text-lg font-semibold text-gray-900">
+            <h3 className="mt-4 text-lg font-semibold text-foreground">
               {step.title}
             </h3>
-            <p className="mt-2 text-gray-600">{step.body}</p>
+            <p className="mt-2 text-muted-foreground">{step.body}</p>
           </div>
         ))}
       </div>
@@ -81,18 +81,18 @@ function ForOrganizations() {
   ]
 
   return (
-    <section className="mt-20 rounded-lg bg-white p-8 shadow sm:p-10">
+    <section className="mt-20 rounded-lg bg-card p-8 shadow sm:p-10">
       <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">
+          <h2 className="text-2xl font-bold text-foreground">
             {t('home.orgsTitle')}
           </h2>
-          <p className="mt-3 leading-relaxed text-gray-600">
+          <p className="mt-3 leading-relaxed text-muted-foreground">
             {t('home.orgsBody')}
           </p>
           <Link
             href="/org/request"
-            className="mt-6 inline-block rounded-md bg-indigo-600 px-6 py-3 text-base font-medium text-white hover:bg-indigo-700"
+            className="mt-6 inline-block rounded-md bg-primary px-6 py-3 text-base font-medium text-white hover:bg-primary/90"
           >
             {t('home.orgsCta')}
           </Link>
@@ -101,7 +101,7 @@ function ForOrganizations() {
           {points.map(point => (
             <li key={point} className="flex items-start gap-3">
               <svg
-                className="mt-1 h-5 w-5 flex-none text-green-600"
+                className="mt-1 h-5 w-5 flex-none text-success"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -114,7 +114,7 @@ function ForOrganizations() {
                   d="M5 13l4 4L19 7"
                 />
               </svg>
-              <span className="text-gray-600">{point}</span>
+              <span className="text-muted-foreground">{point}</span>
             </li>
           ))}
         </ul>
@@ -136,35 +136,35 @@ export default function HomePage() {
         aria-live="polite"
       >
         <div className="text-center">
-          <div className="mx-auto h-12 w-12 animate-spin rounded-full border-b-2 border-gray-900"></div>
-          <p className="mt-4 text-gray-600">{t('common.loading')}</p>
+          <div className="mx-auto h-12 w-12 animate-spin rounded-full border-b-2 border-foreground"></div>
+          <p className="mt-4 text-muted-foreground">{t('common.loading')}</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+    <div className="min-h-screen bg-gradient-to-br from-primary/5 to-primary/10">
       <Nav />
 
       <main className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="text-center">
-          <h1 className="text-4xl font-extrabold text-gray-900 sm:text-5xl sm:tracking-tight lg:text-6xl">
+          <h1 className="text-4xl font-extrabold text-foreground sm:text-5xl sm:tracking-tight lg:text-6xl">
             {t('home.welcome')}
           </h1>
-          <p className="mx-auto mt-5 max-w-md text-xl text-gray-500">
+          <p className="mx-auto mt-5 max-w-md text-xl text-muted-foreground">
             {t('home.tagline')}
           </p>
 
           <div className="mt-10">
             {user ? (
               <div className="space-y-4">
-                <p className="text-lg text-gray-600">
+                <p className="text-lg text-muted-foreground">
                   {t('home.welcomeBack', { email: user.email })}
                 </p>
                 <Link
                   href="/dashboard"
-                  className="inline-block rounded-md bg-indigo-600 px-8 py-3 text-base font-medium text-white hover:bg-indigo-700"
+                  className="inline-block rounded-md bg-primary px-8 py-3 text-base font-medium text-white hover:bg-primary/90"
                 >
                   {t('home.goToDashboard')}
                 </Link>
@@ -194,12 +194,12 @@ export default function HomePage() {
 
         <section className="mt-20">
           <div className="mb-6 flex items-center justify-between">
-            <h2 className="text-2xl font-bold text-gray-900">
+            <h2 className="text-2xl font-bold text-foreground">
               {t('home.latestCampaigns')}
             </h2>
             <Link
               href="/campaigns"
-              className="font-medium text-indigo-600 hover:text-indigo-700"
+              className="font-medium text-primary hover:text-primary"
             >
               {t('home.seeMore')}
             </Link>
@@ -209,8 +209,8 @@ export default function HomePage() {
         </section>
 
         <div className="mt-20 grid grid-cols-1 gap-8 md:grid-cols-3">
-          <div className="rounded-lg bg-white p-6 shadow">
-            <div className="mb-4 text-indigo-600">
+          <div className="rounded-lg bg-card p-6 shadow">
+            <div className="mb-4 text-primary">
               <svg
                 className="h-8 w-8"
                 fill="none"
@@ -225,14 +225,14 @@ export default function HomePage() {
                 />
               </svg>
             </div>
-            <h3 className="mb-2 text-lg font-semibold text-gray-900">
+            <h3 className="mb-2 text-lg font-semibold text-foreground">
               {t('home.trustedTitle')}
             </h3>
-            <p className="text-gray-600">{t('home.trustedBody')}</p>
+            <p className="text-muted-foreground">{t('home.trustedBody')}</p>
           </div>
 
-          <div className="rounded-lg bg-white p-6 shadow">
-            <div className="mb-4 text-indigo-600">
+          <div className="rounded-lg bg-card p-6 shadow">
+            <div className="mb-4 text-primary">
               <svg
                 className="h-8 w-8"
                 fill="none"
@@ -247,14 +247,14 @@ export default function HomePage() {
                 />
               </svg>
             </div>
-            <h3 className="mb-2 text-lg font-semibold text-gray-900">
+            <h3 className="mb-2 text-lg font-semibold text-foreground">
               {t('home.transparentTitle')}
             </h3>
-            <p className="text-gray-600">{t('home.transparentBody')}</p>
+            <p className="text-muted-foreground">{t('home.transparentBody')}</p>
           </div>
 
-          <div className="rounded-lg bg-white p-6 shadow">
-            <div className="mb-4 text-indigo-600">
+          <div className="rounded-lg bg-card p-6 shadow">
+            <div className="mb-4 text-primary">
               <svg
                 className="h-8 w-8"
                 fill="none"
@@ -269,10 +269,10 @@ export default function HomePage() {
                 />
               </svg>
             </div>
-            <h3 className="mb-2 text-lg font-semibold text-gray-900">
+            <h3 className="mb-2 text-lg font-semibold text-foreground">
               {t('home.easyTitle')}
             </h3>
-            <p className="text-gray-600">{t('home.easyBody')}</p>
+            <p className="text-muted-foreground">{t('home.easyBody')}</p>
           </div>
         </div>
 

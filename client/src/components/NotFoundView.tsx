@@ -13,23 +13,25 @@ export function NotFoundView() {
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
       <div className="py-12 text-center">
-        <p className="text-6xl font-bold text-indigo-600" aria-hidden="true">
+        <p className="text-6xl font-bold text-primary" aria-hidden="true">
           404
         </p>
-        <h1 className="mt-4 text-2xl font-bold text-gray-900">
+        <h1 className="mt-4 text-2xl font-bold text-foreground">
           {t('errors.pageNotFoundTitle')}
         </h1>
-        <p className="mt-2 text-gray-600">{t('errors.pageNotFoundBody')}</p>
+        <p className="mt-2 text-muted-foreground">
+          {t('errors.pageNotFoundBody')}
+        </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/"
-            className="inline-block rounded-md bg-indigo-600 px-6 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
+            className="inline-block rounded-md bg-primary px-6 py-2.5 text-sm font-medium text-white hover:bg-primary/90"
           >
             {t('common.backToHome')}
           </Link>
           <Link
             href="/campaigns"
-            className="inline-block rounded-md border border-indigo-600 px-6 py-2.5 text-sm font-medium text-indigo-600 hover:bg-indigo-50"
+            className="inline-block rounded-md border border-primary px-6 py-2.5 text-sm font-medium text-primary hover:bg-primary/10"
           >
             {t('campaigns.title')}
           </Link>

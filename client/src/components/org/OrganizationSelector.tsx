@@ -20,17 +20,19 @@ export function OrganizationSelector({
   const { t } = useTranslation()
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4">
-      <div className="w-full max-w-2xl space-y-6 rounded-lg bg-white p-8 shadow">
+    <div className="flex min-h-screen items-center justify-center bg-muted p-4">
+      <div className="w-full max-w-2xl space-y-6 rounded-lg bg-card p-8 shadow">
         <h1 className="text-center text-2xl font-bold">
           {t('selector.title')}
         </h1>
         {message && (
-          <div className="rounded-md bg-amber-50 p-4 text-sm text-amber-800">
+          <div className="rounded-md bg-warning/10 p-4 text-sm text-warning">
             {message}
           </div>
         )}
-        <p className="text-center text-gray-600">{t('selector.subtitle')}</p>
+        <p className="text-center text-muted-foreground">
+          {t('selector.subtitle')}
+        </p>
         <div className="grid gap-4 md:grid-cols-2">
           {organizations.map(org => {
             const isSuspended = org.status === 'suspended'
@@ -41,23 +43,23 @@ export function OrganizationSelector({
                 disabled={isSuspended}
                 className={`rounded-lg border p-6 text-left transition-colors ${
                   isSuspended
-                    ? 'cursor-not-allowed border-gray-200 bg-gray-100 opacity-60'
-                    : 'hover:border-blue-500 hover:bg-blue-50'
+                    ? 'cursor-not-allowed border-border bg-muted opacity-60'
+                    : 'hover:border-primary/60 hover:bg-primary/10'
                 }`}
               >
                 <h2 className="text-lg font-semibold">
                   {org.name}{' '}
                   {org.kind === 'personal' && (
-                    <span className="ml-1 rounded bg-indigo-50 px-1.5 py-0.5 align-middle text-xs font-medium text-indigo-700">
+                    <span className="ml-1 rounded bg-primary/10 px-1.5 py-0.5 align-middle text-xs font-medium text-primary">
                       {t('selector.personalBadge')}
                     </span>
                   )}
                 </h2>
-                <p className="mt-1 text-sm text-gray-600">
+                <p className="mt-1 text-sm text-muted-foreground">
                   {org.description ?? t('org.noDescription')}
                 </p>
                 {isSuspended && (
-                  <p className="mt-1 text-xs font-medium text-red-600">
+                  <p className="mt-1 text-xs font-medium text-destructive">
                     {t('status.suspended')}
                   </p>
                 )}

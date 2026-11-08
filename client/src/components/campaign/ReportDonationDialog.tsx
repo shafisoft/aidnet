@@ -80,20 +80,20 @@ export function ReportDonationDialog({
       }}
       tabIndex={-1}
     >
-      <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-lg bg-white p-6 shadow-xl">
+      <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-lg bg-card p-6 shadow-xl">
         {sent ? (
           <div className="space-y-4 text-center">
-            <h2 className="text-xl font-semibold text-gray-900">
+            <h2 className="text-xl font-semibold text-foreground">
               {t('donationReport.successTitle')}
             </h2>
             {/* The donor's one-line status: their money is reported, not yet
                 counted — the org confirms it before it joins the total. */}
             <p>
-              <span className="inline-block rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-800">
+              <span className="inline-block rounded-full bg-warning/10 px-3 py-1 text-xs font-medium text-warning">
                 {t('donationReport.awaitingChip')}
               </span>
             </p>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-muted-foreground">
               {t('donationReport.successBody', {
                 org: orgName,
                 amount: Number(amount).toLocaleString(),
@@ -103,7 +103,7 @@ export function ReportDonationDialog({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-md bg-indigo-600 px-5 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+              className="rounded-md bg-primary px-5 py-2 text-sm font-medium text-white hover:bg-primary/90"
             >
               {t('donationReport.close')}
             </button>
@@ -111,24 +111,24 @@ export function ReportDonationDialog({
         ) : (
           <>
             <div className="mb-4 flex items-start justify-between">
-              <h2 className="text-xl font-semibold text-gray-900">
+              <h2 className="text-xl font-semibold text-foreground">
                 {t('donationReport.dialogTitle')}
               </h2>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label={t('donationReport.close')}
-                className="text-gray-400 hover:text-gray-600"
+                className="text-muted-foreground hover:text-muted-foreground"
               >
                 ✕
               </button>
             </div>
-            <p className="mb-4 text-sm text-gray-600">
+            <p className="mb-4 text-sm text-muted-foreground">
               {t('donationReport.intro', { org: orgName })}
             </p>
 
             {error && (
-              <div className="mb-4 rounded-md bg-red-50 p-3 text-sm text-red-700">
+              <div className="mb-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">
                 {error}
               </div>
             )}
@@ -137,7 +137,7 @@ export function ReportDonationDialog({
               <div>
                 <label
                   htmlFor="report-amount"
-                  className="block text-sm font-medium text-gray-700"
+                  className="block text-sm font-medium text-foreground"
                 >
                   {t('donationReport.amount')}
                 </label>
@@ -149,14 +149,14 @@ export function ReportDonationDialog({
                   required
                   value={amount}
                   onChange={e => setAmount(e.target.value)}
-                  className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="mt-1 block w-full rounded-md border border-border px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-ring"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="report-method"
-                  className="block text-sm font-medium text-gray-700"
+                  className="block text-sm font-medium text-foreground"
                 >
                   {t('donationReport.method')}
                 </label>
@@ -164,7 +164,7 @@ export function ReportDonationDialog({
                   id="report-method"
                   value={method}
                   onChange={e => setMethod(e.target.value)}
-                  className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="mt-1 block w-full rounded-md border border-border px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-ring"
                 >
                   {METHODS.map(m => (
                     <option key={m} value={m}>
@@ -181,7 +181,7 @@ export function ReportDonationDialog({
               <div>
                 <label
                   htmlFor="report-reference"
-                  className="block text-sm font-medium text-gray-700"
+                  className="block text-sm font-medium text-foreground"
                 >
                   {t('donationReport.reference')}
                 </label>
@@ -191,14 +191,14 @@ export function ReportDonationDialog({
                   value={reference}
                   onChange={e => setReference(e.target.value)}
                   placeholder={t('donationReport.referenceHint')}
-                  className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="mt-1 block w-full rounded-md border border-border px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-ring"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="report-name"
-                  className="block text-sm font-medium text-gray-700"
+                  className="block text-sm font-medium text-foreground"
                 >
                   {t('donationReport.yourName')}
                 </label>
@@ -208,14 +208,14 @@ export function ReportDonationDialog({
                   value={donorName}
                   onChange={e => setDonorName(e.target.value)}
                   placeholder={t('donationReport.yourNameHint')}
-                  className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="mt-1 block w-full rounded-md border border-border px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-ring"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="report-message"
-                  className="block text-sm font-medium text-gray-700"
+                  className="block text-sm font-medium text-foreground"
                 >
                   {t('donationReport.message')}
                 </label>
@@ -224,7 +224,7 @@ export function ReportDonationDialog({
                   rows={2}
                   value={message}
                   onChange={e => setMessage(e.target.value)}
-                  className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="mt-1 block w-full rounded-md border border-border px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-ring"
                 />
               </div>
 
@@ -235,19 +235,16 @@ export function ReportDonationDialog({
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="w-full rounded-md bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {submitting
                   ? t('donationReport.submitting')
                   : t('donationReport.submit')}
               </button>
 
-              <p className="text-center text-xs text-gray-500">
+              <p className="text-center text-xs text-muted-foreground">
                 {t('donationReport.noMoneyNote')}{' '}
-                <Link
-                  href="/terms/"
-                  className="text-indigo-600 hover:underline"
-                >
+                <Link href="/terms/" className="text-primary hover:underline">
                   {t('footer.terms')}
                 </Link>
               </p>

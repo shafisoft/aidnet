@@ -33,7 +33,7 @@ export function SettingsTab({ orgId }: { orgId: string }) {
         <div>
           <label
             htmlFor="org-settings-name"
-            className="block text-sm font-medium text-gray-700"
+            className="block text-sm font-medium text-foreground"
           >
             {t('orgSettings.orgName')}
           </label>
@@ -49,7 +49,7 @@ export function SettingsTab({ orgId }: { orgId: string }) {
         <div>
           <label
             htmlFor="org-settings-slug"
-            className="block text-sm font-medium text-gray-700"
+            className="block text-sm font-medium text-foreground"
           >
             {t('orgSettings.slug')}
           </label>
@@ -62,14 +62,14 @@ export function SettingsTab({ orgId }: { orgId: string }) {
             required
             pattern="[a-z0-9-]+"
           />
-          <p className="mt-1 text-xs text-gray-500">
+          <p className="mt-1 text-xs text-muted-foreground">
             {t('orgSettings.slugHelp')}
           </p>
         </div>
         <div>
           <label
             htmlFor="org-settings-description"
-            className="block text-sm font-medium text-gray-700"
+            className="block text-sm font-medium text-foreground"
           >
             {t('common.descriptionLabel')}
           </label>
@@ -85,12 +85,12 @@ export function SettingsTab({ orgId }: { orgId: string }) {
           <button
             type="submit"
             disabled={saving}
-            className="rounded-md bg-blue-600 px-4 py-2 text-white disabled:opacity-50"
+            className="rounded-md bg-primary px-4 py-2 text-white disabled:opacity-50"
           >
             {saving ? t('common.saving') : t('common.saveChanges')}
           </button>
           {saved && (
-            <span className="text-sm text-green-600">{t('common.saved')}</span>
+            <span className="text-sm text-success">{t('common.saved')}</span>
           )}
         </div>
       </form>

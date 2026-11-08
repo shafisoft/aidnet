@@ -26,17 +26,17 @@ export function ProfileComponent({
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">{t('titles.profile')}</h1>
-      <div className="space-y-4 rounded-lg bg-white p-6 shadow">
+      <div className="space-y-4 rounded-lg bg-card p-6 shadow">
         <div>
-          <label className="block text-sm font-medium text-gray-700">
+          <label className="block text-sm font-medium text-foreground">
             {t('common.emailLabel')}
           </label>
-          <p className="mt-1 text-gray-900">{email}</p>
+          <p className="mt-1 text-foreground">{email}</p>
         </div>
         <div>
           <label
             htmlFor="full-name"
-            className="block text-sm font-medium text-gray-700"
+            className="block text-sm font-medium text-foreground"
           >
             {t('auth.fullName')}
           </label>
@@ -45,29 +45,31 @@ export function ProfileComponent({
             type="text"
             value={fullName}
             onChange={e => setFullName(e.target.value)}
-            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2"
+            className="mt-1 block w-full rounded-md border border-border px-3 py-2"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700">
+          <label className="block text-sm font-medium text-foreground">
             {t('profile.organization')}
           </label>
-          <p className="mt-1 text-gray-900">{orgName ?? t('profile.noOrg')}</p>
+          <p className="mt-1 text-foreground">
+            {orgName ?? t('profile.noOrg')}
+          </p>
         </div>
         <button
           onClick={save}
           disabled={saving}
-          className="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 disabled:opacity-50"
+          className="rounded-md bg-primary px-4 py-2 text-white hover:bg-primary/90 disabled:opacity-50"
         >
           {saving ? t('common.saving') : t('common.saveChanges')}
         </button>
         {saved && (
-          <p className="text-sm text-green-600" role="status">
+          <p className="text-sm text-success" role="status">
             {t('profile.saved')}
           </p>
         )}
         {saveError && (
-          <p className="text-sm text-red-600" role="alert">
+          <p className="text-sm text-destructive" role="alert">
             {saveError}
           </p>
         )}

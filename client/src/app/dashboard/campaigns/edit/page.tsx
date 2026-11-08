@@ -56,24 +56,26 @@ function EditCampaignContent() {
       <OrgGate>
         <div className="mx-auto max-w-3xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
-            <h1 className="text-3xl font-bold text-gray-900">
+            <h1 className="text-3xl font-bold text-foreground">
               {t('campaignEdit.title')}
             </h1>
             <Link
               href="/dashboard/campaigns"
-              className="text-indigo-600 hover:underline"
+              className="text-primary hover:underline"
             >
               {t('common.back')}
             </Link>
           </div>
 
           {loading && (
-            <div className="py-8 text-gray-500">{t('common.loading')}</div>
+            <div className="py-8 text-muted-foreground">
+              {t('common.loading')}
+            </div>
           )}
-          {error && <div className="py-8 text-red-600">{error}</div>}
+          {error && <div className="py-8 text-destructive">{error}</div>}
 
           {!loading && !error && campaign && currentOrg && (
-            <div className="rounded-lg bg-white p-6 shadow">
+            <div className="rounded-lg bg-card p-6 shadow">
               <EditCampaignForm campaign={campaign} orgId={currentOrg.id} />
             </div>
           )}
@@ -109,7 +111,7 @@ export default function EditCampaignPage() {
     <Suspense
       fallback={
         <ConsoleShell variant="workspace">
-          <div className="py-12 text-center text-gray-500">
+          <div className="py-12 text-center text-muted-foreground">
             {t('common.loading')}
           </div>
         </ConsoleShell>

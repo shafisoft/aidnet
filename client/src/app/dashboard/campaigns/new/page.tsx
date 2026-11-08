@@ -41,17 +41,17 @@ function NewCampaignContent() {
     }
 
     const optionCard =
-      'block w-full rounded-lg border border-gray-200 bg-white p-4 text-left hover:border-indigo-400'
+      'block w-full rounded-lg border border-border bg-card p-4 text-left hover:border-primary'
 
     return (
       <ConsoleShell variant="workspace">
         <OrgGate>
           <div className="mx-auto max-w-2xl space-y-5 px-4 py-8">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">
+              <h1 className="text-2xl font-bold text-foreground">
                 {t('campaignNew.choiceTitle')}
               </h1>
-              <p className="mt-1 text-gray-600">
+              <p className="mt-1 text-muted-foreground">
                 {t('campaignNew.choiceBody')}
               </p>
             </div>
@@ -60,36 +60,36 @@ function NewCampaignContent() {
                 type="button"
                 onClick={createAsIndividual}
                 disabled={creatingIndividual}
-                className="block w-full rounded-lg border border-indigo-200 bg-indigo-50 p-4 text-left hover:border-indigo-400 disabled:opacity-60"
+                className="block w-full rounded-lg border border-primary/30 bg-primary/10 p-4 text-left hover:border-primary disabled:opacity-60"
               >
-                <p className="font-medium text-indigo-700">
+                <p className="font-medium text-primary">
                   {creatingIndividual
                     ? t('campaignNew.creatingIndividual')
                     : t('campaignNew.startOwn')}
                 </p>
-                <p className="mt-0.5 text-sm text-gray-600">
+                <p className="mt-0.5 text-sm text-muted-foreground">
                   {t('campaignNew.startOwnHelp')}
                 </p>
               </button>
               <Link href="/org/request" className={optionCard}>
-                <p className="font-medium text-gray-900">
+                <p className="font-medium text-foreground">
                   {t('campaignNew.registerOrg')}
                 </p>
-                <p className="mt-0.5 text-sm text-gray-600">
+                <p className="mt-0.5 text-sm text-muted-foreground">
                   {t('campaignNew.registerOrgHelp')}
                 </p>
               </Link>
               <Link href="/invite" className={optionCard}>
-                <p className="font-medium text-gray-900">
+                <p className="font-medium text-foreground">
                   {t('campaignNew.haveInvite')}
                 </p>
-                <p className="mt-0.5 text-sm text-gray-600">
+                <p className="mt-0.5 text-sm text-muted-foreground">
                   {t('campaignNew.haveInviteHelp')}
                 </p>
               </Link>
             </div>
             {individualError && (
-              <p className="text-sm text-red-600">{individualError}</p>
+              <p className="text-sm text-destructive">{individualError}</p>
             )}
           </div>
         </OrgGate>
@@ -102,17 +102,17 @@ function NewCampaignContent() {
       <OrgGate>
         <div className="mx-auto max-w-3xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
-            <h1 className="text-3xl font-bold text-gray-900">
+            <h1 className="text-3xl font-bold text-foreground">
               {t('campaignNew.title')}
             </h1>
             <Link
               href="/dashboard/campaigns"
-              className="text-indigo-600 hover:underline"
+              className="text-primary hover:underline"
             >
               {t('common.back')}
             </Link>
           </div>
-          <div className="rounded-lg bg-white p-6 shadow">
+          <div className="rounded-lg bg-card p-6 shadow">
             <NewCampaignForm orgId={currentOrg.id} />
           </div>
         </div>
@@ -137,7 +137,7 @@ export default function NewCampaignPage() {
     <Suspense
       fallback={
         <ConsoleShell variant="workspace">
-          <div className="py-12 text-center text-gray-500">
+          <div className="py-12 text-center text-muted-foreground">
             {t('common.loading')}
           </div>
         </ConsoleShell>

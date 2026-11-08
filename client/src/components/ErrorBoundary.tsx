@@ -31,11 +31,11 @@ export class ErrorBoundary extends React.Component<
       // Class component: no hooks — read the initialized instance directly.
       return (
         this.props.fallback ?? (
-          <div className="rounded-md border border-red-200 bg-red-50 p-4">
-            <h2 className="font-medium text-red-800">
+          <div className="rounded-md border border-destructive/30 bg-destructive/10 p-4">
+            <h2 className="font-medium text-destructive">
               {i18n.t('errors.somethingWentWrong')}
             </h2>
-            <p className="mt-1 text-sm text-red-600">
+            <p className="mt-1 text-sm text-destructive">
               {this.state.error?.message}
             </p>
           </div>

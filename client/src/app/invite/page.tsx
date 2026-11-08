@@ -47,7 +47,7 @@ export default function InvitePage() {
         <div className="mx-auto max-w-md space-y-4 text-center">
           <form onSubmit={handlePaste} className="space-y-4">
             <h1 className="text-2xl font-bold">{t('invite.pasteTitle')}</h1>
-            <p className="text-gray-600">{t('invite.pasteHint')}</p>
+            <p className="text-muted-foreground">{t('invite.pasteHint')}</p>
             <input
               type="text"
               value={pasteInput}
@@ -56,24 +56,26 @@ export default function InvitePage() {
                 setPasteInvalid(false)
               }}
               placeholder={t('invite.pastePlaceholder')}
-              className="w-full rounded-md border border-gray-300 px-3 py-2"
+              className="w-full rounded-md border border-border px-3 py-2"
               required
             />
             {pasteInvalid && (
-              <p className="text-sm text-red-600">{t('invite.pasteInvalid')}</p>
+              <p className="text-sm text-destructive">
+                {t('invite.pasteInvalid')}
+              </p>
             )}
             <button
               type="submit"
-              className="w-full rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+              className="w-full rounded-md bg-primary px-4 py-2 text-white hover:bg-primary/90"
             >
               {t('invite.joinButton')}
             </button>
           </form>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-muted-foreground">
             {t('invite.noInviteHelp')}{' '}
             <Link
               href="/dashboard/campaigns/new"
-              className="text-indigo-600 hover:underline"
+              className="text-primary hover:underline"
             >
               {t('campaignNew.startOwn')}
             </Link>
@@ -128,19 +130,19 @@ export default function InvitePage() {
         {(status === 'enter-email' || status === 'loading') && (
           <form onSubmit={handleValidate} className="space-y-4">
             <h1 className="text-2xl font-bold">{t('invite.invitedTitle')}</h1>
-            <p className="text-gray-600">{t('invite.enterEmail')}</p>
+            <p className="text-muted-foreground">{t('invite.enterEmail')}</p>
             <input
               type="email"
               value={email}
               onChange={e => setEmail(e.target.value)}
               placeholder={t('common.emailPlaceholder')}
-              className="w-full rounded-md border border-gray-300 px-3 py-2"
+              className="w-full rounded-md border border-border px-3 py-2"
               required
             />
             <button
               type="submit"
               disabled={status === 'loading'}
-              className="w-full rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 disabled:opacity-50"
+              className="w-full rounded-md bg-primary px-4 py-2 text-white hover:bg-primary/90 disabled:opacity-50"
             >
               {status === 'loading'
                 ? t('invite.checking')
@@ -150,45 +152,45 @@ export default function InvitePage() {
         )}
         {status === 'invalid' && (
           <div className="space-y-2">
-            <h1 className="text-2xl font-bold text-red-600">
+            <h1 className="text-2xl font-bold text-destructive">
               {t('invite.invalidTitle')}
             </h1>
-            <p className="text-gray-600">{t('invite.invalidBody')}</p>
-            <Link href="/" className="text-blue-600 hover:underline">
+            <p className="text-muted-foreground">{t('invite.invalidBody')}</p>
+            <Link href="/" className="text-primary hover:underline">
               {t('common.goHome')}
             </Link>
           </div>
         )}
         {status === 'error' && (
           <div className="space-y-2">
-            <h1 className="text-2xl font-bold text-red-600">
+            <h1 className="text-2xl font-bold text-destructive">
               {t('invite.errorTitle')}
             </h1>
-            <p className="text-gray-600">
+            <p className="text-muted-foreground">
               {errorMsg || t('errors.somethingWentWrong')}
             </p>
-            <Link href="/" className="text-blue-600 hover:underline">
+            <Link href="/" className="text-primary hover:underline">
               {t('common.goHome')}
             </Link>
           </div>
         )}
         {status === 'accepted' && (
           <div className="space-y-2">
-            <h1 className="text-2xl font-bold text-green-600">
+            <h1 className="text-2xl font-bold text-success">
               {t('invite.acceptedTitle')}
             </h1>
-            <p className="text-gray-600">{t('invite.redirecting')}</p>
+            <p className="text-muted-foreground">{t('invite.redirecting')}</p>
           </div>
         )}
         {status === 'valid' && !user && (
           <div className="space-y-2">
             <h1 className="text-2xl font-bold">{t('invite.invitedTitle')}</h1>
-            <p className="text-gray-600">
+            <p className="text-muted-foreground">
               {t('invite.signInToJoin', { email, org: orgName })}
             </p>
             <Link
               href="/auth/login"
-              className="inline-block rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+              className="inline-block rounded-md bg-primary px-4 py-2 text-white hover:bg-primary/90"
             >
               {t('auth.loginTitle')}
             </Link>
@@ -199,10 +201,10 @@ export default function InvitePage() {
             <h1 className="text-2xl font-bold">
               {t('invite.joinTitle', { org: orgName })}
             </h1>
-            <p className="text-gray-600">{t('invite.acceptPrompt')}</p>
+            <p className="text-muted-foreground">{t('invite.acceptPrompt')}</p>
             <button
               onClick={handleAccept}
-              className="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+              className="rounded-md bg-primary px-4 py-2 text-white hover:bg-primary/90"
             >
               {t('invite.accept')}
             </button>

@@ -65,13 +65,15 @@ export default function AdminPage() {
     return (
       <ConsoleShell variant="admin">
         <div className="py-12 text-center">
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="text-2xl font-bold text-foreground">
             {t('errors.accessDenied')}
           </h1>
-          <p className="mt-2 text-gray-600">{t('errors.accessDeniedBody')}</p>
+          <p className="mt-2 text-muted-foreground">
+            {t('errors.accessDeniedBody')}
+          </p>
           <Link
             href="/"
-            className="mt-4 inline-block text-blue-600 hover:underline"
+            className="mt-4 inline-block text-primary hover:underline"
           >
             {t('common.backToHome')}
           </Link>
@@ -114,14 +116,14 @@ export default function AdminPage() {
 
         {error && (
           <div
-            className="rounded-lg border border-red-200 bg-red-50 p-4"
+            className="rounded-lg border border-destructive/30 bg-destructive/10 p-4"
             role="alert"
           >
-            <p className="text-sm text-red-700">{t('admin.statsError')}</p>
+            <p className="text-sm text-destructive">{t('admin.statsError')}</p>
             <button
               type="button"
               onClick={load}
-              className="mt-2 rounded-md border border-red-300 bg-white px-3 py-1.5 text-sm font-medium text-red-700 hover:bg-red-50"
+              className="mt-2 rounded-md border border-destructive/40 bg-card px-3 py-1.5 text-sm font-medium text-destructive hover:bg-destructive/10"
             >
               {t('common.tryAgain')}
             </button>
@@ -130,22 +132,26 @@ export default function AdminPage() {
         {stats && (
           <section aria-label={t('admin.title')} className="space-y-3">
             <div className="grid gap-4 md:grid-cols-4">
-              <div className="rounded-lg bg-white p-4 shadow">
-                <p className="text-sm text-gray-500">{t('admin.statOrgs')}</p>
+              <div className="rounded-lg bg-card p-4 shadow">
+                <p className="text-sm text-muted-foreground">
+                  {t('admin.statOrgs')}
+                </p>
                 <p className="text-2xl font-bold">{stats.total_orgs}</p>
               </div>
-              <div className="rounded-lg bg-white p-4 shadow">
-                <p className="text-sm text-gray-500">{t('admin.statUsers')}</p>
+              <div className="rounded-lg bg-card p-4 shadow">
+                <p className="text-sm text-muted-foreground">
+                  {t('admin.statUsers')}
+                </p>
                 <p className="text-2xl font-bold">{stats.total_users}</p>
               </div>
-              <div className="rounded-lg bg-white p-4 shadow">
-                <p className="text-sm text-gray-500">
+              <div className="rounded-lg bg-card p-4 shadow">
+                <p className="text-sm text-muted-foreground">
                   {t('admin.statMembers')}
                 </p>
                 <p className="text-2xl font-bold">{stats.total_members}</p>
               </div>
-              <div className="rounded-lg bg-white p-4 shadow">
-                <p className="text-sm text-gray-500">
+              <div className="rounded-lg bg-card p-4 shadow">
+                <p className="text-sm text-muted-foreground">
                   {t('admin.statSignups')}
                 </p>
                 <p className="text-2xl font-bold">{stats.recent_signups}</p>

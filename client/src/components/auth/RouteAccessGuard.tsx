@@ -74,13 +74,15 @@ function SystemAdminGate({ children }: { children: React.ReactNode }) {
     return (
       <div className="flex min-h-screen items-center justify-center">
         <div className="py-12 text-center">
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="text-2xl font-bold text-foreground">
             {t('errors.accessDenied')}
           </h1>
-          <p className="mt-2 text-gray-600">{t('errors.accessDeniedBody')}</p>
+          <p className="mt-2 text-muted-foreground">
+            {t('errors.accessDeniedBody')}
+          </p>
           <Link
             href="/"
-            className="mt-4 inline-block text-indigo-600 hover:underline"
+            className="mt-4 inline-block text-primary hover:underline"
           >
             {t('common.backToHome')}
           </Link>

@@ -25,22 +25,22 @@ export function EmailVerificationNotice({
 
   return (
     <div
-      className="mb-4 rounded border border-amber-200 bg-amber-50 px-4 py-3"
+      className="mb-4 rounded border border-warning/30 bg-warning/10 px-4 py-3"
       role="alert"
       data-testid="email-verification-notice"
     >
-      <p className="font-medium text-amber-800">{t('auth.verifyEmailTitle')}</p>
-      <p className="mt-1 text-sm text-amber-700">
+      <p className="font-medium text-warning">{t('auth.verifyEmailTitle')}</p>
+      <p className="mt-1 text-sm text-warning">
         {t('auth.verifyEmailBody', { email })}
       </p>
 
       {resendState === 'sent' && (
-        <p className="mt-2 text-sm text-green-700" role="status">
+        <p className="mt-2 text-sm text-success" role="status">
           {t('auth.verificationEmailSent', { email })}
         </p>
       )}
       {resendError && (
-        <p className="mt-2 text-sm text-red-700" role="alert">
+        <p className="mt-2 text-sm text-destructive" role="alert">
           {resendError}
         </p>
       )}
@@ -49,7 +49,7 @@ export function EmailVerificationNotice({
         type="button"
         onClick={onResend}
         disabled={resendState === 'sending'}
-        className="mt-3 rounded-md border border-amber-300 bg-white px-3 py-1.5 text-sm font-medium text-amber-800 hover:bg-amber-100 focus:outline-none focus:ring-2 focus:ring-amber-400 disabled:cursor-not-allowed disabled:opacity-50"
+        className="mt-3 rounded-md border border-warning/40 bg-card px-3 py-1.5 text-sm font-medium text-warning hover:bg-warning/10 focus:outline-none focus:ring-2 focus:ring-warning disabled:cursor-not-allowed disabled:opacity-50"
       >
         {resendState === 'sending'
           ? t('auth.verificationEmailSending')

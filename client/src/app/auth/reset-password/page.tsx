@@ -56,7 +56,7 @@ export default function ResetPasswordPage() {
           <div>
             <label
               htmlFor="reset-email"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-sm font-medium text-foreground"
             >
               {t('resetPassword.emailLabel')}
             </label>
@@ -65,7 +65,7 @@ export default function ResetPasswordPage() {
               type="email"
               value={email}
               onChange={e => setEmail(e.target.value)}
-              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2"
+              className="mt-1 block w-full rounded-md border border-border px-3 py-2"
               required
             />
           </div>

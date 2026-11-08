@@ -91,7 +91,7 @@ function LoginContent() {
       ) : (
         error && (
           <div
-            className="mb-4 rounded border border-red-200 bg-red-50 px-4 py-3 text-red-700"
+            className="mb-4 rounded border border-destructive/30 bg-destructive/10 px-4 py-3 text-destructive"
             role="alert"
           >
             {error}
@@ -103,7 +103,7 @@ function LoginContent() {
         <div>
           <label
             htmlFor="email"
-            className="mb-2 block text-sm font-medium text-gray-700"
+            className="mb-2 block text-sm font-medium text-foreground"
           >
             {t('auth.emailAddress')}
           </label>
@@ -116,7 +116,7 @@ function LoginContent() {
               setEmail(e.target.value)
             }}
             required
-            className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full rounded-md border border-border px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-ring"
             placeholder={t('common.emailPlaceholder')}
           />
         </div>
@@ -124,7 +124,7 @@ function LoginContent() {
         <div>
           <label
             htmlFor="password"
-            className="mb-2 block text-sm font-medium text-gray-700"
+            className="mb-2 block text-sm font-medium text-foreground"
           >
             {t('auth.password')}
           </label>
@@ -137,7 +137,7 @@ function LoginContent() {
               setPassword(e.target.value)
             }}
             required
-            className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full rounded-md border border-border px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-ring"
             placeholder="••••••••"
           />
         </div>
@@ -145,7 +145,7 @@ function LoginContent() {
         <div className="flex items-center justify-end">
           <Link
             href="/auth/reset-password/"
-            className="text-sm text-indigo-600 hover:text-indigo-500"
+            className="text-sm text-primary hover:text-primary"
           >
             {t('auth.forgotPassword')}
           </Link>
@@ -154,18 +154,18 @@ function LoginContent() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-md bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-full rounded-md bg-primary px-4 py-2 text-white hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {loading ? t('auth.signingIn') : t('auth.loginTitle')}
         </button>
       </form>
 
       <div className="mt-6 text-center">
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-muted-foreground">
           {t('auth.noAccount')}{' '}
           <Link
             href="/auth/register"
-            className="font-medium text-indigo-600 hover:text-indigo-500"
+            className="font-medium text-primary hover:text-primary"
           >
             {t('auth.signUp')}
           </Link>
@@ -189,8 +189,10 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100">
-          <div className="text-center text-gray-600">{t('common.loading')}</div>
+        <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-primary/5 to-primary/10">
+          <div className="text-center text-muted-foreground">
+            {t('common.loading')}
+          </div>
         </div>
       }
     >

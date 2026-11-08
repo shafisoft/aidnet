@@ -31,7 +31,7 @@ function ShareButton({
   onClick?: () => void
 }) {
   const cls =
-    'inline-flex min-h-11 items-center gap-2 rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50'
+    'inline-flex min-h-11 items-center gap-2 rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-muted'
   return href ? (
     <a href={href} target="_blank" rel="noreferrer" className={cls}>
       {label}
@@ -87,9 +87,9 @@ export function ShareCampaign({
   return (
     <section
       aria-label={t('share.title')}
-      className="flex flex-wrap items-center gap-2 rounded-lg bg-white p-4 shadow"
+      className="flex flex-wrap items-center gap-2 rounded-lg bg-card p-4 shadow"
     >
-      <span className="mr-1 inline-flex items-center gap-1.5 text-sm font-medium text-gray-700">
+      <span className="mr-1 inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
         <Share2 size={16} aria-hidden />
         {t('share.title')}
       </span>
