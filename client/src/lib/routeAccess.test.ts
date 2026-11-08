@@ -42,13 +42,18 @@ describe('routeAccess', () => {
     }
   })
 
-  it('fails closed: unknown routes default to authenticated', () => {
-    expect(resolveAccessLevel('/nonexistent-page')).toBe('authenticated')
-    expect(resolveAccessLevel('/orgs-public-lookalike')).toBe('authenticated')
+  it('fails closed: unknown routes resolve to notFound (no access granted)', () => {
+    expect(resolveAccessLevel('/nonexistent-page')).toBe('notFound')
+    expect(resolveAccessLevel('/orgs-public-lookalike')).toBe('notFound')
+  })
+
+  it('notFound is still a denial, not a public level', () => {
+    expect(resolveAccessLevel('/nonexistent-page')).not.toBe('public')
+    expect(resolveAccessLevel('/nonexistent-page')).not.toBe('authenticated')
   })
 
   it('every rule declares a known level', () => {
-    const levels = ['public', 'authenticated', 'systemAdmin']
+    const levels = ['public', 'authenticated', 'systemAdmin', 'notFound']
     for (const rule of ROUTE_ACCESS) {
       expect(levels).toContain(rule.level)
       expect(rule.exact !== undefined || rule.prefix !== undefined).toBe(true)

@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next'
 import { useAuth } from '@/hooks/useAuth'
 import { useSystemAdmin } from '@/hooks/useSystemAdmin'
 import { resolveAccessLevel } from '@/lib/routeAccess'
+import { NotFoundView } from '@/components/NotFoundView'
 
 /**
  * Central access evaluator — mounted once in the root layout.
@@ -14,6 +15,7 @@ import { resolveAccessLevel } from '@/lib/routeAccess'
  *   public        → render
  *   authenticated → redirect anon users to login (while loading: spinner)
  *   systemAdmin   → redirect anon to login; deny non-admins inline
+ *   notFound      → render the 404 view (unknown routes; no session check)
  */
 export function RouteAccessGuard({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation()
@@ -31,6 +33,10 @@ export function RouteAccessGuard({ children }: { children: React.ReactNode }) {
       router.push('/auth/login')
     }
   }, [needsAuth, auth.loading, auth.user, router])
+
+  if (level === 'notFound') {
+    return <NotFoundView />
+  }
 
   if (!needsAuth) return <>{children}</>
 

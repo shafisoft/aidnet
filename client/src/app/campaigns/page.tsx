@@ -2,7 +2,7 @@
 
 import { Suspense } from 'react'
 import Link from 'next/link'
-import { useSearchParams } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { useTranslation } from 'react-i18next'
 import { Check, X } from 'lucide-react'
 import { AppLayout } from '@/components/layout/AppLayout'
@@ -14,6 +14,7 @@ import { usePageTitle } from '@/hooks/usePageTitle'
 
 function CampaignsContent() {
   const { t } = useTranslation()
+  const router = useRouter()
   const searchParams = useSearchParams()
   const zakatParam = searchParams.get('zakat')
   const orgParam = searchParams.get('org')
@@ -45,19 +46,24 @@ function CampaignsContent() {
           </h1>
           <Link
             href="/"
-            className="font-medium text-indigo-600 hover:text-indigo-700"
+            className="shrink-0 whitespace-nowrap font-medium text-indigo-600 hover:text-indigo-700"
           >
             {t('common.backHome')}
           </Link>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <span className="text-sm font-medium text-gray-500">
               {t('campaigns.filter')}
             </span>
-            <Link
-              href={buildHref(!zakat)}
+            {/* Real toggle button (aria-pressed) rather than a link styled
+                as a checkbox — the state must be announced to assistive
+                tech; the URL still updates for shareable deep links. */}
+            <button
+              type="button"
+              aria-pressed={zakat}
+              onClick={() => router.push(buildHref(!zakat))}
               className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
                 zakat
                   ? 'border-green-600 bg-green-600 text-white hover:bg-green-700'
@@ -73,7 +79,7 @@ function CampaignsContent() {
                 {zakat && <Check className="h-3 w-3" strokeWidth={3} />}
               </span>
               {t('campaigns.zakatEligible')}
-            </Link>
+            </button>
             {org && orgName && (
               <Link
                 href="/campaigns"

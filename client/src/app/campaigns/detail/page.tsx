@@ -52,7 +52,7 @@ function CopyButton({ value }: { value: string }) {
       aria-label={
         copied ? t('campaignDetail.copied') : t('campaignDetail.copy')
       }
-      className="inline-flex items-center gap-1 rounded border border-gray-300 px-1.5 py-0.5 text-xs text-gray-500 hover:bg-gray-50"
+      className="inline-flex items-center gap-1 rounded border border-gray-300 px-2 py-1 text-xs text-gray-500 hover:bg-gray-50"
     >
       {copied ? (
         <Check size={12} aria-hidden className="text-green-600" />
@@ -229,11 +229,13 @@ function CampaignDetailContent() {
                 on every public campaign view. */}
             <ShareCampaign slug={campaign.slug} title={campaign.title} />
 
-            {/* The public's fraud lever — anonymous by design. */}
+            {/* The public's fraud lever — anonymous by design. gray-500
+                keeps it perceivable (4.5:1 on white); it is still text,
+                just de-emphasized. */}
             <button
               type="button"
               onClick={() => setShowAbuseDialog(true)}
-              className="text-xs text-gray-400 hover:text-gray-600"
+              className="text-xs text-gray-500 hover:text-gray-700 hover:underline"
             >
               {t('campaignReport.cta')}
             </button>
@@ -421,10 +423,14 @@ function MethodRow({
   copyValue?: string | null
 }) {
   return (
-    <div className="flex items-center justify-between gap-2 border-b pb-2 last:border-b-0 last:pb-0">
-      <span className="text-gray-500">{label}</span>
-      <span className="flex items-center gap-2 text-right">
-        <span className="font-medium text-gray-900">{value}</span>
+    // Stack label/value on phones — long account numbers + holder names
+    // must wrap freely (overflow-wrap) instead of fighting for one row.
+    <div className="flex flex-col gap-1.5 border-b pb-2 last:border-b-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
+      <span className="shrink-0 text-gray-500">{label}</span>
+      <span className="flex flex-wrap items-center gap-2 sm:justify-end sm:text-right">
+        <span className="min-w-0 font-medium text-gray-900 [overflow-wrap:anywhere]">
+          {value}
+        </span>
         {copyValue && <CopyButton value={copyValue} />}
       </span>
     </div>
