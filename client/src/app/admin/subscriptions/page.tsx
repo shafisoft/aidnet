@@ -65,13 +65,15 @@ export default function AdminSubscriptionsPage() {
     return (
       <ConsoleShell variant="admin">
         <div className="py-12 text-center">
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="text-2xl font-bold text-foreground">
             {t('errors.accessDenied')}
           </h1>
-          <p className="mt-2 text-gray-600">{t('errors.accessDeniedBody')}</p>
+          <p className="mt-2 text-muted-foreground">
+            {t('errors.accessDeniedBody')}
+          </p>
           <Link
             href="/"
-            className="mt-4 inline-block text-blue-600 hover:underline"
+            className="mt-4 inline-block text-primary hover:underline"
           >
             {t('common.backToHome')}
           </Link>
@@ -90,46 +92,46 @@ export default function AdminSubscriptionsPage() {
         {loading ? (
           <div>{t('common.loading')}</div>
         ) : (
-          <div className="overflow-hidden rounded-lg bg-white shadow">
+          <div className="overflow-hidden rounded-lg bg-card shadow">
             <table className="w-full">
-              <thead className="bg-gray-50">
+              <thead className="bg-muted">
                 <tr>
-                  <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                  <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                     {t('admin.headerOrganization')}
                   </th>
-                  <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                  <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                     {t('common.planLabel')}
                   </th>
-                  <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                  <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                     {t('common.statusLabel')}
                   </th>
-                  <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                  <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                     {t('admin.headerPeriod')}
                   </th>
-                  <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                  <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                     {t('admin.headerPrice')}
                   </th>
-                  <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                  <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                     {t('admin.headerRenewal')}
                   </th>
-                  <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                  <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                     {t('common.actionsLabel')}
                   </th>
                 </tr>
               </thead>
               <tbody className="divide-y">
                 {subscriptions.map(sub => (
-                  <tr key={sub.id} className="hover:bg-gray-50">
+                  <tr key={sub.id} className="hover:bg-muted">
                     <td className="px-4 py-3 font-medium">{sub.org_name}</td>
                     <td className="px-4 py-3">{sub.plan_name}</td>
                     <td className="px-4 py-3">
                       <span
                         className={`rounded px-2 py-1 text-xs ${
                           sub.status === 'active'
-                            ? 'bg-green-100 text-green-800'
+                            ? 'bg-success/10 text-success'
                             : sub.status === 'paused'
-                              ? 'bg-yellow-100 text-yellow-800'
-                              : 'bg-gray-100 text-gray-800'
+                              ? 'bg-warning/10 text-warning'
+                              : 'bg-muted text-foreground'
                         }`}
                       >
                         {t(`status.${sub.status}`, {
@@ -160,21 +162,21 @@ export default function AdminSubscriptionsPage() {
                       <div className="flex gap-2">
                         <button
                           onClick={() => loadHistory(sub.organization_id)}
-                          className="text-sm text-blue-600 hover:underline"
+                          className="text-sm text-primary hover:underline"
                         >
                           {t('billing.history')}
                         </button>
                         {sub.status === 'active' ? (
                           <button
                             onClick={() => handlePause(sub.organization_id)}
-                            className="text-sm text-orange-600 hover:underline"
+                            className="text-sm text-warning hover:underline"
                           >
                             {t('status.paused')}
                           </button>
                         ) : sub.status === 'paused' ? (
                           <button
                             onClick={() => handleUnpause(sub.organization_id)}
-                            className="text-sm text-green-600 hover:underline"
+                            className="text-sm text-success hover:underline"
                           >
                             {t('status.active')}
                           </button>
@@ -187,7 +189,7 @@ export default function AdminSubscriptionsPage() {
                   <tr>
                     <td
                       colSpan={7}
-                      className="px-4 py-8 text-center text-gray-500"
+                      className="px-4 py-8 text-center text-muted-foreground"
                     >
                       {t('billing.noSubscription')}
                     </td>
@@ -199,12 +201,12 @@ export default function AdminSubscriptionsPage() {
         )}
 
         {selectedOrg && (
-          <div className="space-y-4 rounded-lg bg-white p-6 shadow">
+          <div className="space-y-4 rounded-lg bg-card p-6 shadow">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold">{t('billing.history')}</h2>
               <button
                 onClick={() => setSelectedOrg(null)}
-                className="text-gray-500 hover:text-gray-700"
+                className="text-muted-foreground hover:text-foreground"
               >
                 ✕
               </button>
@@ -213,24 +215,24 @@ export default function AdminSubscriptionsPage() {
               <div>{t('common.loading')}</div>
             ) : (
               <table className="w-full">
-                <thead className="bg-gray-50">
+                <thead className="bg-muted">
                   <tr>
-                    <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                    <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                       {t('common.dateLabel')}
                     </th>
-                    <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                    <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                       {t('billing.action')}
                     </th>
-                    <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                    <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                       {t('common.planLabel')}
                     </th>
-                    <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                    <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                       {t('common.amountLabel')}
                     </th>
-                    <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                    <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                       {t('common.statusLabel')}
                     </th>
-                    <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                    <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                       {t('common.notesLabel')}
                     </th>
                   </tr>
@@ -248,10 +250,10 @@ export default function AdminSubscriptionsPage() {
                         <span
                           className={`rounded px-2 py-1 text-xs ${
                             h.payment_status === 'paid'
-                              ? 'bg-green-100 text-green-800'
+                              ? 'bg-success/10 text-success'
                               : h.payment_status === 'pending'
-                                ? 'bg-yellow-100 text-yellow-800'
-                                : 'bg-red-100 text-red-800'
+                                ? 'bg-warning/10 text-warning'
+                                : 'bg-destructive/10 text-destructive'
                           }`}
                         >
                           {t(`status.${h.payment_status}`, {
@@ -259,7 +261,7 @@ export default function AdminSubscriptionsPage() {
                           })}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-gray-600">
+                      <td className="px-4 py-3 text-muted-foreground">
                         {h.notes || '-'}
                       </td>
                     </tr>
@@ -268,7 +270,7 @@ export default function AdminSubscriptionsPage() {
                     <tr>
                       <td
                         colSpan={6}
-                        className="px-4 py-8 text-center text-gray-500"
+                        className="px-4 py-8 text-center text-muted-foreground"
                       >
                         {t('billing.noHistory')}
                       </td>

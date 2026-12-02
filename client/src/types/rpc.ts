@@ -129,6 +129,27 @@ export const Rpc = {
     GetMany: 'get_public_campaigns' satisfies DbFunction,
     GetBySlug: 'get_public_campaign_by_slug' satisfies DbFunction,
   },
+  PublicElderly: {
+    GetMany: 'get_public_elderly_cases' satisfies DbFunction,
+    Get: 'get_public_elderly_case' satisfies DbFunction,
+  },
+  Elderly: {
+    SubmitRequest: 'submit_elderly_case_request' satisfies DbFunction,
+    GetMyRequests: 'get_my_elderly_case_requests' satisfies DbFunction,
+    Commit: 'commit_elderly_sponsorship' satisfies DbFunction,
+    UpdateMy: 'update_my_sponsorship' satisfies DbFunction,
+    GetMy: 'get_my_sponsorships' satisfies DbFunction,
+    ReportPayment: 'report_allowance_payment' satisfies DbFunction,
+    GetMyPayments: 'get_my_allowance_payments' satisfies DbFunction,
+  },
+  SystemElderly: {
+    ListCases: 'system_list_elderly_cases' satisfies DbFunction,
+    SaveCase: 'system_save_elderly_case' satisfies DbFunction,
+    ReviewCase: 'system_review_elderly_case' satisfies DbFunction,
+    EndSponsorship: 'system_end_sponsorship' satisfies DbFunction,
+    ListPayments: 'system_list_allowance_payments' satisfies DbFunction,
+    ReviewPayment: 'system_review_allowance_payment' satisfies DbFunction,
+  },
 } as const
 
 export type RpcFunction =
@@ -148,3 +169,6 @@ export type RpcFunction =
   | (typeof Rpc.DonationReport)[keyof typeof Rpc.DonationReport]
   | (typeof Rpc.CampaignTag)[keyof typeof Rpc.CampaignTag]
   | (typeof Rpc.PublicCampaign)[keyof typeof Rpc.PublicCampaign]
+  | (typeof Rpc.PublicElderly)[keyof typeof Rpc.PublicElderly]
+  | (typeof Rpc.Elderly)[keyof typeof Rpc.Elderly]
+  | (typeof Rpc.SystemElderly)[keyof typeof Rpc.SystemElderly]

@@ -37,7 +37,12 @@ was simply never given real values or enforced.
 > **Hard rule:** raw palette classes (`text-gray-600`, `bg-indigo-600`,
 > `border-red-500`) are allowed ONLY inside `components/ui/*` primitives.
 > Pages, containers and feature components use semantic classes exclusively.
-> (Existing violations migrate per the plan in §6.)
+> (Migrated 2026-11-08: app/ + feature components now use semantic tokens —
+> grays→foreground/muted-foreground, indigo/blue→primary, green→success,
+> red→destructive, amber/yellow/orange→warning, tinted fills via `X/10`
+> per the `-foreground` rule below. Remaining raw values: modal scrims
+> (`bg-black/40`) and translucent-on-gradient accents (`bg-white/20`), which
+> are theme-stable by nature, plus the sanctioned `components/ui/*`.)
 
 ### 2.1 Color
 
@@ -55,7 +60,7 @@ was simply never given real values or enforced.
 | `--border` / `--input` | `214 32% 91%` | gray-200 | hairlines, input borders |
 | `--destructive` | `0 72% 51%` | red-600 | destructive actions, errors |
 | `--success` **(new)** | `161 94% 30%` | emerald-600 | active/verified states, toasts |
-| `--warning` **(new)** | `35 95% 44%` | amber-600 | pending/attention states |
+| `--warning` **(new)** | `26 90% 37%` | amber-700 | pending/attention states (amber-700, not amber-600: small warning text stays AA on light surfaces) |
 | `--info` **(new)** | `201 96% 40%` | sky-600 | informational notices |
 
 `-foreground` pairs for success/warning/info: white on solid fills; the base

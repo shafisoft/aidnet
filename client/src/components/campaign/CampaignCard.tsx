@@ -23,7 +23,7 @@ export function CampaignCard({
   return (
     <Link
       href={`/campaigns/detail?slug=${encodeURIComponent(campaign.slug)}`}
-      className="flex flex-col overflow-hidden rounded-lg bg-white shadow transition-shadow hover:shadow-md"
+      className="flex flex-col overflow-hidden rounded-lg bg-card shadow transition-shadow hover:shadow-md"
     >
       {campaign.cover_image_url ? (
         // eslint-disable-next-line @next/next/no-img-element
@@ -34,34 +34,36 @@ export function CampaignCard({
           className="h-40 w-full object-cover"
         />
       ) : (
-        <div className="flex h-40 w-full items-center justify-center bg-gradient-to-br from-indigo-100 to-indigo-200 font-semibold text-indigo-400">
+        <div className="flex h-40 w-full items-center justify-center bg-gradient-to-br from-primary/10 to-primary/20 font-semibold text-primary/70">
           {campaign.org_name}
         </div>
       )}
 
       <div className="flex flex-1 flex-col gap-2 p-4">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="line-clamp-2 font-semibold text-gray-900">
+          <h3 className="line-clamp-2 font-semibold text-foreground">
             {campaign.title}
           </h3>
           {campaign.is_zakat_eligible && (
-            <span className="shrink-0 rounded-full bg-green-100 px-2 py-1 text-xs text-green-800">
+            <span className="shrink-0 rounded-full bg-success/10 px-2 py-1 text-xs text-success">
               {t('campaignCard.zakatBadge')}
             </span>
           )}
         </div>
 
-        <p className="truncate text-sm text-gray-500">{campaign.org_name}</p>
+        <p className="truncate text-sm text-muted-foreground">
+          {campaign.org_name}
+        </p>
 
         {campaign.description && (
-          <p className="line-clamp-2 text-sm text-gray-600">
+          <p className="line-clamp-2 text-sm text-muted-foreground">
             {campaign.description}
           </p>
         )}
 
         {goal != null && (
           <div className="mt-1">
-            <div className="mb-1 flex items-center justify-between text-xs text-gray-600">
+            <div className="mb-1 flex items-center justify-between text-xs text-muted-foreground">
               <span>
                 {t('campaignCard.raised', {
                   amount: raised.toLocaleString(),
@@ -70,15 +72,15 @@ export function CampaignCard({
               </span>
               <span>{pct}%</span>
             </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-gray-200">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
               <div className="flex h-full">
                 <div
-                  className="h-full bg-indigo-600"
+                  className="h-full bg-primary"
                   style={{ width: `${pct}%` }}
                 />
                 {pending > 0 && (
                   <div
-                    className="h-full bg-indigo-300"
+                    className="h-full bg-primary/40"
                     style={{ width: `${pendingPct}%` }}
                     title={t('campaignCard.pendingNote', {
                       amount: pending.toLocaleString(),
@@ -89,7 +91,7 @@ export function CampaignCard({
               </div>
             </div>
             {pending > 0 && (
-              <p className="text-xs text-amber-600">
+              <p className="text-xs text-warning">
                 {t('campaignCard.pendingNote', {
                   amount: pending.toLocaleString(),
                   currency: campaign.currency,
@@ -99,7 +101,7 @@ export function CampaignCard({
           </div>
         )}
 
-        <span className="mt-auto pt-2 font-medium text-indigo-600">
+        <span className="mt-auto pt-2 font-medium text-primary">
           {t('campaignCard.view')}
         </span>
       </div>

@@ -9,7 +9,7 @@ import { useBilling, type BillingController } from '@/hooks/useBilling'
 function FeatureChip({ label }: { label: string }) {
   const { t } = useTranslation()
   return (
-    <span className="rounded bg-blue-100 px-2 py-1 text-xs text-blue-800">
+    <span className="rounded bg-primary/10 px-2 py-1 text-xs text-primary">
       {t(`features.${label}`, { defaultValue: label })}
     </span>
   )
@@ -49,7 +49,7 @@ export function BillingTabView({
 
   if (loading)
     return (
-      <div className="py-8 text-center text-gray-500">
+      <div className="py-8 text-center text-muted-foreground">
         {t('common.loading')}
       </div>
     )
@@ -57,7 +57,7 @@ export function BillingTabView({
   return (
     <div className="space-y-8">
       {/* Current Plan */}
-      <div className="rounded-lg bg-white p-6 shadow">
+      <div className="rounded-lg bg-card p-6 shadow">
         <h3 className="mb-4 text-lg font-semibold">
           {t('billing.currentPlan')}
         </h3>
@@ -70,10 +70,10 @@ export function BillingTabView({
               <span
                 className={`rounded px-2 py-1 text-xs ${
                   currentPlan.status === 'active'
-                    ? 'bg-green-100 text-green-800'
+                    ? 'bg-success/10 text-success'
                     : currentPlan.status === 'paused'
-                      ? 'bg-yellow-100 text-yellow-800'
-                      : 'bg-gray-100 text-gray-800'
+                      ? 'bg-warning/10 text-warning'
+                      : 'bg-muted text-foreground'
                 }`}
               >
                 {t(`status.${currentPlan.status}`, {
@@ -81,8 +81,8 @@ export function BillingTabView({
                 })}
               </span>
             </div>
-            <p className="text-gray-600">{currentPlan.description}</p>
-            <div className="text-sm text-gray-500">
+            <p className="text-muted-foreground">{currentPlan.description}</p>
+            <div className="text-sm text-muted-foreground">
               $
               {currentPlan.billing_period === 'yearly'
                 ? currentPlan.price_yearly
@@ -91,7 +91,7 @@ export function BillingTabView({
                 ? t('billing.perYear')
                 : t('billing.perMonth')}
             </div>
-            <div className="text-sm text-gray-500">
+            <div className="text-sm text-muted-foreground">
               {t('billing.renews', {
                 date: new Date(
                   currentPlan.current_period_end
@@ -106,33 +106,33 @@ export function BillingTabView({
             {isOwner && (
               <button
                 onClick={cancel}
-                className="mt-4 text-sm text-red-600 hover:underline"
+                className="mt-4 text-sm text-destructive hover:underline"
               >
                 {t('billing.cancelSubscription')}
               </button>
             )}
           </div>
         ) : (
-          <p className="text-gray-500">{t('billing.noSubscription')}</p>
+          <p className="text-muted-foreground">{t('billing.noSubscription')}</p>
         )}
       </div>
 
       {/* Available Plans */}
       {isOwner && (
-        <div className="rounded-lg bg-white p-6 shadow">
+        <div className="rounded-lg bg-card p-6 shadow">
           <h3 className="mb-4 text-lg font-semibold">
             {t('billing.availablePlans')}
           </h3>
           <div className="mb-4 flex gap-2">
             <button
               onClick={() => setBillingPeriod('monthly')}
-              className={`rounded px-3 py-1 text-sm ${billingPeriod === 'monthly' ? 'bg-blue-600 text-white' : 'bg-gray-100'}`}
+              className={`rounded px-3 py-1 text-sm ${billingPeriod === 'monthly' ? 'bg-primary text-white' : 'bg-muted'}`}
             >
               {t('billing.monthly')}
             </button>
             <button
               onClick={() => setBillingPeriod('yearly')}
-              className={`rounded px-3 py-1 text-sm ${billingPeriod === 'yearly' ? 'bg-blue-600 text-white' : 'bg-gray-100'}`}
+              className={`rounded px-3 py-1 text-sm ${billingPeriod === 'yearly' ? 'bg-primary text-white' : 'bg-muted'}`}
             >
               {t('billing.yearly')}
             </button>
@@ -149,7 +149,7 @@ export function BillingTabView({
                 return (
                   <div
                     key={plan.id}
-                    className={`rounded-lg border p-4 ${isCurrent ? 'border-blue-500 bg-blue-50' : 'border-gray-200'}`}
+                    className={`rounded-lg border p-4 ${isCurrent ? 'border-primary/60 bg-primary/10' : 'border-border'}`}
                   >
                     <h4 className="font-semibold">{plan.name}</h4>
                     <p className="mt-2 text-2xl font-bold">
@@ -160,14 +160,14 @@ export function BillingTabView({
                           : t('billing.perMonthShort')}
                       </span>
                     </p>
-                    <p className="mt-2 text-sm text-gray-600">
+                    <p className="mt-2 text-sm text-muted-foreground">
                       {plan.description}
                     </p>
                     <div className="mt-3 flex flex-wrap gap-1">
                       {(plan.features || []).map(f => (
                         <span
                           key={f}
-                          className="rounded bg-gray-100 px-2 py-1 text-xs text-gray-700"
+                          className="rounded bg-muted px-2 py-1 text-xs text-foreground"
                         >
                           {t(`features.${f}`, { defaultValue: f })}
                         </span>
@@ -175,7 +175,7 @@ export function BillingTabView({
                     </div>
                     <div className="mt-4">
                       {isCurrent ? (
-                        <span className="text-sm text-blue-600">
+                        <span className="text-sm text-primary">
                           {t('billing.currentPlan')}
                         </span>
                       ) : (
@@ -186,7 +186,7 @@ export function BillingTabView({
                               : subscribe(plan.id)
                           }
                           disabled={purchasing === plan.id}
-                          className="w-full rounded bg-blue-600 px-4 py-2 text-sm text-white hover:bg-blue-700 disabled:opacity-50"
+                          className="w-full rounded bg-primary px-4 py-2 text-sm text-white hover:bg-primary/90 disabled:opacity-50"
                         >
                           {purchasing === plan.id
                             ? t('billing.processing')
@@ -202,25 +202,25 @@ export function BillingTabView({
       )}
 
       {/* Billing History */}
-      <div className="rounded-lg bg-white p-6 shadow">
+      <div className="rounded-lg bg-card p-6 shadow">
         <h3 className="mb-4 text-lg font-semibold">{t('billing.history')}</h3>
         {history.length > 0 ? (
           <table className="w-full">
-            <thead className="bg-gray-50">
+            <thead className="bg-muted">
               <tr>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                   {t('common.dateLabel')}
                 </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                   {t('billing.action')}
                 </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                   {t('common.planLabel')}
                 </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                   {t('common.amountLabel')}
                 </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                   {t('common.statusLabel')}
                 </th>
               </tr>
@@ -238,10 +238,10 @@ export function BillingTabView({
                     <span
                       className={`rounded px-2 py-1 text-xs ${
                         h.payment_status === 'paid'
-                          ? 'bg-green-100 text-green-800'
+                          ? 'bg-success/10 text-success'
                           : h.payment_status === 'pending'
-                            ? 'bg-yellow-100 text-yellow-800'
-                            : 'bg-red-100 text-red-800'
+                            ? 'bg-warning/10 text-warning'
+                            : 'bg-destructive/10 text-destructive'
                       }`}
                     >
                       {t(`status.${h.payment_status}`, {
@@ -254,7 +254,7 @@ export function BillingTabView({
             </tbody>
           </table>
         ) : (
-          <p className="py-4 text-center text-gray-500">
+          <p className="py-4 text-center text-muted-foreground">
             {t('billing.noHistory')}
           </p>
         )}

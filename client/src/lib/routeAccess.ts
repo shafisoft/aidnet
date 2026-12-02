@@ -8,7 +8,8 @@
  * NOTE: this is UX gating only. The database functions remain the real
  * authorization boundary — every RPC re-checks roles server-side.
  */
-export type AccessLevel = 'public' | 'authenticated' | 'systemAdmin'
+export type AccessLevel =
+  'public' | 'authenticated' | 'systemAdmin' | 'notFound'
 
 export interface AccessRule {
   /** Exact pathname match. */
@@ -19,8 +20,9 @@ export interface AccessRule {
 }
 
 /**
- * Ordered list — first match wins. Unknown routes default to
- * 'authenticated' (fail-closed).
+ * Ordered list — first match wins. Unknown routes resolve to 'notFound'
+ * (still fail-closed: no access is granted, they render a 404 instead of
+ * a misleading login wall for paths that simply don't exist).
  */
 export const ROUTE_ACCESS: AccessRule[] = [
   // Public content
@@ -33,9 +35,11 @@ export const ROUTE_ACCESS: AccessRule[] = [
   // Auth flows are public (they manage their own signed-in state)
   { prefix: '/auth/', level: 'public' },
 
-  // Public campaign & org browsing
+  // Public campaign, sponsorship & org browsing
   { exact: '/campaigns', level: 'public' },
   { prefix: '/campaigns/detail', level: 'public' },
+  { exact: '/sponsorships', level: 'public' },
+  { prefix: '/sponsorships/detail', level: 'public' },
   { exact: '/orgs', level: 'public' },
   { exact: '/orgs/public', level: 'public' }, // legacy shim → /orgs
 
@@ -66,5 +70,5 @@ export function resolveAccessLevel(pathname: string): AccessLevel {
     if (rule.prefix !== undefined && normalized.startsWith(rule.prefix))
       return rule.level
   }
-  return 'authenticated'
+  return 'notFound'
 }

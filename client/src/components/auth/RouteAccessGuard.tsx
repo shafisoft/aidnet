@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next'
 import { useAuth } from '@/hooks/useAuth'
 import { useSystemAdmin } from '@/hooks/useSystemAdmin'
 import { resolveAccessLevel } from '@/lib/routeAccess'
+import { NotFoundView } from '@/components/NotFoundView'
 
 /**
  * Central access evaluator — mounted once in the root layout.
@@ -14,6 +15,7 @@ import { resolveAccessLevel } from '@/lib/routeAccess'
  *   public        → render
  *   authenticated → redirect anon users to login (while loading: spinner)
  *   systemAdmin   → redirect anon to login; deny non-admins inline
+ *   notFound      → render the 404 view (unknown routes; no session check)
  */
 export function RouteAccessGuard({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation()
@@ -31,6 +33,10 @@ export function RouteAccessGuard({ children }: { children: React.ReactNode }) {
       router.push('/auth/login')
     }
   }, [needsAuth, auth.loading, auth.user, router])
+
+  if (level === 'notFound') {
+    return <NotFoundView />
+  }
 
   if (!needsAuth) return <>{children}</>
 
@@ -68,13 +74,15 @@ function SystemAdminGate({ children }: { children: React.ReactNode }) {
     return (
       <div className="flex min-h-screen items-center justify-center">
         <div className="py-12 text-center">
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="text-2xl font-bold text-foreground">
             {t('errors.accessDenied')}
           </h1>
-          <p className="mt-2 text-gray-600">{t('errors.accessDeniedBody')}</p>
+          <p className="mt-2 text-muted-foreground">
+            {t('errors.accessDeniedBody')}
+          </p>
           <Link
             href="/"
-            className="mt-4 inline-block text-indigo-600 hover:underline"
+            className="mt-4 inline-block text-primary hover:underline"
           >
             {t('common.backToHome')}
           </Link>

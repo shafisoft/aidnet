@@ -50,6 +50,7 @@ export function buildNavModel(input: NavModelInput): NavModel {
     return {
       items: [
         { kind: 'link', href: '/campaigns', label: 'nav.campaigns' },
+        { kind: 'link', href: '/sponsorships', label: 'nav.sponsorships' },
         { kind: 'link', href: '/orgs', label: 'nav.organizations' },
       ],
       organizationsMenu: null,
@@ -58,6 +59,7 @@ export function buildNavModel(input: NavModelInput): NavModel {
           label: null,
           links: [
             { href: '/campaigns', label: 'nav.campaigns' },
+            { href: '/sponsorships', label: 'nav.sponsorships' },
             { href: '/orgs', label: 'nav.organizations' },
           ],
         },
@@ -73,6 +75,7 @@ export function buildNavModel(input: NavModelInput): NavModel {
       items: [
         { kind: 'link', href: '/campaigns', label: 'nav.campaigns' },
         ...(isSystemAdmin ? [{ kind: 'link' as const, ...ADMIN_LINK }] : []),
+        { kind: 'link', href: '/sponsorships', label: 'nav.sponsorships' },
         {
           kind: 'link',
           href: '/dashboard/campaigns/new',
@@ -93,6 +96,7 @@ export function buildNavModel(input: NavModelInput): NavModel {
           label: null,
           links: [
             { href: '/campaigns', label: 'nav.campaigns' },
+            { href: '/sponsorships', label: 'nav.sponsorships' },
             { href: '/dashboard/campaigns/new', label: 'nav.startCampaign' },
             { href: '/manage/orgs', label: 'nav.organizations' },
             { href: '/org/request', label: 'nav.requestOrg' },
@@ -114,6 +118,7 @@ export function buildNavModel(input: NavModelInput): NavModel {
       { kind: 'link', href: '/dashboard/campaigns', label: 'nav.orgCampaigns' },
       { kind: 'organizations-menu' },
       { kind: 'link', href: '/campaigns', label: 'nav.discover' },
+      { kind: 'link', href: '/sponsorships', label: 'nav.sponsorships' },
     ],
     organizationsMenu: {
       contextOrgName: currentOrg.name,
@@ -127,6 +132,7 @@ export function buildNavModel(input: NavModelInput): NavModel {
           { href: '/dashboard/campaigns', label: 'nav.orgCampaigns' },
           { href: '/manage/orgs', label: 'nav.organizations' },
           { href: '/campaigns', label: 'nav.discover' },
+          { href: '/sponsorships', label: 'nav.sponsorships' },
           ...(isSystemAdmin ? [ADMIN_LINK] : []),
         ],
       },

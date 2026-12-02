@@ -105,4 +105,31 @@ describe('RouteAccessGuard', () => {
     expect(screen.getByText('Loading...')).toBeInTheDocument()
     expect(screen.queryByText('Access Denied')).not.toBeInTheDocument()
   })
+
+  it('renders the 404 view for unknown routes without a login redirect', () => {
+    mockPathname = '/this-page-does-not-exist'
+    renderGuard()
+
+    expect(screen.getByText('Page not found')).toBeInTheDocument()
+    expect(screen.queryByText('protected-content')).not.toBeInTheDocument()
+    expect(push).not.toHaveBeenCalled()
+  })
+
+  it('404 view does not wait for auth on unknown routes', () => {
+    mockPathname = '/nope/'
+    mockAuth = { user: null, loading: true }
+    renderGuard()
+
+    expect(screen.getByText('Page not found')).toBeInTheDocument()
+    expect(screen.queryByText('Loading...')).not.toBeInTheDocument()
+    expect(push).not.toHaveBeenCalled()
+  })
+
+  it('shows the still-classified authenticated default for real gated routes', () => {
+    mockPathname = '/dashboard'
+    renderGuard()
+
+    expect(push).toHaveBeenCalledWith('/auth/login')
+    expect(screen.queryByText('Page not found')).not.toBeInTheDocument()
+  })
 })

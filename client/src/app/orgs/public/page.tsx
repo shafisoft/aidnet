@@ -32,7 +32,7 @@ function LegacyPublicOrgRedirect() {
   return (
     <AppLayout>
       <div className="py-12 text-center" role="status" aria-live="polite">
-        <div className="text-gray-500">{t('common.loading')}</div>
+        <div className="text-muted-foreground">{t('common.loading')}</div>
       </div>
     </AppLayout>
   )
@@ -45,7 +45,7 @@ export default function LegacyPublicOrgPage() {
       fallback={
         <AppLayout>
           <div className="py-12 text-center">
-            <div className="text-gray-500">{t('common.loading')}</div>
+            <div className="text-muted-foreground">{t('common.loading')}</div>
           </div>
         </AppLayout>
       }

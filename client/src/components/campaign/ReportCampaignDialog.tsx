@@ -74,19 +74,19 @@ export function ReportCampaignDialog({
       }}
       tabIndex={-1}
     >
-      <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-lg bg-white p-6 shadow-xl">
+      <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-lg bg-card p-6 shadow-xl">
         {sent ? (
           <div className="space-y-4 text-center">
-            <h2 className="text-xl font-semibold text-gray-900">
+            <h2 className="text-xl font-semibold text-foreground">
               {t('campaignReport.successTitle')}
             </h2>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-muted-foreground">
               {t('campaignReport.successBody')}
             </p>
             <button
               type="button"
               onClick={onClose}
-              className="rounded-md bg-indigo-600 px-5 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+              className="rounded-md bg-primary px-5 py-2 text-sm font-medium text-white hover:bg-primary/90"
             >
               {t('campaignReport.close')}
             </button>
@@ -94,24 +94,24 @@ export function ReportCampaignDialog({
         ) : (
           <>
             <div className="mb-4 flex items-start justify-between">
-              <h2 className="text-xl font-semibold text-gray-900">
+              <h2 className="text-xl font-semibold text-foreground">
                 {t('campaignReport.dialogTitle')}
               </h2>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label={t('campaignReport.close')}
-                className="text-gray-400 hover:text-gray-600"
+                className="text-muted-foreground hover:text-muted-foreground"
               >
                 ✕
               </button>
             </div>
-            <p className="mb-4 text-sm text-gray-600">
+            <p className="mb-4 text-sm text-muted-foreground">
               {t('campaignReport.intro')}
             </p>
 
             {error && (
-              <div className="mb-4 rounded-md bg-red-50 p-3 text-sm text-red-700">
+              <div className="mb-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">
                 {error}
               </div>
             )}
@@ -120,7 +120,7 @@ export function ReportCampaignDialog({
               <div>
                 <label
                   htmlFor="campaign-report-reason"
-                  className="block text-sm font-medium text-gray-700"
+                  className="block text-sm font-medium text-foreground"
                 >
                   {t('campaignReport.reason')}
                 </label>
@@ -128,7 +128,7 @@ export function ReportCampaignDialog({
                   id="campaign-report-reason"
                   value={reason}
                   onChange={e => setReason(e.target.value as AbuseReason)}
-                  className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="mt-1 block w-full rounded-md border border-border px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-ring"
                 >
                   {REASONS.map(r => (
                     <option key={r} value={r}>
@@ -141,7 +141,7 @@ export function ReportCampaignDialog({
               <div>
                 <label
                   htmlFor="campaign-report-details"
-                  className="block text-sm font-medium text-gray-700"
+                  className="block text-sm font-medium text-foreground"
                 >
                   {t('campaignReport.details')}
                 </label>
@@ -152,14 +152,14 @@ export function ReportCampaignDialog({
                   value={details}
                   onChange={e => setDetails(e.target.value)}
                   placeholder={t('campaignReport.detailsHint')}
-                  className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="mt-1 block w-full rounded-md border border-border px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-ring"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="campaign-report-contact"
-                  className="block text-sm font-medium text-gray-700"
+                  className="block text-sm font-medium text-foreground"
                 >
                   {t('campaignReport.contact')}
                 </label>
@@ -170,7 +170,7 @@ export function ReportCampaignDialog({
                   value={contact}
                   onChange={e => setContact(e.target.value)}
                   placeholder={t('campaignReport.contactHint')}
-                  className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="mt-1 block w-full rounded-md border border-border px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-ring"
                 />
               </div>
 
@@ -181,7 +181,7 @@ export function ReportCampaignDialog({
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="w-full rounded-md bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {submitting
                   ? t('campaignReport.submitting')

@@ -78,13 +78,15 @@ export default function AdminOrgsPage() {
     return (
       <ConsoleShell variant="admin">
         <div className="py-12 text-center">
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="text-2xl font-bold text-foreground">
             {t('errors.accessDenied')}
           </h1>
-          <p className="mt-2 text-gray-600">{t('errors.accessDeniedBody')}</p>
+          <p className="mt-2 text-muted-foreground">
+            {t('errors.accessDeniedBody')}
+          </p>
           <Link
             href="/"
-            className="mt-4 inline-block text-blue-600 hover:underline"
+            className="mt-4 inline-block text-primary hover:underline"
           >
             {t('common.backToHome')}
           </Link>
@@ -101,39 +103,39 @@ export default function AdminOrgsPage() {
           <div
             className={`rounded-md p-4 ${
               feedback.type === 'success'
-                ? 'bg-green-50 text-green-800'
-                : 'bg-red-50 text-red-800'
+                ? 'bg-success/10 text-success'
+                : 'bg-destructive/10 text-destructive'
             }`}
           >
             {feedback.message}
           </div>
         )}
-        {error && <p className="text-red-600">{error}</p>}
+        {error && <p className="text-destructive">{error}</p>}
         {loading ? (
           <div>{t('common.loading')}</div>
         ) : (
-          <div className="overflow-hidden rounded-lg bg-white shadow">
+          <div className="overflow-hidden rounded-lg bg-card shadow">
             <table className="min-w-full">
-              <thead className="bg-gray-50">
+              <thead className="bg-muted">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium uppercase text-gray-500">
+                  <th className="px-6 py-3 text-left text-xs font-medium uppercase text-muted-foreground">
                     {t('common.nameLabel')}
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium uppercase text-gray-500">
+                  <th className="px-6 py-3 text-left text-xs font-medium uppercase text-muted-foreground">
                     {t('admin.headerSlug')}
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium uppercase text-gray-500">
+                  <th className="px-6 py-3 text-left text-xs font-medium uppercase text-muted-foreground">
                     {t('admin.headerMembers')}
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium uppercase text-gray-500">
+                  <th className="px-6 py-3 text-left text-xs font-medium uppercase text-muted-foreground">
                     {t('common.statusLabel')}
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium uppercase text-gray-500">
+                  <th className="px-6 py-3 text-left text-xs font-medium uppercase text-muted-foreground">
                     {t('common.actionsLabel')}
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200">
+              <tbody className="divide-y divide-border">
                 {orgs.map(org => {
                   const isSuspended = org.status === 'suspended'
                   return (
@@ -151,8 +153,8 @@ export default function AdminOrgsPage() {
                         <span
                           className={`rounded-full px-3 py-1 text-xs font-medium ${
                             isSuspended
-                              ? 'bg-red-100 text-red-800'
-                              : 'bg-green-100 text-green-800'
+                              ? 'bg-destructive/10 text-destructive'
+                              : 'bg-success/10 text-success'
                           }`}
                         >
                           {isSuspended
@@ -181,8 +183,8 @@ export default function AdminOrgsPage() {
                           disabled={actionLoading}
                           className={`rounded-md px-3 py-2 text-xs font-medium text-white ${
                             isSuspended
-                              ? 'bg-blue-600 hover:bg-blue-700'
-                              : 'bg-red-600 hover:bg-red-700'
+                              ? 'bg-primary hover:bg-primary/90'
+                              : 'bg-destructive hover:bg-destructive/90'
                           } disabled:opacity-50`}
                         >
                           {isSuspended
@@ -199,7 +201,7 @@ export default function AdminOrgsPage() {
                       <button
                         onClick={loadMore}
                         disabled={loadingMore}
-                        className="text-blue-600 hover:text-blue-800 disabled:opacity-50"
+                        className="text-primary hover:text-primary disabled:opacity-50"
                       >
                         {loadingMore
                           ? t('common.loading')

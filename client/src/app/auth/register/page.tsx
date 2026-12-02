@@ -13,7 +13,7 @@ import {
 } from '@/components/auth/EmailVerificationNotice'
 
 const consentLinkClass =
-  'font-medium text-indigo-600 hover:text-indigo-700 hover:underline'
+  'font-medium text-primary hover:text-primary hover:underline'
 
 function RegisterContent() {
   const { t } = useTranslation()
@@ -90,7 +90,7 @@ function RegisterContent() {
   if (pendingVerificationEmail) {
     return (
       <AuthLayout>
-        <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3">
+        <div className="rounded-lg border border-warning/30 bg-warning/10 px-4 py-3">
           <EmailVerificationNotice
             email={pendingVerificationEmail}
             resendState={resendState}
@@ -127,7 +127,7 @@ function RegisterContent() {
 
       {error && (
         <div
-          className="mb-4 rounded border border-red-200 bg-red-50 px-4 py-3 text-red-700"
+          className="mb-4 rounded border border-destructive/30 bg-destructive/10 px-4 py-3 text-destructive"
           role="alert"
         >
           {error}
@@ -138,17 +138,17 @@ function RegisterContent() {
         <div>
           <label
             htmlFor="fullName"
-            className="mb-2 block text-sm font-medium text-gray-700"
+            className="mb-2 block text-sm font-medium text-foreground"
           >
             {t('auth.fullName')}{' '}
-            <span className="text-gray-400">{t('auth.optional')}</span>
+            <span className="text-muted-foreground">{t('auth.optional')}</span>
           </label>
           <input
             id="fullName"
             type="text"
             value={fullName}
             onChange={e => setFullName(e.target.value)}
-            className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full rounded-md border border-border px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-ring"
             placeholder={t('auth.fullNamePlaceholder')}
           />
         </div>
@@ -156,7 +156,7 @@ function RegisterContent() {
         <div>
           <label
             htmlFor="email"
-            className="mb-2 block text-sm font-medium text-gray-700"
+            className="mb-2 block text-sm font-medium text-foreground"
           >
             {t('auth.emailAddress')}
           </label>
@@ -166,7 +166,7 @@ function RegisterContent() {
             value={email}
             onChange={e => setEmail(e.target.value)}
             required
-            className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full rounded-md border border-border px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-ring"
             placeholder={t('common.emailPlaceholder')}
           />
         </div>
@@ -174,7 +174,7 @@ function RegisterContent() {
         <div>
           <label
             htmlFor="password"
-            className="mb-2 block text-sm font-medium text-gray-700"
+            className="mb-2 block text-sm font-medium text-foreground"
           >
             {t('auth.password')}
           </label>
@@ -184,7 +184,7 @@ function RegisterContent() {
             value={password}
             onChange={e => setPassword(e.target.value)}
             required
-            className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full rounded-md border border-border px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-ring"
             placeholder="••••••••"
           />
         </div>
@@ -192,7 +192,7 @@ function RegisterContent() {
         <div>
           <label
             htmlFor="confirmPassword"
-            className="mb-2 block text-sm font-medium text-gray-700"
+            className="mb-2 block text-sm font-medium text-foreground"
           >
             {t('auth.confirmPassword')}
           </label>
@@ -202,12 +202,12 @@ function RegisterContent() {
             value={confirmPassword}
             onChange={e => setConfirmPassword(e.target.value)}
             required
-            className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full rounded-md border border-border px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-ring"
             placeholder="••••••••"
           />
         </div>
 
-        <div className="text-sm text-gray-600">
+        <div className="text-sm text-muted-foreground">
           <p>
             <Trans
               i18nKey="auth.agreeToTerms"
@@ -224,18 +224,18 @@ function RegisterContent() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-md bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-full rounded-md bg-primary px-4 py-2 text-white hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {loading ? t('auth.creatingAccount') : t('auth.registerTitle')}
         </button>
       </form>
 
       <div className="mt-6 text-center">
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-muted-foreground">
           {t('auth.haveAccount')}{' '}
           <Link
             href="/auth/login"
-            className="font-medium text-indigo-600 hover:text-indigo-500"
+            className="font-medium text-primary hover:text-primary"
           >
             {t('nav.signIn')}
           </Link>
@@ -259,8 +259,10 @@ export default function RegisterPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100">
-          <div className="text-center text-gray-600">{t('common.loading')}</div>
+        <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-primary/5 to-primary/10">
+          <div className="text-center text-muted-foreground">
+            {t('common.loading')}
+          </div>
         </div>
       }
     >

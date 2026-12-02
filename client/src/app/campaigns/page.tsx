@@ -1,19 +1,23 @@
 'use client'
 
-import { Suspense } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import Link from 'next/link'
-import { useSearchParams } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { useTranslation } from 'react-i18next'
 import { Check, X } from 'lucide-react'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { usePublicCampaigns } from '@/hooks/usePublicCampaigns'
 import { CampaignCard } from '@/components/campaign/CampaignCard'
+import { ElderlyCaseCard } from '@/components/sponsorship/ElderlyCaseCard'
 import { GetInvolved } from '@/components/marketing/GetInvolved'
 import { isUuid } from '@/hooks/useQueryParam'
 import { usePageTitle } from '@/hooks/usePageTitle'
+import { elderlyService } from '@/services/ElderlyService'
+import type { PublicElderlyCaseSummary } from '@/types'
 
 function CampaignsContent() {
   const { t } = useTranslation()
+  const router = useRouter()
   const searchParams = useSearchParams()
   const zakatParam = searchParams.get('zakat')
   const orgParam = searchParams.get('org')
@@ -24,6 +28,20 @@ function CampaignsContent() {
   usePageTitle(t('campaigns.pageTitle'))
   const { campaigns, loading, loadingMore, hasMore, error, loadMore } =
     usePublicCampaigns({ zakat, org })
+  const [elderlyCases, setElderlyCases] = useState<PublicElderlyCaseSummary[]>(
+    []
+  )
+
+  useEffect(() => {
+    if (org) return
+    let active = true
+    void elderlyService.getPublicCases(8, 0, zakat).then(res => {
+      if (active && !res.error) setElderlyCases(res.data ?? [])
+    })
+    return () => {
+      active = false
+    }
+  }, [zakat, org])
   // The org filter arrives as an id with no name attached; the campaign
   // rows carry their org_name, so the active-filter pill can name it.
   const orgName = campaigns[0]?.org_name
@@ -40,45 +58,52 @@ function CampaignsContent() {
     <AppLayout>
       <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          <h1 className="text-3xl font-bold text-gray-900">
+          <h1 className="text-3xl font-bold text-foreground">
             {t('campaigns.title')}
           </h1>
           <Link
             href="/"
-            className="font-medium text-indigo-600 hover:text-indigo-700"
+            className="shrink-0 whitespace-nowrap font-medium text-primary hover:text-primary"
           >
             {t('common.backHome')}
           </Link>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span className="text-sm font-medium text-gray-500">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-sm font-medium text-muted-foreground">
               {t('campaigns.filter')}
             </span>
-            <Link
-              href={buildHref(!zakat)}
+            {/* Real toggle button (aria-pressed) rather than a link styled
+                as a checkbox — the state must be announced to assistive
+                tech; the URL still updates for shareable deep links. */}
+            <button
+              type="button"
+              aria-pressed={zakat}
+              onClick={() => router.push(buildHref(!zakat))}
               className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
                 zakat
-                  ? 'border-green-600 bg-green-600 text-white hover:bg-green-700'
-                  : 'border-gray-300 bg-white text-gray-700 hover:border-indigo-400 hover:text-indigo-600'
+                  ? 'border-success bg-success text-white hover:bg-success/90'
+                  : 'border-border bg-card text-foreground hover:border-primary hover:text-primary'
               }`}
             >
               <span
                 aria-hidden="true"
                 className={`flex h-4 w-4 items-center justify-center rounded-sm border ${
-                  zakat ? 'border-white bg-transparent' : 'border-gray-400'
+                  zakat
+                    ? 'border-white bg-transparent'
+                    : 'border-muted-foreground'
                 }`}
               >
                 {zakat && <Check className="h-3 w-3" strokeWidth={3} />}
               </span>
               {t('campaigns.zakatEligible')}
-            </Link>
+            </button>
             {org && orgName && (
               <Link
                 href="/campaigns"
                 aria-label={t('campaigns.clearOrgFilter')}
-                className="inline-flex items-center gap-2 rounded-full border border-indigo-600 bg-indigo-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-indigo-700"
+                className="inline-flex items-center gap-2 rounded-full border border-primary bg-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-primary/90"
               >
                 {t('campaigns.orgFilter', { name: orgName })}
                 <X className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
@@ -87,27 +112,27 @@ function CampaignsContent() {
             {zakat && (
               <Link
                 href="/campaigns"
-                className="text-sm text-gray-500 hover:text-gray-700 hover:underline"
+                className="text-sm text-muted-foreground hover:text-foreground hover:underline"
               >
                 {t('campaigns.clearFilter')}
               </Link>
             )}
           </div>
           {!loading && !error && campaigns.length > 0 && (
-            <p className="text-sm text-gray-500" role="status">
+            <p className="text-sm text-muted-foreground" role="status">
               {t('campaigns.showingCount', { count: campaigns.length })}
             </p>
           )}
         </div>
         {zakat && (
-          <p className="-mt-4 text-sm text-gray-500">
+          <p className="-mt-4 text-sm text-muted-foreground">
             {t('campaigns.zakatHint')}
           </p>
         )}
 
         {loading && (
           <div
-            className="py-12 text-center text-gray-500"
+            className="py-12 text-center text-muted-foreground"
             role="status"
             aria-live="polite"
           >
@@ -116,20 +141,41 @@ function CampaignsContent() {
         )}
 
         {error && (
-          <div className="py-12 text-center text-red-600" role="alert">
+          <div className="py-12 text-center text-destructive" role="alert">
             {t('campaigns.error')}
           </div>
+        )}
+
+        {!org && elderlyCases.length > 0 && (
+          <section className="space-y-4">
+            <div className="flex items-baseline justify-between">
+              <h2 className="text-xl font-semibold text-foreground">
+                {t('nav.sponsorships')}
+              </h2>
+              <Link
+                href="/sponsorships"
+                className="text-sm font-medium text-primary hover:underline"
+              >
+                View all →
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {elderlyCases.map(item => (
+                <ElderlyCaseCard key={item.id} item={item} />
+              ))}
+            </div>
+          </section>
         )}
 
         {!loading && !error && campaigns.length === 0 && (
           <div className="space-y-6 py-12">
             {zakat && (
-              <p className="text-center text-gray-500">
+              <p className="text-center text-muted-foreground">
                 {t('campaigns.emptyZakat')}
               </p>
             )}
             {org && (
-              <p className="text-center text-gray-500">
+              <p className="text-center text-muted-foreground">
                 {t('campaigns.emptyOrg')}
               </p>
             )}
@@ -137,13 +183,13 @@ function CampaignsContent() {
               <div className="flex flex-col items-center gap-3">
                 <Link
                   href="/org/request"
-                  className="inline-block rounded-md bg-indigo-600 px-6 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
+                  className="inline-block rounded-md bg-primary px-6 py-2.5 text-sm font-medium text-white hover:bg-primary/90"
                 >
                   {t('getInvolved.orgsCta')}
                 </Link>
                 <Link
                   href="/campaigns"
-                  className="text-sm text-gray-500 hover:text-gray-700 hover:underline"
+                  className="text-sm text-muted-foreground hover:text-foreground hover:underline"
                 >
                   {t('campaigns.clearFilters')}
                 </Link>
@@ -166,7 +212,7 @@ function CampaignsContent() {
                   type="button"
                   onClick={loadMore}
                   disabled={loadingMore}
-                  className="rounded-md border border-indigo-600 px-6 py-2.5 text-sm font-medium text-indigo-600 hover:bg-indigo-50 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="rounded-md border border-primary px-6 py-2.5 text-sm font-medium text-primary hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {loadingMore
                     ? t('campaigns.loadingMore')
@@ -187,7 +233,7 @@ export default function CampaignsPage() {
     <Suspense
       fallback={
         <AppLayout>
-          <div className="py-12 text-center text-gray-500">
+          <div className="py-12 text-center text-muted-foreground">
             {t('common.loading')}
           </div>
         </AppLayout>

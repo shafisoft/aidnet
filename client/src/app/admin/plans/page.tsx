@@ -132,13 +132,15 @@ export default function AdminPlansPage() {
     return (
       <ConsoleShell variant="admin">
         <div className="py-12 text-center">
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="text-2xl font-bold text-foreground">
             {t('errors.accessDenied')}
           </h1>
-          <p className="mt-2 text-gray-600">{t('errors.accessDeniedBody')}</p>
+          <p className="mt-2 text-muted-foreground">
+            {t('errors.accessDeniedBody')}
+          </p>
           <Link
             href="/"
-            className="mt-4 inline-block text-blue-600 hover:underline"
+            className="mt-4 inline-block text-primary hover:underline"
           >
             {t('common.backToHome')}
           </Link>
@@ -160,20 +162,20 @@ export default function AdminPlansPage() {
               setEditingPlan(null)
               setForm(emptyForm)
             }}
-            className="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+            className="rounded bg-primary px-4 py-2 text-white hover:bg-primary/90"
           >
             {t('admin.createPlan')}
           </button>
         </div>
 
         {(showCreate || editingPlan) && (
-          <div className="space-y-4 rounded-lg bg-white p-6 shadow">
+          <div className="space-y-4 rounded-lg bg-card p-6 shadow">
             <h2 className="text-lg font-semibold">
               {editingPlan ? t('admin.editPlan') : t('admin.createPlan')}
             </h2>
             <div className="grid gap-4 md:grid-cols-2">
               <div>
-                <label className="block text-sm font-medium text-gray-700">
+                <label className="block text-sm font-medium text-foreground">
                   {t('common.nameLabel')}
                 </label>
                 <input
@@ -184,7 +186,7 @@ export default function AdminPlansPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">
+                <label className="block text-sm font-medium text-foreground">
                   {t('common.descriptionLabel')}
                 </label>
                 <input
@@ -197,7 +199,7 @@ export default function AdminPlansPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">
+                <label className="block text-sm font-medium text-foreground">
                   {t('admin.priceMonthly')}
                 </label>
                 <input
@@ -210,7 +212,7 @@ export default function AdminPlansPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">
+                <label className="block text-sm font-medium text-foreground">
                   {t('admin.priceYearly')}
                 </label>
                 <input
@@ -223,7 +225,7 @@ export default function AdminPlansPage() {
                 />
               </div>
               <div className="md:col-span-2">
-                <span className="block text-sm font-medium text-gray-700">
+                <span className="block text-sm font-medium text-foreground">
                   {t('admin.features')}
                 </span>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -237,8 +239,8 @@ export default function AdminPlansPage() {
                         onClick={() => toggleFeature(key)}
                         className={`rounded-full border px-3 py-1.5 text-sm ${
                           selected
-                            ? 'border-blue-600 bg-blue-600 text-white'
-                            : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50'
+                            ? 'border-primary bg-primary text-white'
+                            : 'border-border bg-card text-foreground hover:bg-muted'
                         }`}
                       >
                         {t(`features.${key}`, { defaultValue: key })}
@@ -252,7 +254,7 @@ export default function AdminPlansPage() {
               <button
                 onClick={editingPlan ? handleUpdate : handleCreate}
                 disabled={saving || !form.name}
-                className="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 disabled:opacity-50"
+                className="rounded bg-primary px-4 py-2 text-white hover:bg-primary/90 disabled:opacity-50"
               >
                 {saving
                   ? t('common.saving')
@@ -265,7 +267,7 @@ export default function AdminPlansPage() {
                   setShowCreate(false)
                   setEditingPlan(null)
                 }}
-                className="rounded bg-gray-200 px-4 py-2 hover:bg-gray-300"
+                className="rounded bg-muted px-4 py-2 hover:bg-border"
               >
                 {t('common.cancel')}
               </button>
@@ -276,38 +278,38 @@ export default function AdminPlansPage() {
         {loading ? (
           <div>{t('common.loading')}</div>
         ) : (
-          <div className="overflow-hidden rounded-lg bg-white shadow">
+          <div className="overflow-hidden rounded-lg bg-card shadow">
             <table className="w-full">
-              <thead className="bg-gray-50">
+              <thead className="bg-muted">
                 <tr>
-                  <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                  <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                     {t('common.nameLabel')}
                   </th>
-                  <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                  <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                     {t('common.descriptionLabel')}
                   </th>
-                  <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                  <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                     {t('billing.monthly')}
                   </th>
-                  <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                  <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                     {t('billing.yearly')}
                   </th>
-                  <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                  <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                     {t('admin.headerFeatures')}
                   </th>
-                  <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                  <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                     {t('common.statusLabel')}
                   </th>
-                  <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                  <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                     {t('common.actionsLabel')}
                   </th>
                 </tr>
               </thead>
               <tbody className="divide-y">
                 {plans.map(plan => (
-                  <tr key={plan.id} className="hover:bg-gray-50">
+                  <tr key={plan.id} className="hover:bg-muted">
                     <td className="px-4 py-3 font-medium">{plan.name}</td>
-                    <td className="px-4 py-3 text-gray-600">
+                    <td className="px-4 py-3 text-muted-foreground">
                       {plan.description || '-'}
                     </td>
                     <td className="px-4 py-3">
@@ -323,7 +325,7 @@ export default function AdminPlansPage() {
                         {(plan.features || []).map(f => (
                           <span
                             key={f}
-                            className="rounded bg-blue-100 px-2 py-1 text-xs text-blue-800"
+                            className="rounded bg-primary/10 px-2 py-1 text-xs text-primary"
                           >
                             {t(`features.${f}`, { defaultValue: f })}
                           </span>
@@ -332,7 +334,7 @@ export default function AdminPlansPage() {
                     </td>
                     <td className="px-4 py-3">
                       <span
-                        className={`rounded px-2 py-1 text-xs ${plan.is_active ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}
+                        className={`rounded px-2 py-1 text-xs ${plan.is_active ? 'bg-success/10 text-success' : 'bg-destructive/10 text-destructive'}`}
                       >
                         {plan.is_active
                           ? t('status.active')
@@ -343,13 +345,13 @@ export default function AdminPlansPage() {
                       <div className="flex gap-2">
                         <button
                           onClick={() => openEdit(plan)}
-                          className="text-sm text-blue-600 hover:underline"
+                          className="text-sm text-primary hover:underline"
                         >
                           {t('common.edit')}
                         </button>
                         <button
                           onClick={() => handleToggleActive(plan)}
-                          className="text-sm text-orange-600 hover:underline"
+                          className="text-sm text-warning hover:underline"
                         >
                           {plan.is_active
                             ? t('admin.deactivate')
@@ -363,7 +365,7 @@ export default function AdminPlansPage() {
                   <tr>
                     <td
                       colSpan={7}
-                      className="px-4 py-8 text-center text-gray-500"
+                      className="px-4 py-8 text-center text-muted-foreground"
                     >
                       {t('admin.noPlans')}
                     </td>

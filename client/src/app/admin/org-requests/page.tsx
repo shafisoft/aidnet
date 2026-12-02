@@ -28,7 +28,7 @@ function OrgRequestContent() {
   if (adminLoading) {
     return (
       <ConsoleShell variant="admin">
-        <div className="py-12 text-center text-gray-500">
+        <div className="py-12 text-center text-muted-foreground">
           {t('admin.checkingPermissions')}
         </div>
       </ConsoleShell>
@@ -39,11 +39,13 @@ function OrgRequestContent() {
     return (
       <ConsoleShell variant="admin">
         <div className="mx-auto max-w-3xl space-y-4 px-4 py-12 text-center">
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="text-2xl font-bold text-foreground">
             {t('errors.accessDenied')}
           </h1>
-          <p className="text-gray-600">{t('errors.systemAdminRequired')}</p>
-          <Link href="/" className="text-indigo-600 hover:underline">
+          <p className="text-muted-foreground">
+            {t('errors.systemAdminRequired')}
+          </p>
+          <Link href="/" className="text-primary hover:underline">
             {t('common.goHome')}
           </Link>
         </div>
@@ -118,7 +120,7 @@ function OrgRequestContent() {
     <ConsoleShell variant="admin">
       <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          <h1 className="text-3xl font-bold text-gray-900">
+          <h1 className="text-3xl font-bold text-foreground">
             {t('admin.requestsTitle')}
           </h1>
         </div>
@@ -127,8 +129,8 @@ function OrgRequestContent() {
           <div
             className={`rounded-md p-4 ${
               feedback.type === 'success'
-                ? 'bg-green-50 text-green-800'
-                : 'bg-red-50 text-red-800'
+                ? 'bg-success/10 text-success'
+                : 'bg-destructive/10 text-destructive'
             }`}
           >
             {feedback.message}
@@ -143,8 +145,8 @@ function OrgRequestContent() {
               onClick={() => setStatusFilter(status)}
               className={`rounded-md px-4 py-2 text-sm font-medium ${
                 statusFilter === status
-                  ? 'bg-indigo-600 text-white'
-                  : 'bg-white text-gray-700 hover:bg-gray-50'
+                  ? 'bg-primary text-white'
+                  : 'bg-card text-foreground hover:bg-muted'
               }`}
             >
               {filterLabel(status)}
@@ -153,11 +155,13 @@ function OrgRequestContent() {
         </div>
 
         {loading && (
-          <div className="py-8 text-gray-500">{t('admin.loadingRequests')}</div>
+          <div className="py-8 text-muted-foreground">
+            {t('admin.loadingRequests')}
+          </div>
         )}
 
         {!loading && filteredRequests.length === 0 && (
-          <div className="rounded-lg bg-white p-8 text-center text-gray-500 shadow">
+          <div className="rounded-lg bg-card p-8 text-center text-muted-foreground shadow">
             {t('admin.noRequests')}
           </div>
         )}
@@ -165,20 +169,20 @@ function OrgRequestContent() {
         {!loading && filteredRequests.length > 0 && (
           <div className="space-y-4">
             {filteredRequests.map(request => (
-              <div key={request.id} className="rounded-lg bg-white p-6 shadow">
+              <div key={request.id} className="rounded-lg bg-card p-6 shadow">
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
                     <div className="flex items-center gap-3">
-                      <h2 className="text-xl font-semibold text-gray-900">
+                      <h2 className="text-xl font-semibold text-foreground">
                         {request.org_name}
                       </h2>
                       <span
                         className={`rounded-full px-3 py-1 text-xs font-medium ${
                           request.status === 'pending'
-                            ? 'bg-yellow-100 text-yellow-800'
+                            ? 'bg-warning/10 text-warning'
                             : request.status === 'approved'
-                              ? 'bg-green-100 text-green-800'
-                              : 'bg-red-100 text-red-800'
+                              ? 'bg-success/10 text-success'
+                              : 'bg-destructive/10 text-destructive'
                         }`}
                       >
                         {t(`status.${request.status}`, {
@@ -186,15 +190,15 @@ function OrgRequestContent() {
                         })}
                       </span>
                     </div>
-                    <p className="mt-1 text-sm text-gray-500">
+                    <p className="mt-1 text-sm text-muted-foreground">
                       /{request.org_slug}
                     </p>
                     {request.org_description && (
-                      <p className="mt-3 text-gray-700">
+                      <p className="mt-3 text-foreground">
                         {request.org_description}
                       </p>
                     )}
-                    <div className="mt-4 flex flex-wrap gap-4 text-sm text-gray-600">
+                    <div className="mt-4 flex flex-wrap gap-4 text-sm text-muted-foreground">
                       <span>
                         <strong>{t('admin.submittedLabel')}</strong>{' '}
                         {new Date(request.requested_at).toLocaleString()}
@@ -211,8 +215,8 @@ function OrgRequestContent() {
                       )}
                     </div>
                     {request.rejection_reason && (
-                      <div className="mt-3 rounded-md bg-red-50 p-3">
-                        <p className="text-sm font-medium text-red-900">
+                      <div className="mt-3 rounded-md bg-destructive/10 p-3">
+                        <p className="text-sm font-medium text-destructive">
                           {t('admin.rejectionReason', {
                             reason: request.rejection_reason,
                           })}
@@ -226,7 +230,7 @@ function OrgRequestContent() {
                       <>
                         <button
                           onClick={() => setSelectedRequest(request.id)}
-                          className="rounded-md bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700 disabled:opacity-50"
+                          className="rounded-md bg-success px-4 py-2 text-sm font-medium text-white hover:bg-success/90 disabled:opacity-50"
                           disabled={actionLoading}
                         >
                           {t('admin.review')}
@@ -261,9 +265,9 @@ function OrgRequestContent() {
             }}
             tabIndex={-1}
           >
-            <div className="w-full max-w-lg rounded-lg bg-white p-6 shadow-xl">
+            <div className="w-full max-w-lg rounded-lg bg-card p-6 shadow-xl">
               <div className="mb-4 flex items-start justify-between">
-                <h3 className="text-xl font-semibold text-gray-900">
+                <h3 className="text-xl font-semibold text-foreground">
                   {t('admin.reviewModal')}
                 </h3>
                 <button
@@ -272,7 +276,7 @@ function OrgRequestContent() {
                     setRejectionReason('')
                   }}
                   aria-label={t('common.closeDialog')}
-                  className="text-gray-400 hover:text-gray-600"
+                  className="text-muted-foreground hover:text-muted-foreground"
                 >
                   ✕
                 </button>
@@ -280,56 +284,56 @@ function OrgRequestContent() {
 
               <div className="space-y-4">
                 <div>
-                  <p className="text-sm font-medium text-gray-700">
+                  <p className="text-sm font-medium text-foreground">
                     {t('admin.orgLabel')}
                   </p>
-                  <p className="text-lg font-semibold text-gray-900">
+                  <p className="text-lg font-semibold text-foreground">
                     {selectedRequestData.org_name}
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-sm font-medium text-gray-700">
+                  <p className="text-sm font-medium text-foreground">
                     {t('admin.urlSlugLabel')}
                   </p>
-                  <p className="font-mono text-sm text-gray-900">
+                  <p className="font-mono text-sm text-foreground">
                     /{selectedRequestData.org_slug}
                   </p>
                 </div>
 
                 {selectedRequestData.org_description && (
                   <div>
-                    <p className="text-sm font-medium text-gray-700">
+                    <p className="text-sm font-medium text-foreground">
                       {t('common.descriptionLabel')}:
                     </p>
-                    <p className="text-gray-700">
+                    <p className="text-foreground">
                       {selectedRequestData.org_description}
                     </p>
                   </div>
                 )}
 
                 <div>
-                  <p className="text-sm font-medium text-gray-700">
+                  <p className="text-sm font-medium text-foreground">
                     {t('admin.submittedBy')}
                   </p>
-                  <p className="text-gray-900">
+                  <p className="text-foreground">
                     {selectedRequestData.user_email}
                   </p>
                   {selectedRequestData.user_name && (
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-muted-foreground">
                       {selectedRequestData.user_name}
                     </p>
                   )}
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-700">
+                  <label className="mb-2 block text-sm font-medium text-foreground">
                     {t('admin.rejectionReasonLabel')}
                   </label>
                   <textarea
                     value={rejectionReason}
                     onChange={e => setRejectionReason(e.target.value)}
-                    className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full rounded-md border border-border px-3 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-ring"
                     rows={3}
                     placeholder={t('admin.rejectionPlaceholder')}
                   />
@@ -338,14 +342,14 @@ function OrgRequestContent() {
                 <div className="flex gap-3">
                   <button
                     onClick={() => handleApprove(selectedRequestData.id)}
-                    className="flex-1 rounded-md bg-green-600 px-4 py-2 text-white hover:bg-green-700 disabled:opacity-50"
+                    className="flex-1 rounded-md bg-success px-4 py-2 text-white hover:bg-success/90 disabled:opacity-50"
                     disabled={actionLoading}
                   >
                     {t('admin.approve')}
                   </button>
                   <button
                     onClick={() => handleReject(selectedRequestData.id)}
-                    className="flex-1 rounded-md bg-red-600 px-4 py-2 text-white hover:bg-red-700 disabled:opacity-50"
+                    className="flex-1 rounded-md bg-destructive px-4 py-2 text-white hover:bg-destructive/90 disabled:opacity-50"
                     disabled={actionLoading}
                   >
                     {t('admin.reject')}
