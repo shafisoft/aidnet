@@ -10,11 +10,14 @@ import { useState } from 'react'
 import {
   Building2,
   ChevronDown,
+  HeartHandshake,
   Inbox,
   LayoutDashboard,
   LogOut,
   Megaphone,
+  PlusCircle,
   Search,
+  ShieldCheck,
   User,
 } from 'lucide-react'
 import { LanguageSwitcher } from './LanguageSwitcher'
@@ -59,8 +62,14 @@ function drawerIcon(href: string) {
       return <LayoutDashboard className="h-5 w-5" aria-hidden="true" />
     case '/dashboard/campaigns':
       return <Megaphone className="h-5 w-5" aria-hidden="true" />
+    case '/dashboard/campaigns/new':
+      return <PlusCircle className="h-5 w-5" aria-hidden="true" />
     case '/campaigns':
       return <Search className="h-5 w-5" aria-hidden="true" />
+    case '/sponsorships':
+      return <HeartHandshake className="h-5 w-5" aria-hidden="true" />
+    case '/admin':
+      return <ShieldCheck className="h-5 w-5" aria-hidden="true" />
     case '/orgs':
     case '/manage/orgs':
       return <Building2 className="h-5 w-5" aria-hidden="true" />

@@ -30,6 +30,7 @@
   "nav": {
     "brand": "AidNet",
     "campaigns": "ক্যাম্পেইন",
+    "sponsorships": "বয়স্ক ভাতা",
     "organizations": "সংগঠন",
     "dashboard": "ড্যাশবোর্ড",
     "requestOrg": "সংগঠনের আবেদন করুন",
@@ -719,6 +720,7 @@
     "adminSections": {
       "overview": "ওভারভিউ",
       "campaigns": "ক্যাম্পেইন রিভিউ",
+      "sponsorships": "বয়স্ক ভাতা",
       "orgRequests": "সংস্থার আবেদন",
       "orgs": "সংস্থাসমূহ",
       "plans": "প্ল্যান",

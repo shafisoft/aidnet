@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { FileText, Info, LogIn, LogOut, Mail, Shield, User } from 'lucide-react'
 
 export interface DrawerLink {
   href: string
@@ -77,10 +78,26 @@ export function MobileDrawer({
   }, [open, contentMounted, onClose])
 
   const secondaryLinks = [
-    { href: '/about', label: t('footer.about') },
-    { href: '/privacy', label: t('footer.privacy') },
-    { href: '/terms', label: t('footer.terms') },
-    { href: '/contact', label: t('footer.contact') },
+    {
+      href: '/about',
+      label: t('footer.about'),
+      icon: <Info className="h-5 w-5" aria-hidden="true" />,
+    },
+    {
+      href: '/privacy',
+      label: t('footer.privacy'),
+      icon: <Shield className="h-5 w-5" aria-hidden="true" />,
+    },
+    {
+      href: '/terms',
+      label: t('footer.terms'),
+      icon: <FileText className="h-5 w-5" aria-hidden="true" />,
+    },
+    {
+      href: '/contact',
+      label: t('footer.contact'),
+      icon: <Mail className="h-5 w-5" aria-hidden="true" />,
+    },
   ]
 
   return (
@@ -178,9 +195,17 @@ export function MobileDrawer({
                       className={linkClass}
                       onClick={onClose}
                     >
-                      {t('nav.profile')}
-                      <span className="block truncate text-sm text-muted-foreground">
-                        {user.email}
+                      <span
+                        className="flex-none text-muted-foreground"
+                        aria-hidden="true"
+                      >
+                        <User className="h-5 w-5" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        {t('nav.profile')}
+                        <span className="block truncate text-sm text-muted-foreground">
+                          {user.email}
+                        </span>
                       </span>
                     </Link>
                   </li>
@@ -190,6 +215,12 @@ export function MobileDrawer({
                       onClick={onSignOut}
                       className={`w-full text-left ${linkClass}`}
                     >
+                      <span
+                        className="flex-none text-muted-foreground"
+                        aria-hidden="true"
+                      >
+                        <LogOut className="h-5 w-5" />
+                      </span>
                       {t('nav.signOut')}
                     </button>
                   </li>
@@ -202,6 +233,12 @@ export function MobileDrawer({
                       className={linkClass}
                       onClick={onClose}
                     >
+                      <span
+                        className="flex-none text-muted-foreground"
+                        aria-hidden="true"
+                      >
+                        <LogIn className="h-5 w-5" />
+                      </span>
                       {t('nav.signIn')}
                     </Link>
                   </li>
@@ -218,6 +255,12 @@ export function MobileDrawer({
                       className={`${linkClass} text-sm`}
                       onClick={onClose}
                     >
+                      <span
+                        className="flex-none text-muted-foreground"
+                        aria-hidden="true"
+                      >
+                        {link.icon}
+                      </span>
                       {link.label}
                     </Link>
                   </li>

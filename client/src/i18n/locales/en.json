@@ -30,6 +30,7 @@
   "nav": {
     "brand": "AidNet",
     "campaigns": "Campaigns",
+    "sponsorships": "Elderly Care",
     "organizations": "Organizations",
     "dashboard": "Dashboard",
     "requestOrg": "Request an organization",
@@ -719,6 +720,7 @@
     "adminSections": {
       "overview": "Overview",
       "campaigns": "Campaign review",
+      "sponsorships": "Elderly care",
       "orgRequests": "Org requests",
       "orgs": "Organizations",
       "plans": "Plans",

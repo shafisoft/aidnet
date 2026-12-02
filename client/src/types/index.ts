@@ -33,6 +33,24 @@ export type {
 } from './subscription'
 export type { ServiceData, ApiResponse } from './api'
 export type {
+  ElderlyCaseStatus,
+  ElderlyGender,
+  SponsorshipStatus,
+  AllowancePaymentStatus,
+  ElderlyPaymentDetails,
+  PublicElderlyCaseSummary,
+  PublicElderlyCaseDetail,
+  MyElderlyCaseRequest,
+  MySponsorship,
+  AllowancePayment,
+  SystemElderlySponsorInfo,
+  SystemElderlyCase,
+  SystemAllowancePayment,
+  SubmitElderlyCaseRequestDto,
+  SaveElderlyCaseDto,
+  ReportAllowancePaymentDto,
+} from './sponsorship'
+export type {
   Campaign,
   CampaignStatus,
   CampaignTag,

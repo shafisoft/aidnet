@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next'
 import {
   Building2,
   CreditCard,
+  HeartHandshake,
   Inbox,
   Layers,
   LayoutDashboard,
@@ -24,6 +25,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { useOrganization } from '@/hooks/useOrganization'
 import { usePermissions } from '@/hooks/usePermissions'
 import { useSubscription } from '@/hooks/useSubscription'
+import { useSystemAdmin } from '@/hooks/useSystemAdmin'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { MobileDrawer, type DrawerGroup, type DrawerLink } from './MobileDrawer'
 import {
@@ -64,6 +66,9 @@ function sectionIcon(href: string) {
       return <ShieldCheck className={iconClass} aria-hidden="true" />
     case '/admin/campaigns':
       return <Megaphone className={iconClass} aria-hidden="true" />
+    case '/admin/sponsorships':
+    case '/sponsorships':
+      return <HeartHandshake className={iconClass} aria-hidden="true" />
     case '/admin/org-requests':
       return <Inbox className={iconClass} aria-hidden="true" />
     case '/admin/orgs':
@@ -88,6 +93,7 @@ export function ConsoleShell({
 }) {
   const { t } = useTranslation()
   const { user, signOut } = useAuth()
+  const { isSystemAdmin } = useSystemAdmin()
   const { currentOrg } = useOrganization()
   const { isOrgAdmin, isOrgOwner } = usePermissions()
   const { hasFeature } = useSubscription(currentOrg?.id ?? '')
@@ -189,6 +195,8 @@ export function ConsoleShell({
             <>
               <div className="my-3 border-t" role="presentation" />
               {sidebarLink('/campaigns', 'nav.discover')}
+              {sidebarLink('/sponsorships', 'nav.sponsorships')}
+              {isSystemAdmin && sidebarLink('/admin', 'nav.admin')}
             </>
           )}
         </nav>

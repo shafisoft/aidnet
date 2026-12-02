@@ -17,13 +17,14 @@ describe('buildNavModel', () => {
       isSystemAdmin: false,
     })
 
-    expect(hrefs(model)).toEqual(['/campaigns', '/orgs'])
+    expect(hrefs(model)).toEqual(['/campaigns', '/sponsorships', '/orgs'])
     expect(model.organizationsMenu).toBeNull()
     expect(model.drawerGroups).toEqual([
       {
         label: null,
         links: [
           { href: '/campaigns', label: 'nav.campaigns' },
+          { href: '/sponsorships', label: 'nav.sponsorships' },
           { href: '/orgs', label: 'nav.organizations' },
         ],
       },
@@ -39,6 +40,7 @@ describe('buildNavModel', () => {
 
     expect(hrefs(model)).toEqual([
       '/campaigns',
+      '/sponsorships',
       '/dashboard/campaigns/new',
       'organizations-menu',
       '/dashboard',
@@ -52,6 +54,7 @@ describe('buildNavModel', () => {
     })
     expect(model.drawerGroups[0].links.map(l => l.href)).toEqual([
       '/campaigns',
+      '/sponsorships',
       '/dashboard/campaigns/new',
       '/manage/orgs',
       '/org/request',
@@ -71,6 +74,7 @@ describe('buildNavModel', () => {
       '/dashboard/campaigns',
       'organizations-menu',
       '/campaigns',
+      '/sponsorships',
     ])
     expect(model.organizationsMenu).toEqual({
       contextOrgName: 'Hope Foundation',
@@ -87,6 +91,7 @@ describe('buildNavModel', () => {
       '/dashboard/campaigns',
       '/manage/orgs',
       '/campaigns',
+      '/sponsorships',
     ])
   })
 
@@ -105,12 +110,14 @@ describe('buildNavModel', () => {
       '/dashboard/campaigns',
       'organizations-menu',
       '/campaigns',
+      '/sponsorships',
     ])
     expect(model.drawerGroups[0].links.map(l => l.href)).toEqual([
       '/dashboard',
       '/dashboard/campaigns',
       '/manage/orgs',
       '/campaigns',
+      '/sponsorships',
       '/admin',
     ])
   })
@@ -125,6 +132,7 @@ describe('buildNavModel', () => {
     expect(hrefs(model)).toEqual([
       '/campaigns',
       '/admin',
+      '/sponsorships',
       '/dashboard/campaigns/new',
       'organizations-menu',
       '/dashboard',

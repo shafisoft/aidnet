@@ -1,6 +1,6 @@
 'use client'
 
-import { Suspense } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useTranslation } from 'react-i18next'
@@ -8,9 +8,12 @@ import { Check, X } from 'lucide-react'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { usePublicCampaigns } from '@/hooks/usePublicCampaigns'
 import { CampaignCard } from '@/components/campaign/CampaignCard'
+import { ElderlyCaseCard } from '@/components/sponsorship/ElderlyCaseCard'
 import { GetInvolved } from '@/components/marketing/GetInvolved'
 import { isUuid } from '@/hooks/useQueryParam'
 import { usePageTitle } from '@/hooks/usePageTitle'
+import { elderlyService } from '@/services/ElderlyService'
+import type { PublicElderlyCaseSummary } from '@/types'
 
 function CampaignsContent() {
   const { t } = useTranslation()
@@ -25,6 +28,20 @@ function CampaignsContent() {
   usePageTitle(t('campaigns.pageTitle'))
   const { campaigns, loading, loadingMore, hasMore, error, loadMore } =
     usePublicCampaigns({ zakat, org })
+  const [elderlyCases, setElderlyCases] = useState<PublicElderlyCaseSummary[]>(
+    []
+  )
+
+  useEffect(() => {
+    if (org) return
+    let active = true
+    void elderlyService.getPublicCases(8, 0, zakat).then(res => {
+      if (active && !res.error) setElderlyCases(res.data ?? [])
+    })
+    return () => {
+      active = false
+    }
+  }, [zakat, org])
   // The org filter arrives as an id with no name attached; the campaign
   // rows carry their org_name, so the active-filter pill can name it.
   const orgName = campaigns[0]?.org_name
@@ -127,6 +144,27 @@ function CampaignsContent() {
           <div className="py-12 text-center text-destructive" role="alert">
             {t('campaigns.error')}
           </div>
+        )}
+
+        {!org && elderlyCases.length > 0 && (
+          <section className="space-y-4">
+            <div className="flex items-baseline justify-between">
+              <h2 className="text-xl font-semibold text-foreground">
+                {t('nav.sponsorships')}
+              </h2>
+              <Link
+                href="/sponsorships"
+                className="text-sm font-medium text-primary hover:underline"
+              >
+                View all →
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {elderlyCases.map(item => (
+                <ElderlyCaseCard key={item.id} item={item} />
+              ))}
+            </div>
+          </section>
         )}
 
         {!loading && !error && campaigns.length === 0 && (

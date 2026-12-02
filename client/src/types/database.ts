@@ -75,6 +75,10 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      commit_elderly_sponsorship: {
+        Args: { p_case_id: string; p_monthly_amount: number; p_note?: string }
+        Returns: string
+      }
       confirm_donation_report: {
         Args: { p_report_id: string }
         Returns: boolean
@@ -311,6 +315,38 @@ export type Database = {
           role: string
         }[]
       }
+      get_my_allowance_payments: {
+        Args: { p_sponsorship_id: string }
+        Returns: {
+          amount: number
+          billing_month: string
+          created_at: string
+          currency: string
+          id: string
+          method: string
+          note: string
+          reference: string
+          review_note: string
+          sponsorship_id: string
+          status: string
+        }[]
+      }
+      get_my_elderly_case_requests: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          age: number
+          area: string
+          created_at: string
+          currency: string
+          display_name: string
+          gender: string
+          id: string
+          monthly_target: number
+          review_note: string
+          status: string
+          story: string
+        }[]
+      }
       get_my_org_requests: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -359,6 +395,29 @@ export type Database = {
           isOneToOne: false
           isSetofReturn: true
         }
+      }
+      get_my_sponsorships: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          area: string
+          case_id: string
+          case_status: string
+          committed_amount: number
+          currency: string
+          current_month_status: string
+          display_name: string
+          ended_at: string
+          full_address: string
+          full_name: string
+          id: string
+          monthly_amount: number
+          monthly_target: number
+          note: string
+          payment_details: Json
+          phone: string
+          started_at: string
+          status: string
+        }[]
       }
       get_my_subscription: {
         Args: { p_org_id: string }
@@ -525,6 +584,52 @@ export type Database = {
           donor_name: string
           id: string
           method: string
+        }[]
+      }
+      get_public_elderly_case: {
+        Args: { p_case_id: string }
+        Returns: {
+          age: number
+          area: string
+          can_view_private: boolean
+          committed_amount: number
+          created_at: string
+          currency: string
+          display_name: string
+          full_address: string
+          full_name: string
+          gender: string
+          id: string
+          is_zakat_eligible: boolean
+          monthly_target: number
+          my_monthly_amount: number
+          my_sponsorship_id: string
+          my_sponsorship_status: string
+          payment_details: Json
+          phone: string
+          photo_url: string
+          sponsor_count: number
+          status: string
+          story: string
+        }[]
+      }
+      get_public_elderly_cases: {
+        Args: { p_limit?: number; p_offset?: number; p_zakat_only?: boolean }
+        Returns: {
+          age: number
+          area: string
+          committed_amount: number
+          created_at: string
+          currency: string
+          display_name: string
+          gender: string
+          id: string
+          is_zakat_eligible: boolean
+          monthly_target: number
+          photo_url: string
+          sponsor_count: number
+          status: string
+          story: string
         }[]
       }
       get_public_org_by_slug: {
@@ -711,6 +816,17 @@ export type Database = {
         Args: { target_org_id: string; target_user_id: string }
         Returns: boolean
       }
+      report_allowance_payment: {
+        Args: {
+          p_amount: number
+          p_billing_month: string
+          p_method?: string
+          p_note?: string
+          p_reference?: string
+          p_sponsorship_id: string
+        }
+        Returns: string
+      }
       report_campaign:
         | {
             Args: {
@@ -792,6 +908,18 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      submit_elderly_case_request: {
+        Args: {
+          p_age?: number
+          p_area?: string
+          p_display_name: string
+          p_gender?: string
+          p_monthly_target?: number
+          p_phone?: string
+          p_story?: string
+        }
+        Returns: string
+      }
       submit_org_request: {
         Args: {
           p_org_description?: string
@@ -813,6 +941,89 @@ export type Database = {
       sync_campaign_raised: {
         Args: { p_campaign_id: string }
         Returns: undefined
+      }
+      system_end_sponsorship: {
+        Args: { p_note?: string; p_sponsorship_id: string }
+        Returns: undefined
+      }
+      system_list_allowance_payments: {
+        Args: { p_billing_month?: string; p_status?: string }
+        Returns: {
+          amount: number
+          billing_month: string
+          case_display_name: string
+          case_id: string
+          created_at: string
+          currency: string
+          donor_email: string
+          donor_id: string
+          donor_name: string
+          id: string
+          method: string
+          note: string
+          reference: string
+          review_note: string
+          reviewed_at: string
+          sponsorship_id: string
+          status: string
+        }[]
+      }
+      system_list_elderly_cases: {
+        Args: { p_status?: string }
+        Returns: {
+          admin_notes: string
+          age: number
+          area: string
+          committed_amount: number
+          created_at: string
+          currency: string
+          display_name: string
+          full_address: string
+          full_name: string
+          gender: string
+          id: string
+          is_zakat_eligible: boolean
+          monthly_target: number
+          national_id: string
+          payment_details: Json
+          phone: string
+          photo_url: string
+          review_note: string
+          sponsors: Json
+          status: string
+          story: string
+          submitted_by: string
+          submitter_name: string
+        }[]
+      }
+      system_review_allowance_payment: {
+        Args: { p_approve: boolean; p_note?: string; p_payment_id: string }
+        Returns: undefined
+      }
+      system_review_elderly_case: {
+        Args: { p_approve: boolean; p_case_id: string; p_note?: string }
+        Returns: undefined
+      }
+      system_save_elderly_case: {
+        Args: {
+          p_admin_notes?: string
+          p_age?: number
+          p_area?: string
+          p_display_name?: string
+          p_full_address?: string
+          p_full_name?: string
+          p_gender?: string
+          p_id?: string
+          p_is_zakat_eligible?: boolean
+          p_monthly_target?: number
+          p_national_id?: string
+          p_payment_details?: Json
+          p_phone?: string
+          p_photo_url?: string
+          p_status?: string
+          p_story?: string
+        }
+        Returns: string
       }
       unpause_subscription: { Args: { p_org_id: string }; Returns: boolean }
       unpublish_campaign: {
@@ -875,6 +1086,14 @@ export type Database = {
           isOneToOne: false
           isSetofReturn: true
         }
+      }
+      update_my_sponsorship: {
+        Args: {
+          p_monthly_amount?: number
+          p_sponsorship_id: string
+          p_status?: string
+        }
+        Returns: undefined
       }
       update_org_meta: {
         Args: {
@@ -989,48 +1208,6 @@ export type Database = {
     Enums: {
       campaign_status:
         'draft' | 'pending_review' | 'live' | 'rejected' | 'closed'
-    }
-    CompositeTypes: {
-      [_ in never]: never
-    }
-  }
-  graphql_public: {
-    Tables: {
-      [_ in never]: never
-    }
-    Views: {
-      [_ in never]: never
-    }
-    Functions: {
-      graphql: {
-        Args: {
-          extensions?: Json
-          operationName?: string
-          query?: string
-          variables?: Json
-        }
-        Returns: Json
-      }
-    }
-    Enums: {
-      [_ in never]: never
-    }
-    CompositeTypes: {
-      [_ in never]: never
-    }
-  }
-  public: {
-    Tables: {
-      [_ in never]: never
-    }
-    Views: {
-      [_ in never]: never
-    }
-    Functions: {
-      [_ in never]: never
-    }
-    Enums: {
-      [_ in never]: never
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1163,11 +1340,5 @@ export const Constants = {
         'closed',
       ],
     },
-  },
-  graphql_public: {
-    Enums: {},
-  },
-  public: {
-    Enums: {},
   },
 } as const

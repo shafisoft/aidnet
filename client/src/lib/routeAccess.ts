@@ -35,9 +35,11 @@ export const ROUTE_ACCESS: AccessRule[] = [
   // Auth flows are public (they manage their own signed-in state)
   { prefix: '/auth/', level: 'public' },
 
-  // Public campaign & org browsing
+  // Public campaign, sponsorship & org browsing
   { exact: '/campaigns', level: 'public' },
   { prefix: '/campaigns/detail', level: 'public' },
+  { exact: '/sponsorships', level: 'public' },
+  { prefix: '/sponsorships/detail', level: 'public' },
   { exact: '/orgs', level: 'public' },
   { exact: '/orgs/public', level: 'public' }, // legacy shim → /orgs
 

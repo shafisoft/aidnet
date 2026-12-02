@@ -74,11 +74,12 @@ describe('buildWorkspaceSections', () => {
 })
 
 describe('buildConsoleSections', () => {
-  it('returns the six admin destinations for the admin variant', () => {
+  it('returns the admin destinations for the admin variant', () => {
     expect(buildConsoleSections('admin')).toEqual(ADMIN_SECTIONS)
     expect(ADMIN_SECTIONS.map(s => s.href)).toEqual([
       '/admin',
       '/admin/campaigns',
+      '/admin/sponsorships',
       '/admin/org-requests',
       '/admin/orgs',
       '/admin/plans',
