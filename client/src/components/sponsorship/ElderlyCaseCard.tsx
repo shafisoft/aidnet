@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { useTranslation } from 'react-i18next'
 import type { PublicElderlyCaseSummary } from '@/types'
 
 interface ElderlyCaseCardProps {
@@ -8,6 +9,7 @@ interface ElderlyCaseCardProps {
 }
 
 export function ElderlyCaseCard({ item }: ElderlyCaseCardProps) {
+  const { t } = useTranslation()
   const remaining = Math.max(0, item.monthly_target - item.committed_amount)
   const pct = Math.min(
     100,
@@ -32,7 +34,7 @@ export function ElderlyCaseCard({ item }: ElderlyCaseCardProps) {
           <div className="flex shrink-0 flex-wrap justify-end gap-1.5">
             {item.is_zakat_eligible && (
               <span className="rounded-full bg-success/15 px-2.5 py-0.5 text-xs font-medium text-success">
-                Zakat eligible
+                {t('sponsorships.zakatEligible')}
               </span>
             )}
             <span
@@ -42,7 +44,9 @@ export function ElderlyCaseCard({ item }: ElderlyCaseCardProps) {
                   : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
               }`}
             >
-              {isFull ? 'Covered' : 'Needs sponsor'}
+              {isFull
+                ? t('sponsorships.covered')
+                : t('sponsorships.needsSponsor')}
             </span>
           </div>
         </div>
@@ -55,11 +59,12 @@ export function ElderlyCaseCard({ item }: ElderlyCaseCardProps) {
       <div className="mt-5 space-y-2 border-t border-border pt-3">
         <div className="flex items-baseline justify-between text-sm">
           <span className="font-semibold text-foreground">
-            ৳{item.monthly_target.toLocaleString()}/mo
+            {t('sponsorships.perMonth', {
+              amount: item.monthly_target.toLocaleString(),
+            })}
           </span>
           <span className="text-xs text-muted-foreground">
-            {item.sponsor_count}{' '}
-            {item.sponsor_count === 1 ? 'sponsor' : 'sponsors'}
+            {t('sponsorships.sponsorCount', { count: item.sponsor_count })}
           </span>
         </div>
         <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
@@ -70,8 +75,11 @@ export function ElderlyCaseCard({ item }: ElderlyCaseCardProps) {
         </div>
         <p className="text-xs text-muted-foreground">
           {isFull
-            ? 'Monthly allowance fully covered'
-            : `৳${item.committed_amount.toLocaleString()} covered · ৳${remaining.toLocaleString()} open`}
+            ? t('sponsorships.fullyCovered')
+            : t('sponsorships.coveredOpen', {
+                covered: item.committed_amount.toLocaleString(),
+                open: remaining.toLocaleString(),
+              })}
         </p>
       </div>
     </Link>

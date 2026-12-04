@@ -10,6 +10,10 @@ export default function PrivacyPage() {
 
   const sections = [
     { title: t('privacy.collectTitle'), body: t('privacy.collectBody') },
+    {
+      title: t('privacy.beneficiaryTitle'),
+      body: t('privacy.beneficiaryBody'),
+    },
     { title: t('privacy.useTitle'), body: t('privacy.useBody') },
     { title: t('privacy.noSellTitle'), body: t('privacy.noSellBody') },
     { title: t('privacy.securityTitle'), body: t('privacy.securityBody') },

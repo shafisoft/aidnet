@@ -3,6 +3,7 @@
 import { Suspense, useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
+import { useTranslation } from 'react-i18next'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { Button } from '@/components/ui/button'
 import { CommitSponsorshipDialog } from '@/components/sponsorship/CommitSponsorshipDialog'
@@ -16,6 +17,7 @@ import type {
 } from '@/types'
 
 function SponsorshipDetailContent() {
+  const { t } = useTranslation()
   const params = useSearchParams()
   const caseId = params.get('id')
   const { user } = useAuth()
@@ -77,9 +79,9 @@ function SponsorshipDetailContent() {
   if (!caseId) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-12 text-center text-sm text-muted-foreground">
-        Missing case ID.{' '}
+        {t('sponsorships.missingCaseId')}{' '}
         <Link href="/sponsorships" className="text-primary underline">
-          Back to cases
+          {t('sponsorships.backToCases')}
         </Link>
       </div>
     )
@@ -88,7 +90,7 @@ function SponsorshipDetailContent() {
   if (loading) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-12 text-center text-sm text-muted-foreground">
-        Loading...
+        {t('common.loading')}
       </div>
     )
   }
@@ -96,7 +98,7 @@ function SponsorshipDetailContent() {
   if (error || !detail) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-12 text-center text-sm text-destructive">
-        {error ?? 'Case not found.'}
+        {error ?? t('sponsorships.caseNotFound')}
       </div>
     )
   }
@@ -115,7 +117,7 @@ function SponsorshipDetailContent() {
         href="/sponsorships"
         className="text-xs font-medium text-muted-foreground hover:text-foreground"
       >
-        ← Back to Elderly Care
+        {t('sponsorships.backToCare')}
       </Link>
 
       <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
@@ -127,8 +129,8 @@ function SponsorshipDetailContent() {
             </h1>
             <p className="text-sm text-muted-foreground">{detail.area}</p>
           </div>
-          <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium capitalize">
-            {detail.status.replace('_', ' ')}
+          <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium">
+            {t(`sponsorships.status.${detail.status}`)}
           </span>
         </div>
 
@@ -139,11 +141,12 @@ function SponsorshipDetailContent() {
         <div className="mt-6 space-y-2 rounded-lg bg-muted/50 p-4">
           <div className="flex items-baseline justify-between">
             <span className="text-lg font-semibold text-foreground">
-              ৳{detail.monthly_target.toLocaleString()}/month
+              {t('sponsorships.perMonthLong', {
+                amount: detail.monthly_target.toLocaleString(),
+              })}
             </span>
             <span className="text-xs text-muted-foreground">
-              {detail.sponsor_count}{' '}
-              {detail.sponsor_count === 1 ? 'sponsor' : 'sponsors'}
+              {t('sponsorships.sponsorCount', { count: detail.sponsor_count })}
             </span>
           </div>
           <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted">
@@ -153,34 +156,45 @@ function SponsorshipDetailContent() {
             />
           </div>
           <p className="text-xs text-muted-foreground">
-            ৳{detail.committed_amount.toLocaleString()} covered · ৳
-            {remaining.toLocaleString()} open
+            {t('sponsorships.coveredOpen', {
+              covered: detail.committed_amount.toLocaleString(),
+              open: remaining.toLocaleString(),
+            })}
           </p>
 
           <div className="pt-2">
             {detail.my_sponsorship_id ? (
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-primary/30 bg-primary/5 px-3 py-2 text-xs">
                 <span>
-                  You sponsor{' '}
+                  {t('sponsorships.youSponsor')}{' '}
                   <strong>
-                    ৳{(detail.my_monthly_amount ?? 0).toLocaleString()}/mo
-                  </strong>{' '}
-                  ({detail.my_sponsorship_status})
+                    {t('sponsorships.perMonth', {
+                      amount: (detail.my_monthly_amount ?? 0).toLocaleString(),
+                    })}
+                  </strong>
+                  {detail.my_sponsorship_status
+                    ? ' ' +
+                      t('sponsorships.youSponsorStatus', {
+                        status: t(
+                          `sponsorships.status.${detail.my_sponsorship_status}`
+                        ),
+                      })
+                    : ''}
                 </span>
                 {detail.my_sponsorship_status === 'active' && (
                   <Button size="sm" onClick={() => setReportOpen(true)}>
-                    Report Monthly Payment
+                    {t('sponsorships.reportMonthlyPayment')}
                   </Button>
                 )}
               </div>
             ) : remaining > 0 && detail.status === 'active' ? (
               user ? (
                 <Button onClick={() => setCommitOpen(true)}>
-                  Take Monthly Responsibility
+                  {t('sponsorships.takeResponsibility')}
                 </Button>
               ) : (
                 <Link href="/auth/login">
-                  <Button>Sign in to Sponsor</Button>
+                  <Button>{t('sponsorships.signInToSponsor')}</Button>
                 </Link>
               )
             ) : null}
@@ -191,27 +205,33 @@ function SponsorshipDetailContent() {
       {detail.can_view_private && (
         <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
           <h2 className="text-base font-semibold text-foreground">
-            Private Contact &amp; Payment Details
+            {t('sponsorships.privateTitle')}
           </h2>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            Visible only to active sponsors and system admins.
+            {t('sponsorships.privateSubtitle')}
           </p>
           <dl className="mt-4 grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
             {detail.full_name && (
               <div>
-                <dt className="text-xs text-muted-foreground">Full Name</dt>
+                <dt className="text-xs text-muted-foreground">
+                  {t('sponsorships.fullName')}
+                </dt>
                 <dd className="font-medium">{detail.full_name}</dd>
               </div>
             )}
             {detail.phone && (
               <div>
-                <dt className="text-xs text-muted-foreground">Phone</dt>
+                <dt className="text-xs text-muted-foreground">
+                  {t('sponsorships.phone')}
+                </dt>
                 <dd className="font-medium">{detail.phone}</dd>
               </div>
             )}
             {detail.full_address && (
               <div className="sm:col-span-2">
-                <dt className="text-xs text-muted-foreground">Address</dt>
+                <dt className="text-xs text-muted-foreground">
+                  {t('sponsorships.address')}
+                </dt>
                 <dd className="font-medium">{detail.full_address}</dd>
               </div>
             )}
@@ -229,7 +249,9 @@ function SponsorshipDetailContent() {
             )}
             {detail.payment_details?.instructions && (
               <div className="sm:col-span-2">
-                <dt className="text-xs text-muted-foreground">Instructions</dt>
+                <dt className="text-xs text-muted-foreground">
+                  {t('sponsorships.instructions')}
+                </dt>
                 <dd className="font-medium">
                   {detail.payment_details.instructions}
                 </dd>
@@ -242,7 +264,7 @@ function SponsorshipDetailContent() {
       {payments.length > 0 && (
         <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
           <h2 className="text-base font-semibold text-foreground">
-            Your Monthly Payment History
+            {t('sponsorships.paymentHistory')}
           </h2>
           <div className="mt-3 space-y-2">
             {payments.map(p => (
@@ -257,12 +279,12 @@ function SponsorshipDetailContent() {
                   · ৳{p.amount.toLocaleString()} ({p.method})
                   {p.reference && (
                     <span className="ml-2 text-xs text-muted-foreground">
-                      Ref: {p.reference}
+                      {t('sponsorships.ref', { reference: p.reference })}
                     </span>
                   )}
                 </div>
-                <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium capitalize">
-                  {p.status}
+                <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium">
+                  {t(`sponsorships.status.${p.status}`)}
                 </span>
               </div>
             ))}
@@ -293,12 +315,13 @@ function SponsorshipDetailContent() {
 }
 
 export default function SponsorshipDetailPage() {
+  const { t } = useTranslation()
   return (
     <AppLayout>
       <Suspense
         fallback={
           <div className="py-12 text-center text-sm text-muted-foreground">
-            Loading...
+            {t('common.loading')}
           </div>
         }
       >

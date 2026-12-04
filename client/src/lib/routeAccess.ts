@@ -40,6 +40,7 @@ export const ROUTE_ACCESS: AccessRule[] = [
   { prefix: '/campaigns/detail', level: 'public' },
   { exact: '/sponsorships', level: 'public' },
   { prefix: '/sponsorships/detail', level: 'public' },
+  { exact: '/join', level: 'public' },
   { exact: '/orgs', level: 'public' },
   { exact: '/orgs/public', level: 'public' }, // legacy shim → /orgs
 

@@ -21,6 +21,10 @@ export default function TermsPage() {
       title: t('terms.availabilityTitle'),
       body: t('terms.availabilityBody'),
     },
+    {
+      title: t('terms.volunteersTitle'),
+      body: t('terms.volunteersBody'),
+    },
     { title: t('terms.changesTitle'), body: t('terms.changesBody') },
     { title: t('terms.contactTitle'), body: t('terms.contactBody') },
   ]

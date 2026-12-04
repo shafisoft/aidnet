@@ -4,8 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { usePageTitle } from '@/hooks/usePageTitle'
 
-// Replace with the real support inbox before launch.
-const SUPPORT_EMAIL = 'support@donate.example'
+const SUPPORT_EMAIL = 'hello@shafi.me'
 
 export default function ContactPage() {
   const { t } = useTranslation()

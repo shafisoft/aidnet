@@ -51,6 +51,24 @@ export type {
   ReportAllowancePaymentDto,
 } from './sponsorship'
 export type {
+  SupporterKind,
+  SupporterRegistrationStatus,
+  AssignmentKind,
+  AssignmentStatus,
+  AssignmentRecommendation,
+  MyRegistration,
+  CaseVerifyContext,
+  CampaignContext,
+  DeliveryContext,
+  AssignmentTargetContext,
+  MyAssignment,
+  SystemRegistration,
+  SystemAssignment,
+  SubmitSupporterRegistrationDto,
+  SubmitAssignmentReportDto,
+  CreateAssignmentDto,
+} from './registration'
+export type {
   Campaign,
   CampaignStatus,
   CampaignTag,

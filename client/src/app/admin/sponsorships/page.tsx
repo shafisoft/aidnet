@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { ConsoleShell } from '@/components/layout/ConsoleShell'
 import { Button } from '@/components/ui/button'
 import { useSystemAdmin } from '@/hooks/useSystemAdmin'
@@ -14,6 +15,7 @@ import type {
 type AdminTab = 'cases' | 'requests' | 'payments'
 
 export default function AdminSponsorshipsPage() {
+  const { t } = useTranslation()
   const { isSystemAdmin, loading: adminLoading } = useSystemAdmin()
   const [tab, setTab] = useState<AdminTab>('cases')
   const [cases, setCases] = useState<SystemElderlyCase[]>([])
@@ -86,7 +88,7 @@ export default function AdminSponsorshipsPage() {
   const handleReviewCase = async (caseId: string, approve: boolean) => {
     const note = approve
       ? undefined
-      : (window.prompt('Rejection reason (required):') ?? '')
+      : (window.prompt(t('admin.registrations.rejectionReason')) ?? '')
     if (!approve && !note?.trim()) return
     const res = await systemElderlyService.reviewCase(caseId, approve, note)
     if (res.error) setError(res.error)
@@ -96,7 +98,7 @@ export default function AdminSponsorshipsPage() {
   const handleReleaseSlot = async (sponsorshipId: string) => {
     const res = await systemElderlyService.endSponsorship(
       sponsorshipId,
-      'Released by admin'
+      t('admin.elderly.releaseNote')
     )
     if (res.error) setError(res.error)
     else await load()
@@ -117,14 +119,17 @@ export default function AdminSponsorshipsPage() {
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold text-foreground">Elderly Care</h1>
+            <h1 className="text-2xl font-bold text-foreground">
+              {t('admin.elderly.title')}
+            </h1>
             <p className="text-sm text-muted-foreground">
-              Enlist cases, validate user requests, and confirm monthly
-              allowance transfers.
+              {t('admin.elderly.subtitle')}
             </p>
           </div>
           <Button onClick={() => setEnlistOpen(v => !v)}>
-            {enlistOpen ? 'Close Form' : 'Enlist New Case'}
+            {enlistOpen
+              ? t('admin.elderly.closeForm')
+              : t('admin.elderly.enlistNew')}
           </Button>
         </div>
 
@@ -140,32 +145,32 @@ export default function AdminSponsorshipsPage() {
             className="space-y-3 rounded-xl border border-border bg-card p-5"
           >
             <h2 className="font-semibold text-foreground">
-              Enlist Elderly Case Directly
+              {t('admin.elderly.enlistTitle')}
             </h2>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <input
                 required
-                placeholder="Display Name *"
+                placeholder={t('admin.elderly.displayName')}
                 value={displayName}
                 onChange={e => setDisplayName(e.target.value)}
                 className="rounded-lg border border-input bg-background px-3 py-2 text-sm"
               />
               <input
-                placeholder="Full Legal Name (private)"
+                placeholder={t('admin.elderly.fullName')}
                 value={fullName}
                 onChange={e => setFullName(e.target.value)}
                 className="rounded-lg border border-input bg-background px-3 py-2 text-sm"
               />
               <input
                 required
-                placeholder="Area / District *"
+                placeholder={t('admin.elderly.area')}
                 value={area}
                 onChange={e => setArea(e.target.value)}
                 className="rounded-lg border border-input bg-background px-3 py-2 text-sm"
               />
               <input
                 type="number"
-                placeholder="Age"
+                placeholder={t('admin.elderly.age')}
                 value={age}
                 onChange={e => setAge(e.target.value)}
                 className="rounded-lg border border-input bg-background px-3 py-2 text-sm"
@@ -175,27 +180,29 @@ export default function AdminSponsorshipsPage() {
                 onChange={e => setGender(e.target.value as ElderlyGender | '')}
                 className="rounded-lg border border-input bg-background px-3 py-2 text-sm"
               >
-                <option value="">Gender</option>
-                <option value="male">Male</option>
-                <option value="female">Female</option>
-                <option value="other">Other</option>
+                <option value="">{t('admin.elderly.gender')}</option>
+                <option value="male">{t('sponsorships.suggest.male')}</option>
+                <option value="female">
+                  {t('sponsorships.suggest.female')}
+                </option>
+                <option value="other">{t('sponsorships.suggest.other')}</option>
               </select>
               <input
                 required
                 type="number"
-                placeholder="Monthly Target (BDT) *"
+                placeholder={t('admin.elderly.monthlyTarget')}
                 value={monthlyTarget}
                 onChange={e => setMonthlyTarget(e.target.value)}
                 className="rounded-lg border border-input bg-background px-3 py-2 text-sm"
               />
               <input
-                placeholder="Phone (private)"
+                placeholder={t('admin.elderly.phone')}
                 value={phone}
                 onChange={e => setPhone(e.target.value)}
                 className="rounded-lg border border-input bg-background px-3 py-2 text-sm"
               />
               <input
-                placeholder="bKash number (private)"
+                placeholder={t('admin.elderly.bkash')}
                 value={bkash}
                 onChange={e => setBkash(e.target.value)}
                 className="rounded-lg border border-input bg-background px-3 py-2 text-sm sm:col-span-2"
@@ -204,7 +211,7 @@ export default function AdminSponsorshipsPage() {
             <textarea
               required
               rows={2}
-              placeholder="Short story & monthly needs *"
+              placeholder={t('admin.elderly.story')}
               value={story}
               onChange={e => setStory(e.target.value)}
               className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
@@ -215,9 +222,9 @@ export default function AdminSponsorshipsPage() {
                 checked={isZakatEligible}
                 onChange={e => setIsZakatEligible(e.target.checked)}
               />
-              Zakat eligible
+              {t('sponsorships.zakatEligible')}
             </label>
-            <Button type="submit">Publish Case</Button>
+            <Button type="submit">{t('admin.elderly.publish')}</Button>
           </form>
         )}
 
@@ -231,7 +238,7 @@ export default function AdminSponsorshipsPage() {
                 : 'border-transparent text-muted-foreground'
             }`}
           >
-            Cases ({activeCases.length})
+            {t('admin.elderly.tabsCases', { count: activeCases.length })}
           </button>
           <button
             type="button"
@@ -242,7 +249,9 @@ export default function AdminSponsorshipsPage() {
                 : 'border-transparent text-muted-foreground'
             }`}
           >
-            Requests ({pendingRequests.length})
+            {t('admin.elderly.tabsRequests', {
+              count: pendingRequests.length,
+            })}
           </button>
           <button
             type="button"
@@ -253,12 +262,14 @@ export default function AdminSponsorshipsPage() {
                 : 'border-transparent text-muted-foreground'
             }`}
           >
-            Monthly Payments ({pendingPayments.length} pending)
+            {t('admin.elderly.tabsPayments', {
+              count: pendingPayments.length,
+            })}
           </button>
         </div>
 
         {loading ? (
-          <p className="text-sm text-muted-foreground">Loading...</p>
+          <p className="text-sm text-muted-foreground">{t('common.loading')}</p>
         ) : tab === 'cases' ? (
           <div className="space-y-4">
             {activeCases.map(c => (
@@ -272,20 +283,23 @@ export default function AdminSponsorshipsPage() {
                       {c.display_name} ({c.area})
                     </h3>
                     <p className="text-xs text-muted-foreground">
-                      ৳{c.committed_amount.toLocaleString()} / ৳
-                      {c.monthly_target.toLocaleString()} per month · Phone:{' '}
-                      {c.phone ?? '—'}
+                      {t('admin.elderly.progress', {
+                        committed: c.committed_amount.toLocaleString(),
+                        target: c.monthly_target.toLocaleString(),
+                      })}{' '}
+                      ·{' '}
+                      {t('admin.elderly.phoneLine', { phone: c.phone ?? '—' })}
                     </p>
                   </div>
-                  <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium capitalize">
-                    {c.status.replace('_', ' ')}
+                  <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium">
+                    {t(`status.${c.status}`)}
                   </span>
                 </div>
 
                 {c.sponsors.length > 0 && (
                   <div className="mt-3 space-y-1.5 border-t border-border pt-3">
                     <p className="text-xs font-medium text-muted-foreground">
-                      Active Sponsors
+                      {t('admin.elderly.activeSponsors')}
                     </p>
                     {c.sponsors.map(sp => (
                       <div
@@ -293,10 +307,15 @@ export default function AdminSponsorshipsPage() {
                         className="flex flex-wrap items-center justify-between gap-2 text-xs"
                       >
                         <span>
-                          <strong>{sp.donor_name}</strong> · ৳
-                          {sp.monthly_amount.toLocaleString()}/mo · This month:{' '}
-                          <span className="capitalize">
-                            {sp.current_month_status ?? 'unpaid'}
+                          <strong>{sp.donor_name}</strong> ·{' '}
+                          {t('sponsorships.perMonth', {
+                            amount: sp.monthly_amount.toLocaleString(),
+                          })}{' '}
+                          · {t('sponsorships.thisMonth')}{' '}
+                          <span>
+                            {sp.current_month_status
+                              ? t(`status.${sp.current_month_status}`)
+                              : t('sponsorships.unpaid')}
                           </span>
                         </span>
                         <Button
@@ -304,7 +323,7 @@ export default function AdminSponsorshipsPage() {
                           variant="outline"
                           onClick={() => handleReleaseSlot(sp.sponsorship_id)}
                         >
-                          Release Slot
+                          {t('admin.elderly.releaseSlot')}
                         </Button>
                       </div>
                     ))}
@@ -316,7 +335,7 @@ export default function AdminSponsorshipsPage() {
         ) : tab === 'requests' ? (
           pendingRequests.length === 0 ? (
             <p className="text-sm text-muted-foreground">
-              No pending case requests.
+              {t('admin.elderly.noRequests')}
             </p>
           ) : (
             <div className="space-y-3">
@@ -332,9 +351,17 @@ export default function AdminSponsorshipsPage() {
                         {req.age ? `, ${req.age}` : ''} — {req.area}
                       </h3>
                       <p className="text-xs text-muted-foreground">
-                        Suggested: ৳{req.monthly_target.toLocaleString()}/mo ·
-                        Phone: {req.phone ?? '—'} · By:{' '}
-                        {req.submitter_name ?? 'User'}
+                        {t('admin.elderly.suggested', {
+                          amount: req.monthly_target.toLocaleString(),
+                        })}{' '}
+                        ·{' '}
+                        {t('admin.elderly.phoneLine', {
+                          phone: req.phone ?? '—',
+                        })}{' '}
+                        ·{' '}
+                        {t('admin.elderly.by', {
+                          name: req.submitter_name ?? '—',
+                        })}
                       </p>
                       <p className="mt-2 text-sm text-foreground">
                         {req.story}
@@ -345,14 +372,14 @@ export default function AdminSponsorshipsPage() {
                         size="sm"
                         onClick={() => handleReviewCase(req.id, true)}
                       >
-                        Approve &amp; List
+                        {t('admin.elderly.approveList')}
                       </Button>
                       <Button
                         size="sm"
                         variant="outline"
                         onClick={() => handleReviewCase(req.id, false)}
                       >
-                        Reject
+                        {t('admin.registrations.reject')}
                       </Button>
                     </div>
                   </div>
@@ -362,7 +389,7 @@ export default function AdminSponsorshipsPage() {
           )
         ) : payments.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            No monthly payment reports yet.
+            {t('admin.elderly.noPayments')}
           </p>
         ) : (
           <div className="space-y-3">
@@ -377,8 +404,13 @@ export default function AdminSponsorshipsPage() {
                     {p.billing_month.slice(0, 7)})
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    ৳{p.amount.toLocaleString()} via {p.method}
-                    {p.reference ? ` · Ref: ${p.reference}` : ''}
+                    {t('admin.elderly.paymentMeta', {
+                      amount: p.amount.toLocaleString(),
+                      method: p.method,
+                    })}
+                    {p.reference
+                      ? ` · ${t('sponsorships.ref', { reference: p.reference })}`
+                      : ''}
                   </p>
                 </div>
                 {p.status === 'pending' ? (
@@ -387,19 +419,19 @@ export default function AdminSponsorshipsPage() {
                       size="sm"
                       onClick={() => handleReviewPayment(p.id, true)}
                     >
-                      Confirm
+                      {t('admin.elderly.confirm')}
                     </Button>
                     <Button
                       size="sm"
                       variant="outline"
                       onClick={() => handleReviewPayment(p.id, false)}
                     >
-                      Reject
+                      {t('admin.registrations.reject')}
                     </Button>
                   </div>
                 ) : (
-                  <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium capitalize">
-                    {p.status}
+                  <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium">
+                    {t(`status.${p.status}`)}
                   </span>
                 )}
               </div>

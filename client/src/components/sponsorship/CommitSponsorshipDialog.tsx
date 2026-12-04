@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 
 interface CommitSponsorshipDialogProps {
@@ -18,6 +19,7 @@ export function CommitSponsorshipDialog({
   onClose,
   onSubmit,
 }: CommitSponsorshipDialogProps) {
+  const { t } = useTranslation()
   const half = Math.max(500, Math.round(remaining / 2 / 500) * 500)
   const presets = Array.from(
     new Set([remaining, half, 1000, 500].filter(v => v > 0 && v <= remaining))
@@ -34,7 +36,11 @@ export function CommitSponsorshipDialog({
     e.preventDefault()
     const num = Number(amount)
     if (!Number.isFinite(num) || num <= 0 || num > remaining) {
-      setError(`Enter an amount between 1 and ${remaining.toLocaleString()}`)
+      setError(
+        t('sponsorships.commit.amountError', {
+          max: remaining.toLocaleString(),
+        })
+      )
       return
     }
     setSubmitting(true)
@@ -60,12 +66,12 @@ export function CommitSponsorshipDialog({
         onClick={e => e.stopPropagation()}
       >
         <h2 className="text-lg font-semibold text-foreground">
-          Sponsor {caseName}
+          {t('sponsorships.commit.title', { name: caseName })}
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Choose your monthly allowance commitment (up to ৳
-          {remaining.toLocaleString()} open). Once confirmed, you will see their
-          contact and payment details.
+          {t('sponsorships.commit.subtitle', {
+            remaining: remaining.toLocaleString(),
+          })}
         </p>
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
@@ -82,7 +88,9 @@ export function CommitSponsorshipDialog({
                 }`}
               >
                 {val === remaining
-                  ? `Full (৳${val.toLocaleString()})`
+                  ? t('sponsorships.commit.full', {
+                      amount: val.toLocaleString(),
+                    })
                   : `৳${val.toLocaleString()}`}
               </button>
             ))}
@@ -90,7 +98,7 @@ export function CommitSponsorshipDialog({
 
           <div>
             <label className="mb-1 block text-xs font-medium text-foreground">
-              Monthly amount (BDT)
+              {t('sponsorships.commit.amount')}
             </label>
             <input
               type="number"
@@ -106,13 +114,13 @@ export function CommitSponsorshipDialog({
 
           <div>
             <label className="mb-1 block text-xs font-medium text-foreground">
-              Note (optional)
+              {t('sponsorships.commit.note')}
             </label>
             <textarea
               rows={2}
               value={note}
               onChange={e => setNote(e.target.value)}
-              placeholder="e.g. I will send around the 5th of each month"
+              placeholder={t('sponsorships.commit.notePlaceholder')}
               className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground"
             />
           </div>
@@ -121,10 +129,12 @@ export function CommitSponsorshipDialog({
 
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="outline" onClick={onClose}>
-              Cancel
+              {t('common.cancel')}
             </Button>
             <Button type="submit" disabled={submitting}>
-              {submitting ? 'Confirming...' : 'Confirm Sponsorship'}
+              {submitting
+                ? t('sponsorships.commit.submitting')
+                : t('sponsorships.commit.submit')}
             </Button>
           </div>
         </form>

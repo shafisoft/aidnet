@@ -11,6 +11,7 @@ import {
   Building2,
   ChevronDown,
   HeartHandshake,
+  HelpingHand,
   Inbox,
   LayoutDashboard,
   LogOut,
@@ -68,6 +69,8 @@ function drawerIcon(href: string) {
       return <Search className="h-5 w-5" aria-hidden="true" />
     case '/sponsorships':
       return <HeartHandshake className="h-5 w-5" aria-hidden="true" />
+    case '/join':
+      return <HelpingHand className="h-5 w-5" aria-hidden="true" />
     case '/admin':
       return <ShieldCheck className="h-5 w-5" aria-hidden="true" />
     case '/orgs':

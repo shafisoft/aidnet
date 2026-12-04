@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import type { ReportAllowancePaymentDto } from '@/types'
 
@@ -28,6 +29,7 @@ export function ReportAllowanceDialog({
   onClose,
   onSubmit,
 }: ReportAllowanceDialogProps) {
+  const { t } = useTranslation()
   const [month, setMonth] = useState(currentYearMonth())
   const [amount, setAmount] = useState(String(defaultAmount))
   const [method, setMethod] = useState('bkash')
@@ -42,7 +44,7 @@ export function ReportAllowanceDialog({
     e.preventDefault()
     const num = Number(amount)
     if (!Number.isFinite(num) || num <= 0) {
-      setError('Enter a valid amount')
+      setError(t('sponsorships.report.amountError'))
       return
     }
     setSubmitting(true)
@@ -75,17 +77,17 @@ export function ReportAllowanceDialog({
         onClick={e => e.stopPropagation()}
       >
         <h2 className="text-lg font-semibold text-foreground">
-          Report Monthly Payment — {caseName}
+          {t('sponsorships.report.title', { name: caseName })}
         </h2>
         <p className="mt-1 text-xs text-muted-foreground">
-          Log your transfer so the admin can confirm receipt for this month.
+          {t('sponsorships.report.subtitle')}
         </p>
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-3">
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="mb-1 block text-xs font-medium text-foreground">
-                Month
+                {t('sponsorships.report.month')}
               </label>
               <input
                 type="month"
@@ -97,7 +99,7 @@ export function ReportAllowanceDialog({
             </div>
             <div>
               <label className="mb-1 block text-xs font-medium text-foreground">
-                Amount (BDT)
+                {t('sponsorships.report.amount')}
               </label>
               <input
                 type="number"
@@ -114,7 +116,7 @@ export function ReportAllowanceDialog({
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="mb-1 block text-xs font-medium text-foreground">
-                Method
+                {t('sponsorships.report.method')}
               </label>
               <select
                 value={method}
@@ -124,14 +126,14 @@ export function ReportAllowanceDialog({
                 <option value="bkash">bKash</option>
                 <option value="nagad">Nagad</option>
                 <option value="rocket">Rocket</option>
-                <option value="bank">Bank</option>
-                <option value="cash">Cash</option>
-                <option value="other">Other</option>
+                <option value="bank">{t('sponsorships.report.bank')}</option>
+                <option value="cash">{t('sponsorships.report.cash')}</option>
+                <option value="other">{t('sponsorships.report.other')}</option>
               </select>
             </div>
             <div>
               <label className="mb-1 block text-xs font-medium text-foreground">
-                Transaction ID (optional)
+                {t('sponsorships.report.transactionId')}
               </label>
               <input
                 type="text"
@@ -145,7 +147,7 @@ export function ReportAllowanceDialog({
 
           <div>
             <label className="mb-1 block text-xs font-medium text-foreground">
-              Note (optional)
+              {t('sponsorships.report.note')}
             </label>
             <input
               type="text"
@@ -159,10 +161,12 @@ export function ReportAllowanceDialog({
 
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="outline" onClick={onClose}>
-              Cancel
+              {t('common.cancel')}
             </Button>
             <Button type="submit" disabled={submitting}>
-              {submitting ? 'Submitting...' : 'Submit Payment'}
+              {submitting
+                ? t('sponsorships.report.submitting')
+                : t('sponsorships.report.submit')}
             </Button>
           </div>
         </form>
