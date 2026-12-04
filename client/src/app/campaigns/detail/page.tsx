@@ -29,7 +29,13 @@ function donationUrlLabel(url: string) {
 
 // Donors send money manually, so the number itself — not the display string
 // with account-holder names — is what needs to land on the clipboard.
-function CopyButton({ value }: { value: string }) {
+function CopyButton({
+  value,
+  className = '',
+}: {
+  value: string
+  className?: string
+}) {
   const { t } = useTranslation()
   const [copied, setCopied] = useState(false)
 
@@ -52,7 +58,7 @@ function CopyButton({ value }: { value: string }) {
       aria-label={
         copied ? t('campaignDetail.copied') : t('campaignDetail.copy')
       }
-      className="inline-flex items-center gap-1 rounded border border-border px-2 py-1 text-xs text-muted-foreground hover:bg-muted"
+      className={`inline-flex items-center gap-1 rounded border border-border px-2 py-1 text-xs text-muted-foreground hover:bg-muted ${className}`}
     >
       {copied ? (
         <Check size={12} aria-hidden className="text-success" />
@@ -423,15 +429,17 @@ function MethodRow({
   copyValue?: string | null
 }) {
   return (
-    // Stack label/value on phones — long account numbers + holder names
-    // must wrap freely (overflow-wrap) instead of fighting for one row.
-    <div className="flex flex-col gap-1.5 border-b pb-2 last:border-b-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
-      <span className="shrink-0 text-muted-foreground">{label}</span>
-      <span className="flex flex-wrap items-center gap-2 sm:justify-end sm:text-right">
-        <span className="min-w-0 font-medium text-foreground [overflow-wrap:anywhere]">
-          {value}
-        </span>
-        {copyValue && <CopyButton value={copyValue} />}
+    // Mobile: one header line (label left, copy pinned to the top-right
+    // corner — a stable target on every row), value wraps freely below it.
+    // sm+: the header wrapper dissolves (sm:contents) so label / value /
+    // copy share the compact single line — label left, value + copy right.
+    <div className="border-b pb-2 last:border-b-0 last:pb-0 sm:flex sm:items-center sm:justify-end sm:gap-2">
+      <div className="flex items-center justify-between gap-2 sm:contents">
+        <span className="text-muted-foreground sm:mr-auto">{label}</span>
+        {copyValue && <CopyButton value={copyValue} className="sm:order-3" />}
+      </div>
+      <span className="mt-1 min-w-0 font-medium text-foreground [overflow-wrap:anywhere] sm:order-2 sm:mt-0 sm:text-right">
+        {value}
       </span>
     </div>
   )

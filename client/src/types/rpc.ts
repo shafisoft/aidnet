@@ -150,6 +150,19 @@ export const Rpc = {
     ListPayments: 'system_list_allowance_payments' satisfies DbFunction,
     ReviewPayment: 'system_review_allowance_payment' satisfies DbFunction,
   },
+  Registration: {
+    Submit: 'submit_supporter_registration' satisfies DbFunction,
+    GetMyRegistrations: 'get_my_registrations' satisfies DbFunction,
+    GetMyAssignments: 'get_my_assignments' satisfies DbFunction,
+    SubmitReport: 'submit_assignment_report' satisfies DbFunction,
+  },
+  SystemRegistration: {
+    ListRegistrations: 'system_list_registrations' satisfies DbFunction,
+    ReviewRegistration: 'system_review_registration' satisfies DbFunction,
+    CreateAssignment: 'system_create_assignment' satisfies DbFunction,
+    ListAssignments: 'system_list_assignments' satisfies DbFunction,
+    UpdateAssignment: 'system_update_assignment' satisfies DbFunction,
+  },
 } as const
 
 export type RpcFunction =
@@ -172,3 +185,5 @@ export type RpcFunction =
   | (typeof Rpc.PublicElderly)[keyof typeof Rpc.PublicElderly]
   | (typeof Rpc.Elderly)[keyof typeof Rpc.Elderly]
   | (typeof Rpc.SystemElderly)[keyof typeof Rpc.SystemElderly]
+  | (typeof Rpc.Registration)[keyof typeof Rpc.Registration]
+  | (typeof Rpc.SystemRegistration)[keyof typeof Rpc.SystemRegistration]

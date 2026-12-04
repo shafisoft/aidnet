@@ -18,6 +18,7 @@ import {
   Search,
   Settings,
   ShieldCheck,
+  UserCheck,
   Users,
   Wallet,
 } from 'lucide-react'
@@ -69,6 +70,8 @@ function sectionIcon(href: string) {
     case '/admin/sponsorships':
     case '/sponsorships':
       return <HeartHandshake className={iconClass} aria-hidden="true" />
+    case '/admin/registrations':
+      return <UserCheck className={iconClass} aria-hidden="true" />
     case '/admin/org-requests':
       return <Inbox className={iconClass} aria-hidden="true" />
     case '/admin/orgs':

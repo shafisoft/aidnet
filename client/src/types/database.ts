@@ -331,6 +331,24 @@ export type Database = {
           status: string
         }[]
       }
+      get_my_assignments: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          completed_at: string
+          completion_note: string
+          created_at: string
+          id: string
+          kind: string
+          note: string
+          report_findings: string
+          report_photo_urls: string
+          report_recommendation: string
+          status: string
+          submitted_at: string
+          target_context: Json
+          target_id: string
+        }[]
+      }
       get_my_elderly_case_requests: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -395,6 +413,23 @@ export type Database = {
           isOneToOne: false
           isSetofReturn: true
         }
+      }
+      get_my_registrations: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          area: string
+          availability: string
+          created_at: string
+          full_name: string
+          id: string
+          interests: string
+          kind: string
+          monthly_capacity: number
+          phone: string
+          review_note: string
+          status: string
+          zakat_interest: boolean
+        }[]
       }
       get_my_sponsorships: {
         Args: Record<PropertyKey, never>
@@ -898,6 +933,15 @@ export type Database = {
         Returns: boolean
       }
       set_system_admin: { Args: { p_user_id: string }; Returns: boolean }
+      submit_assignment_report: {
+        Args: {
+          p_assignment_id: string
+          p_findings: string
+          p_photo_urls?: string
+          p_recommendation?: string
+        }
+        Returns: undefined
+      }
       submit_campaign_for_review: {
         Args: { p_campaign_id: string }
         Returns: unknown[]
@@ -928,6 +972,20 @@ export type Database = {
         }
         Returns: string
       }
+      submit_supporter_registration: {
+        Args: {
+          p_area: string
+          p_availability?: string
+          p_full_name: string
+          p_interests?: string
+          p_kind: string
+          p_monthly_capacity?: number
+          p_phone: string
+          p_turnstile_token?: string
+          p_zakat_interest?: boolean
+        }
+        Returns: string
+      }
       subscribe_to_plan: {
         Args: { p_billing_period: string; p_org_id: string; p_plan_id: string }
         Returns: unknown
@@ -941,6 +999,15 @@ export type Database = {
       sync_campaign_raised: {
         Args: { p_campaign_id: string }
         Returns: undefined
+      }
+      system_create_assignment: {
+        Args: {
+          p_kind: string
+          p_note?: string
+          p_registration_id: string
+          p_target_id: string
+        }
+        Returns: string
       }
       system_end_sponsorship: {
         Args: { p_note?: string; p_sponsorship_id: string }
@@ -966,6 +1033,32 @@ export type Database = {
           reviewed_at: string
           sponsorship_id: string
           status: string
+        }[]
+      }
+      system_list_assignments: {
+        Args: { p_limit?: number; p_offset?: number; p_status?: string }
+        Returns: {
+          assigned_by_name: string
+          completed_at: string
+          completion_note: string
+          created_at: string
+          id: string
+          kind: string
+          note: string
+          report_findings: string
+          report_photo_urls: string
+          report_recommendation: string
+          status: string
+          submitted_at: string
+          target_context: Json
+          target_id: string
+          target_status: string
+          updated_at: string
+          volunteer_area: string
+          volunteer_email: string
+          volunteer_id: string
+          volunteer_name: string
+          volunteer_phone: string
         }[]
       }
       system_list_elderly_cases: {
@@ -996,12 +1089,39 @@ export type Database = {
           submitter_name: string
         }[]
       }
+      system_list_registrations: {
+        Args: { p_kind?: string; p_status?: string }
+        Returns: {
+          account_email: string
+          account_linked: boolean
+          account_name: string
+          area: string
+          availability: string
+          created_at: string
+          full_name: string
+          id: string
+          interests: string
+          kind: string
+          monthly_capacity: number
+          phone: string
+          review_note: string
+          reviewed_at: string
+          reviewer_name: string
+          status: string
+          user_id: string
+          zakat_interest: boolean
+        }[]
+      }
       system_review_allowance_payment: {
         Args: { p_approve: boolean; p_note?: string; p_payment_id: string }
         Returns: undefined
       }
       system_review_elderly_case: {
         Args: { p_approve: boolean; p_case_id: string; p_note?: string }
+        Returns: undefined
+      }
+      system_review_registration: {
+        Args: { p_approve: boolean; p_note?: string; p_registration_id: string }
         Returns: undefined
       }
       system_save_elderly_case: {
@@ -1024,6 +1144,10 @@ export type Database = {
           p_story?: string
         }
         Returns: string
+      }
+      system_update_assignment: {
+        Args: { p_assignment_id: string; p_decision: string; p_note?: string }
+        Returns: undefined
       }
       unpause_subscription: { Args: { p_org_id: string }; Returns: boolean }
       unpublish_campaign: {

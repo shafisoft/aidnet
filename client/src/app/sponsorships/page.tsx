@@ -2,12 +2,14 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
+import { useTranslation } from 'react-i18next'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { Button } from '@/components/ui/button'
 import { ElderlyCaseCard } from '@/components/sponsorship/ElderlyCaseCard'
 import { SuggestCaseDialog } from '@/components/sponsorship/SuggestCaseDialog'
 import { ReportAllowanceDialog } from '@/components/sponsorship/ReportAllowanceDialog'
 import { useAuth } from '@/hooks/useAuth'
+import { usePageTitle } from '@/hooks/usePageTitle'
 import { elderlyService } from '@/services/ElderlyService'
 import type {
   MyElderlyCaseRequest,
@@ -20,7 +22,9 @@ import type {
 type Tab = 'browse' | 'mine'
 
 export default function SponsorshipsPage() {
+  const { t } = useTranslation()
   const { user } = useAuth()
+  usePageTitle(t('sponsorships.heading'))
   const [tab, setTab] = useState<Tab>('browse')
   const [cases, setCases] = useState<PublicElderlyCaseSummary[]>([])
   const [mySponsorships, setMySponsorships] = useState<MySponsorship[]>([])
@@ -77,20 +81,34 @@ export default function SponsorshipsPage() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
-              Elderly Monthly Care
+              {t('sponsorships.heading')}
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              Take responsibility for an elderly person&apos;s monthly
-              allowance. Multiple donors can share a case, and you can sponsor
-              more than one person.
+              {t('sponsorships.subtitle')}
             </p>
           </div>
           {user ? (
-            <Button onClick={() => setSuggestOpen(true)}>Suggest a Case</Button>
+            <div className="flex gap-2">
+              <Link href="/join?type=volunteer">
+                <Button variant="outline">
+                  {t('sponsorships.helpInPerson')}
+                </Button>
+              </Link>
+              <Button onClick={() => setSuggestOpen(true)}>
+                {t('sponsorships.suggestCase')}
+              </Button>
+            </div>
           ) : (
-            <Link href="/auth/login">
-              <Button variant="outline">Sign in to Sponsor or Suggest</Button>
-            </Link>
+            <div className="flex gap-2">
+              <Link href="/join?type=volunteer">
+                <Button variant="outline">
+                  {t('sponsorships.helpInPerson')}
+                </Button>
+              </Link>
+              <Link href="/auth/login">
+                <Button>{t('sponsorships.signInToSponsorOrSuggest')}</Button>
+              </Link>
+            </div>
           )}
         </div>
 
@@ -105,7 +123,7 @@ export default function SponsorshipsPage() {
                   : 'border-transparent text-muted-foreground hover:text-foreground'
               }`}
             >
-              Open Cases ({cases.length})
+              {t('sponsorships.openCases', { count: cases.length })}
             </button>
             <button
               type="button"
@@ -116,7 +134,9 @@ export default function SponsorshipsPage() {
                   : 'border-transparent text-muted-foreground hover:text-foreground'
               }`}
             >
-              My Sponsorships ({mySponsorships.length})
+              {t('sponsorships.mySponsorships', {
+                count: mySponsorships.length,
+              })}
             </button>
           </div>
         )}
@@ -129,12 +149,12 @@ export default function SponsorshipsPage() {
 
         {loading ? (
           <p className="mt-10 text-center text-sm text-muted-foreground">
-            Loading...
+            {t('common.loading')}
           </p>
         ) : tab === 'browse' ? (
           cases.length === 0 ? (
             <div className="mt-10 rounded-xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
-              No elderly cases listed yet.
+              {t('sponsorships.noCases')}
             </div>
           ) : (
             <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -147,12 +167,11 @@ export default function SponsorshipsPage() {
           <div className="mt-6 space-y-8">
             <section>
               <h2 className="text-lg font-semibold text-foreground">
-                Your Monthly Commitments
+                {t('sponsorships.commitmentsTitle')}
               </h2>
               {mySponsorships.length === 0 ? (
                 <p className="mt-2 text-sm text-muted-foreground">
-                  You haven&apos;t sponsored anyone yet. Browse open cases to
-                  get started.
+                  {t('sponsorships.noSponsorships')}
                 </p>
               ) : (
                 <div className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -170,20 +189,27 @@ export default function SponsorshipsPage() {
                             {sp.display_name}
                           </Link>
                           <p className="text-xs text-muted-foreground">
-                            {sp.area} · ৳{sp.monthly_amount.toLocaleString()}/mo
+                            {sp.area} ·{' '}
+                            {t('sponsorships.perMonth', {
+                              amount: sp.monthly_amount.toLocaleString(),
+                            })}
                           </p>
                         </div>
-                        <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium capitalize text-foreground">
-                          {sp.status}
+                        <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-foreground">
+                          {t(`sponsorships.status.${sp.status}`)}
                         </span>
                       </div>
 
                       {sp.status === 'active' && (
                         <div className="mt-3 flex items-center justify-between border-t border-border pt-3 text-xs">
                           <span className="text-muted-foreground">
-                            This month:{' '}
-                            <strong className="capitalize text-foreground">
-                              {sp.current_month_status ?? 'Unpaid'}
+                            {t('sponsorships.thisMonth')}{' '}
+                            <strong className="text-foreground">
+                              {sp.current_month_status
+                                ? t(
+                                    `sponsorships.status.${sp.current_month_status}`
+                                  )
+                                : t('sponsorships.unpaid')}
                             </strong>
                           </span>
                           <Button
@@ -191,7 +217,7 @@ export default function SponsorshipsPage() {
                             variant="outline"
                             onClick={() => setReportingFor(sp)}
                           >
-                            Report Payment
+                            {t('sponsorships.reportPayment')}
                           </Button>
                         </div>
                       )}
@@ -204,7 +230,7 @@ export default function SponsorshipsPage() {
             {myRequests.length > 0 && (
               <section>
                 <h2 className="text-lg font-semibold text-foreground">
-                  Your Suggested Cases
+                  {t('sponsorships.suggestedCases')}
                 </h2>
                 <div className="mt-3 space-y-2">
                   {myRequests.map(req => (
@@ -217,17 +243,22 @@ export default function SponsorshipsPage() {
                           {req.display_name}
                         </span>{' '}
                         <span className="text-xs text-muted-foreground">
-                          ({req.area} · ৳{req.monthly_target.toLocaleString()}
-                          /mo)
+                          ({req.area} ·{' '}
+                          {t('sponsorships.perMonth', {
+                            amount: req.monthly_target.toLocaleString(),
+                          })}
+                          )
                         </span>
                         {req.review_note && (
                           <p className="text-xs text-muted-foreground">
-                            Admin note: {req.review_note}
+                            {t('sponsorships.adminNote', {
+                              note: req.review_note,
+                            })}
                           </p>
                         )}
                       </div>
-                      <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium capitalize">
-                        {req.status.replace('_', ' ')}
+                      <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium">
+                        {t(`sponsorships.status.${req.status}`)}
                       </span>
                     </div>
                   ))}

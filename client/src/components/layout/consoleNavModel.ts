@@ -43,6 +43,10 @@ export const ADMIN_SECTIONS: NavLinkItem[] = [
   { href: '/admin', label: 'console.adminSections.overview' },
   { href: '/admin/campaigns', label: 'console.adminSections.campaigns' },
   { href: '/admin/sponsorships', label: 'console.adminSections.sponsorships' },
+  {
+    href: '/admin/registrations',
+    label: 'console.adminSections.registrations',
+  },
   { href: '/admin/org-requests', label: 'console.adminSections.orgRequests' },
   { href: '/admin/orgs', label: 'console.adminSections.orgs' },
   { href: '/admin/plans', label: 'console.adminSections.plans' },

@@ -80,6 +80,7 @@ describe('buildConsoleSections', () => {
       '/admin',
       '/admin/campaigns',
       '/admin/sponsorships',
+      '/admin/registrations',
       '/admin/org-requests',
       '/admin/orgs',
       '/admin/plans',

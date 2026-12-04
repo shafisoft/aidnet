@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import type { ElderlyGender, SubmitElderlyCaseRequestDto } from '@/types'
 
@@ -15,6 +16,7 @@ export function SuggestCaseDialog({
   onClose,
   onSubmit,
 }: SuggestCaseDialogProps) {
+  const { t } = useTranslation()
   const [displayName, setDisplayName] = useState('')
   const [age, setAge] = useState('')
   const [gender, setGender] = useState<ElderlyGender | ''>('')
@@ -66,31 +68,30 @@ export function SuggestCaseDialog({
         onClick={e => e.stopPropagation()}
       >
         <h2 className="text-lg font-semibold text-foreground">
-          Suggest an Elderly Case
+          {t('sponsorships.suggest.title')}
         </h2>
         <p className="mt-1 text-xs text-muted-foreground">
-          Share basic details. An admin will verify the case offline before
-          listing it publicly.
+          {t('sponsorships.suggest.subtitle')}
         </p>
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-3">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div className="sm:col-span-2">
               <label className="mb-1 block text-xs font-medium text-foreground">
-                Name *
+                {t('sponsorships.suggest.name')}
               </label>
               <input
                 type="text"
                 required
                 value={displayName}
                 onChange={e => setDisplayName(e.target.value)}
-                placeholder="e.g. Abdul Kadir"
+                placeholder={t('sponsorships.suggest.namePlaceholder')}
                 className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground"
               />
             </div>
             <div>
               <label className="mb-1 block text-xs font-medium text-foreground">
-                Age
+                {t('sponsorships.suggest.age')}
               </label>
               <input
                 type="number"
@@ -107,35 +108,37 @@ export function SuggestCaseDialog({
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div>
               <label className="mb-1 block text-xs font-medium text-foreground">
-                Gender
+                {t('sponsorships.suggest.gender')}
               </label>
               <select
                 value={gender}
                 onChange={e => setGender(e.target.value as ElderlyGender | '')}
                 className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground"
               >
-                <option value="">Select</option>
-                <option value="male">Male</option>
-                <option value="female">Female</option>
-                <option value="other">Other</option>
+                <option value="">{t('sponsorships.suggest.select')}</option>
+                <option value="male">{t('sponsorships.suggest.male')}</option>
+                <option value="female">
+                  {t('sponsorships.suggest.female')}
+                </option>
+                <option value="other">{t('sponsorships.suggest.other')}</option>
               </select>
             </div>
             <div>
               <label className="mb-1 block text-xs font-medium text-foreground">
-                Area / District *
+                {t('sponsorships.suggest.area')}
               </label>
               <input
                 type="text"
                 required
                 value={area}
                 onChange={e => setArea(e.target.value)}
-                placeholder="Mirpur, Dhaka"
+                placeholder={t('sponsorships.suggest.areaPlaceholder')}
                 className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground"
               />
             </div>
             <div>
               <label className="mb-1 block text-xs font-medium text-foreground">
-                Monthly need (BDT)
+                {t('sponsorships.suggest.monthlyNeed')}
               </label>
               <input
                 type="number"
@@ -150,7 +153,7 @@ export function SuggestCaseDialog({
 
           <div>
             <label className="mb-1 block text-xs font-medium text-foreground">
-              Contact phone (kept private for admin verification)
+              {t('sponsorships.suggest.phone')}
             </label>
             <input
               type="text"
@@ -163,14 +166,14 @@ export function SuggestCaseDialog({
 
           <div>
             <label className="mb-1 block text-xs font-medium text-foreground">
-              Short story &amp; monthly needs *
+              {t('sponsorships.suggest.story')}
             </label>
             <textarea
               rows={3}
               required
               value={story}
               onChange={e => setStory(e.target.value)}
-              placeholder="Briefly describe their situation and what the monthly allowance covers..."
+              placeholder={t('sponsorships.suggest.storyPlaceholder')}
               className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground"
             />
           </div>
@@ -179,10 +182,12 @@ export function SuggestCaseDialog({
 
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="outline" onClick={onClose}>
-              Cancel
+              {t('common.cancel')}
             </Button>
             <Button type="submit" disabled={submitting}>
-              {submitting ? 'Submitting...' : 'Submit for Review'}
+              {submitting
+                ? t('sponsorships.suggest.submitting')
+                : t('sponsorships.suggest.submit')}
             </Button>
           </div>
         </form>

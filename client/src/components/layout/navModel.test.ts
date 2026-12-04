@@ -17,7 +17,12 @@ describe('buildNavModel', () => {
       isSystemAdmin: false,
     })
 
-    expect(hrefs(model)).toEqual(['/campaigns', '/sponsorships', '/orgs'])
+    expect(hrefs(model)).toEqual([
+      '/campaigns',
+      '/sponsorships',
+      '/join',
+      '/orgs',
+    ])
     expect(model.organizationsMenu).toBeNull()
     expect(model.drawerGroups).toEqual([
       {
@@ -25,6 +30,7 @@ describe('buildNavModel', () => {
         links: [
           { href: '/campaigns', label: 'nav.campaigns' },
           { href: '/sponsorships', label: 'nav.sponsorships' },
+          { href: '/join', label: 'nav.join' },
           { href: '/orgs', label: 'nav.organizations' },
         ],
       },
@@ -41,6 +47,7 @@ describe('buildNavModel', () => {
     expect(hrefs(model)).toEqual([
       '/campaigns',
       '/sponsorships',
+      '/join',
       '/dashboard/campaigns/new',
       'organizations-menu',
       '/dashboard',
@@ -55,6 +62,7 @@ describe('buildNavModel', () => {
     expect(model.drawerGroups[0].links.map(l => l.href)).toEqual([
       '/campaigns',
       '/sponsorships',
+      '/join',
       '/dashboard/campaigns/new',
       '/manage/orgs',
       '/org/request',
@@ -75,6 +83,7 @@ describe('buildNavModel', () => {
       'organizations-menu',
       '/campaigns',
       '/sponsorships',
+      '/join',
     ])
     expect(model.organizationsMenu).toEqual({
       contextOrgName: 'Hope Foundation',
@@ -92,6 +101,7 @@ describe('buildNavModel', () => {
       '/manage/orgs',
       '/campaigns',
       '/sponsorships',
+      '/join',
     ])
   })
 
@@ -111,6 +121,7 @@ describe('buildNavModel', () => {
       'organizations-menu',
       '/campaigns',
       '/sponsorships',
+      '/join',
     ])
     expect(model.drawerGroups[0].links.map(l => l.href)).toEqual([
       '/dashboard',
@@ -118,6 +129,7 @@ describe('buildNavModel', () => {
       '/manage/orgs',
       '/campaigns',
       '/sponsorships',
+      '/join',
       '/admin',
     ])
   })
@@ -133,6 +145,7 @@ describe('buildNavModel', () => {
       '/campaigns',
       '/admin',
       '/sponsorships',
+      '/join',
       '/dashboard/campaigns/new',
       'organizations-menu',
       '/dashboard',
