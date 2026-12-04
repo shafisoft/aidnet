@@ -13,13 +13,10 @@ for (const [role, creds] of Object.entries(USERS)) {
       // Fresh context has no currentOrgId. Single-org accounts are
       // auto-selected by the OrganizationProvider (the select-screen is
       // skipped), so the org card may not be visible. Multi-org accounts
-      // see the select-screen with orgs rendered as buttons.
-      const card = page
-        .getByRole('button')
-        .filter({
-          has: page.getByRole('heading', { name: 'Demo Organization' }),
-        })
-        .first()
+      // see the select-screen where each active org's name is a Link
+      // (manage/orgs renders <Link><h2>{name}</h2></Link>), whose
+      // accessible name is the org name.
+      const card = page.getByRole('link', { name: 'Demo Organization' }).first()
       try {
         await expect(card).toBeVisible({ timeout: 5000 })
         await card.click()
