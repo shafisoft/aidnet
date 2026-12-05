@@ -1,5 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import i18n, { STORAGE_KEY, detectLanguage, persistLanguage } from './config'
+import i18n, {
+  STORAGE_KEY,
+  detectLanguage,
+  loadEnglish,
+  persistLanguage,
+} from './config'
 
 function setBrowserLanguage(language: string) {
   vi.stubGlobal('navigator', { ...navigator, language })
@@ -42,7 +47,7 @@ describe('i18n language detection', () => {
 describe('persistLanguage', () => {
   afterEach(async () => {
     window.localStorage.removeItem(STORAGE_KEY)
-    await i18n.changeLanguage('en')
+    await i18n.changeLanguage('bn')
     vi.restoreAllMocks()
   })
 
@@ -50,6 +55,13 @@ describe('persistLanguage', () => {
     await persistLanguage('bn')
     expect(window.localStorage.getItem(STORAGE_KEY)).toBe('bn')
     expect(i18n.language).toBe('bn')
+  })
+
+  it('loads the English bundle on demand before switching', async () => {
+    await loadEnglish()
+    await persistLanguage('en')
+    expect(i18n.language).toBe('en')
+    expect(i18n.t('campaigns.title')).toBe('Discover Campaigns')
   })
 
   it('resolves missing keys through the English fallback', async () => {

@@ -7,7 +7,7 @@ import { OrgGate } from '@/components/org/OrgGate'
 import { useRequireAuth } from '@/hooks/useAuth'
 import { useOrganization } from '@/hooks/useOrganization'
 import { PageHeader } from './PageHeader'
-import { NoOrgOnboarding } from './NoOrgOnboarding'
+import { PersonalHub } from './PersonalHub'
 
 /**
  * Page frame for org workspace routes: auth + console shell + org gate +
@@ -41,7 +41,7 @@ export function OrgConsolePage({
             {children}
           </div>
         ) : organizations.length === 0 ? (
-          <NoOrgOnboarding />
+          <PersonalHub />
         ) : null}
       </OrgGate>
     </ConsoleShell>

@@ -32,6 +32,19 @@ export default function Loading({
   )
 }
 
+/**
+ * Shape placeholder for content that is still loading. Always rendered at the
+ * final layout height so the real content never shifts the page (CLS).
+ */
+export function Skeleton({ className }: { className?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn('animate-pulse rounded bg-muted', className)}
+    />
+  )
+}
+
 interface LoadingSkeletonProps {
   className?: string
   count?: number

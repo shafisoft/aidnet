@@ -10,7 +10,7 @@ function hrefs(model: ReturnType<typeof buildNavModel>): string[] {
 }
 
 describe('buildNavModel', () => {
-  it('When anonymous, shows public discovery links and no menus', () => {
+  it('When anonymous, discovery groups first and the join CTA sits last', () => {
     const model = buildNavModel({
       user: null,
       currentOrg: null,
@@ -20,8 +20,8 @@ describe('buildNavModel', () => {
     expect(hrefs(model)).toEqual([
       '/campaigns',
       '/sponsorships',
-      '/join',
       '/orgs',
+      '/join',
     ])
     expect(model.organizationsMenu).toBeNull()
     expect(model.drawerGroups).toEqual([
@@ -30,8 +30,8 @@ describe('buildNavModel', () => {
         links: [
           { href: '/campaigns', label: 'nav.campaigns' },
           { href: '/sponsorships', label: 'nav.sponsorships' },
-          { href: '/join', label: 'nav.join' },
           { href: '/orgs', label: 'nav.organizations' },
+          { href: '/join', label: 'nav.join' },
         ],
       },
     ])
@@ -47,9 +47,9 @@ describe('buildNavModel', () => {
     expect(hrefs(model)).toEqual([
       '/campaigns',
       '/sponsorships',
+      'organizations-menu',
       '/join',
       '/dashboard/campaigns/new',
-      'organizations-menu',
       '/dashboard',
     ])
     expect(model.organizationsMenu).toEqual({
@@ -62,9 +62,9 @@ describe('buildNavModel', () => {
     expect(model.drawerGroups[0].links.map(l => l.href)).toEqual([
       '/campaigns',
       '/sponsorships',
+      '/orgs',
       '/join',
       '/dashboard/campaigns/new',
-      '/manage/orgs',
       '/org/request',
       '/dashboard',
     ])
@@ -134,21 +134,23 @@ describe('buildNavModel', () => {
     ])
   })
 
-  it('When system admin without org, the single Admin link still follows the first link', () => {
+  it('When system admin without org, the single Admin link trails the user-space links', () => {
     const model = buildNavModel({
       user: USER,
       currentOrg: null,
       isSystemAdmin: true,
     })
 
+    // Discovery stays contiguous — the admin entry point is a quiet
+    // utility link at the end, not a member of the discovery flow.
     expect(hrefs(model)).toEqual([
       '/campaigns',
-      '/admin',
       '/sponsorships',
+      'organizations-menu',
       '/join',
       '/dashboard/campaigns/new',
-      'organizations-menu',
       '/dashboard',
+      '/admin',
     ])
   })
 })

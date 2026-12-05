@@ -7,6 +7,7 @@ import { usePublicOrg } from '@/hooks/usePublicOrg'
 import { usePublicOrgs } from '@/hooks/usePublicOrgs'
 import { usePublicCampaigns } from '@/hooks/usePublicCampaigns'
 import { CampaignCard } from '@/components/campaign/CampaignCard'
+import { Skeleton } from '@/components/ui/loading'
 import { usePageTitle } from '@/hooks/usePageTitle'
 import { useTranslation } from 'react-i18next'
 import Link from 'next/link'
@@ -80,8 +81,23 @@ function OrgCampaignsPanel({
         </div>
 
         {loading && (
-          <div className="py-6 text-center text-muted-foreground">
-            {t('campaigns.loading')}
+          <div role="status" aria-live="polite" aria-busy="true">
+            <span className="sr-only">{t('campaigns.loading')}</span>
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {Array.from({ length: 3 }).map((_, index) => (
+                <div
+                  key={index}
+                  className="flex flex-col overflow-hidden rounded-lg bg-card shadow"
+                >
+                  <Skeleton className="h-40 w-full rounded-none" />
+                  <div className="flex flex-1 flex-col gap-2 p-4">
+                    <Skeleton className="h-5 w-3/4" />
+                    <Skeleton className="h-4 w-1/2" />
+                    <Skeleton className="mt-auto h-4 w-24" />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
@@ -185,6 +201,27 @@ function PublicOrgContent({ slug }: { slug: string }) {
   )
 }
 
+function OrgCardGridSkeleton({ label }: { label: string }) {
+  return (
+    <div role="status" aria-live="polite" aria-busy="true">
+      <span className="sr-only">{label}</span>
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 6 }).map((_, index) => (
+          <div
+            key={index}
+            className="flex flex-col rounded-lg bg-card p-6 shadow"
+          >
+            <Skeleton className="h-6 w-2/3" />
+            <Skeleton className="mt-2 h-4 w-full" />
+            <Skeleton className="mt-1 h-4 w-5/6" />
+            <Skeleton className="mt-6 h-4 w-24" />
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function OrgDirectory() {
   const { t } = useTranslation()
   const { orgs, loading, error } = usePublicOrgs()
@@ -203,11 +240,7 @@ function OrgDirectory() {
           </p>
         </header>
 
-        {loading && (
-          <div className="py-12 text-center" role="status" aria-live="polite">
-            <div className="text-muted-foreground">{t('common.loading')}</div>
-          </div>
-        )}
+        {loading && <OrgCardGridSkeleton label={t('common.loading')} />}
 
         {error && (
           <div className="py-12 text-center" role="alert">
@@ -277,9 +310,20 @@ export default function OrgsPage() {
   return (
     <Suspense
       fallback={
+        // This fallback IS the first paint of the export: the real header
+        // text below matches OrgDirectory's, so hydration only swaps the
+        // skeleton cards for org rows.
         <AppLayout>
-          <div className="py-12 text-center">
-            <div className="text-muted-foreground">{t('common.loading')}</div>
+          <div className="mx-auto max-w-5xl space-y-8">
+            <header className="space-y-2 text-center">
+              <h1 className="text-3xl font-bold text-foreground">
+                {t('orgDirectory.title')}
+              </h1>
+              <p className="mx-auto max-w-xl text-muted-foreground">
+                {t('orgDirectory.subtitle')}
+              </p>
+            </header>
+            <OrgCardGridSkeleton label={t('common.loading')} />
           </div>
         </AppLayout>
       }

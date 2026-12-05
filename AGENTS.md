@@ -204,24 +204,25 @@ so run e2e manually before merging UI changes.
   repo) — `donate` is already exposed. Client RPCs failing with
   `Invalid schema: donate` means exposure changed without the platform
   guard; take it there, do not PATCH by hand.
-- Frontend: static export deployed to GitHub Pages by
-  `.github/workflows/deploy.yml` (push to `main`, or manual dispatch). Requires
-  the repo secrets `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
-  The workflow auto-detects the deployment target each run via the Pages API:
-  project pages (`https://<owner>.github.io/<repo>/`) build with
-  `NEXT_PUBLIC_BASE_PATH=/<repo>` (Next bakes asset URLs at build time);
-  a configured custom domain or root site builds without a base path. Re-run
-  the deploy after adding or removing a custom domain. App-level absolute
-  URLs (e.g. auth `redirectTo`) must go through `getAppBasePath()`
-  (`client/src/lib/basePath.ts`), which infers the deployment base path from
-  the browser at runtime; never hardcode the sub-path in app code. Manual local equivalent:
+- Frontend: static export deployed to **Cloudflare Pages** (project `donate`,
+  production `https://aidnet.shafi.me`) by `.github/workflows/deploy-cloudflare.yml`
+  on every push to `main` (or manual dispatch). Requires the repo secrets
+  `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`,
+  `CLOUDFLARE_API_TOKEN` (Pages:Edit) and `CLOUDFLARE_ACCOUNT_ID`. The env is
+  baked at build time, so every deploy starts with a fresh `pnpm build` —
+  never reuse an `out/` built for another environment. GitHub Pages is
+  retired; do not add a Pages workflow. Manual local equivalent:
   ```sh
   cd client
-  NEXT_PUBLIC_BASE_PATH=/<repo> \
-  NEXT_PUBLIC_SUPABASE_URL=https://<ref>.supabase.co \
-  NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon-key> \
-  pnpm build   # ship client/out/
+  set -a; source .env.prod; set +a
+  pnpm build   # must be the last build before shipping client/out/
+  pnpm dlx wrangler@4 pages deploy out --project-name=donate --branch=main
+  # --branch=main promotes the upload to the production deployment;
+  # without it wrangler creates a preview alias only.
   ```
+  App-level absolute URLs (e.g. auth `redirectTo`) must go through
+  `getAppBasePath()` (`client/src/lib/basePath.ts`), which resolves the
+  deployment base path at runtime; never hardcode a sub-path in app code.
 - After any seed change, re-run `./supabase/seed-auth.sh` against the target.
 
 ---

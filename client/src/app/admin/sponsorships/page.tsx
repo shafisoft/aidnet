@@ -296,6 +296,19 @@ export default function AdminSponsorshipsPage() {
                   </span>
                 </div>
 
+                <div className="mt-2">
+                  {/* The public detail RPC passes any status for a system
+                      admin, so this always renders for the admin viewer. */}
+                  <a
+                    href={`/sponsorships/detail/?id=${encodeURIComponent(c.id)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-sm text-primary hover:underline"
+                  >
+                    {t('admin.viewPublic')}
+                  </a>
+                </div>
+
                 {c.sponsors.length > 0 && (
                   <div className="mt-3 space-y-1.5 border-t border-border pt-3">
                     <p className="text-xs font-medium text-muted-foreground">

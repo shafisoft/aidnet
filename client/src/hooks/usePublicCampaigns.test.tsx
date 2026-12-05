@@ -3,6 +3,7 @@ import { renderHook, waitFor } from '@testing-library/react'
 
 import { usePublicCampaigns } from './usePublicCampaigns'
 import { aPublicCampaignSummary } from '@/testing/fixtures'
+import { cacheKey, writeListCache } from '@/lib/listCache'
 
 const mockGetMany = vi.hoisted(() => vi.fn())
 
@@ -19,6 +20,7 @@ function setup(filters?: Parameters<typeof usePublicCampaigns>[0]) {
 describe('usePublicCampaigns', () => {
   beforeEach(() => {
     vi.resetAllMocks()
+    window.localStorage.clear()
     mockGetMany.mockResolvedValue({ data: [], error: null })
   })
 
@@ -120,5 +122,29 @@ describe('usePublicCampaigns', () => {
     await waitFor(() => expect(result.current.loading).toBe(false))
     expect(result.current.error).toBe('rpc down')
     expect(result.current.campaigns).toEqual([])
+  })
+
+  it('When the list was cached, paints it before the RPC resolves', async () => {
+    const cached = [aPublicCampaignSummary({ id: 'cached' })]
+    writeListCache(cacheKey('publicCampaigns', 'all', null, null), cached)
+    mockGetMany.mockReturnValue(new Promise(() => {}))
+
+    const { result } = setup({})
+
+    await waitFor(() => expect(result.current.campaigns).toEqual(cached))
+    expect(result.current.loading).toBe(false)
+  })
+
+  it('When the list was cached and the refresh fails, keeps the readable rows', async () => {
+    const cached = [aPublicCampaignSummary({ id: 'cached' })]
+    writeListCache(cacheKey('publicCampaigns', 'all', null, null), cached)
+    mockGetMany.mockResolvedValue({ data: null, error: 'rpc down' })
+
+    const { result } = setup({})
+
+    await waitFor(() => expect(result.current.loading).toBe(false))
+    expect(result.current.campaigns).toEqual(cached)
+    // Content is on screen, so the transient failure is not surfaced.
+    expect(result.current.error).toBeNull()
   })
 })

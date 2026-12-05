@@ -1,13 +1,14 @@
 /** @type {import('next').NextConfig} */
-// GitHub Pages project sites serve the export under /<repo>. CI sets
-// NEXT_PUBLIC_BASE_PATH accordingly; local dev/export stays at the root.
+// Production (Cloudflare Pages, https://aidnet.shafi.me) serves the export at
+// the root, so basePath stays unset. The escape hatch remains for sub-path
+// hosting; set NEXT_PUBLIC_BASE_PATH (e.g. /aidnet) for such a deployment.
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH
 
 const nextConfig = {
   // Enable static export
   output: 'export',
 
-  // Sub-path hosting (GitHub Pages project sites)
+  // Optional sub-path hosting (production is root-hosted)
   ...(basePath ? { basePath } : {}),
 
   // Disable server-side features

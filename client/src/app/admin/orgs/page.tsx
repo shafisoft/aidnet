@@ -163,34 +163,44 @@ export default function AdminOrgsPage() {
                         </span>
                       </td>
                       <td className="whitespace-nowrap px-6 py-4">
-                        <button
-                          onClick={() => {
-                            // Suspending hides the org's public campaigns
-                            // immediately — worth one confirmation. Reactivating
-                            // is recovery, so it stays one click.
-                            if (
-                              !isSuspended &&
-                              !window.confirm(
-                                t('admin.suspendConfirm', { name: org.name })
+                        <div className="flex items-center gap-3">
+                          <a
+                            href={`/orgs?slug=${encodeURIComponent(org.slug)}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-sm text-primary hover:underline"
+                          >
+                            {t('admin.viewPublic')}
+                          </a>
+                          <button
+                            onClick={() => {
+                              // Suspending hides the org's public campaigns
+                              // immediately — worth one confirmation. Reactivating
+                              // is recovery, so it stays one click.
+                              if (
+                                !isSuspended &&
+                                !window.confirm(
+                                  t('admin.suspendConfirm', { name: org.name })
+                                )
                               )
-                            )
-                              return
-                            void handleSetStatus(
-                              org.id,
-                              isSuspended ? 'active' : 'suspended'
-                            )
-                          }}
-                          disabled={actionLoading}
-                          className={`rounded-md px-3 py-2 text-xs font-medium text-white ${
-                            isSuspended
-                              ? 'bg-primary hover:bg-primary/90'
-                              : 'bg-destructive hover:bg-destructive/90'
-                          } disabled:opacity-50`}
-                        >
-                          {isSuspended
-                            ? t('admin.activate')
-                            : t('admin.suspend')}
-                        </button>
+                                return
+                              void handleSetStatus(
+                                org.id,
+                                isSuspended ? 'active' : 'suspended'
+                              )
+                            }}
+                            disabled={actionLoading}
+                            className={`rounded-md px-3 py-2 text-xs font-medium text-white ${
+                              isSuspended
+                                ? 'bg-primary hover:bg-primary/90'
+                                : 'bg-destructive hover:bg-destructive/90'
+                            } disabled:opacity-50`}
+                          >
+                            {isSuspended
+                              ? t('admin.activate')
+                              : t('admin.suspend')}
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   )

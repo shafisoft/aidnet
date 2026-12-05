@@ -178,12 +178,14 @@ function AdminCampaignsContent() {
                   </p>
                 </div>
                 <div className="flex flex-none items-center gap-3">
-                  <Link
+                  <a
                     href={`/campaigns/detail/?slug=${encodeURIComponent(c.slug)}`}
+                    target="_blank"
+                    rel="noreferrer"
                     className="text-sm text-primary hover:underline"
                   >
                     {t('admin.viewPublic')}
-                  </Link>
+                  </a>
                   {c.status !== 'rejected' && c.status !== 'closed' && (
                     <button
                       type="button"
@@ -216,12 +218,14 @@ function AdminCampaignsContent() {
                     <span className="rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive">
                       {t(`admin.abuseReason.${r.reason}`)}
                     </span>
-                    <Link
+                    <a
                       href={`/campaigns/detail/?slug=${encodeURIComponent(r.campaign_slug)}`}
+                      target="_blank"
+                      rel="noreferrer"
                       className="font-medium text-primary hover:underline"
                     >
                       {r.campaign_title}
-                    </Link>
+                    </a>
                   </div>
                   {r.details && (
                     <p className="whitespace-pre-line text-sm text-muted-foreground">
