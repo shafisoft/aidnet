@@ -23,7 +23,10 @@ export function ElderlyCaseCard({ item }: ElderlyCaseCardProps) {
       className="group flex flex-col justify-between rounded-xl border border-border bg-card p-5 shadow-sm transition hover:border-primary/40 hover:shadow-md"
     >
       <div>
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+        {/* Wrap instead of forcing a row: at 4-column widths the Bangla
+            badges alone are ~210px, so a non-wrapping row squeezes the name
+            into a sliver. Badges drop below the name only when they must. */}
+        <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
             <h3 className="text-lg font-semibold text-foreground group-hover:text-primary">
               {item.display_name}
