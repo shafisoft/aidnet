@@ -23,15 +23,15 @@ export function ElderlyCaseCard({ item }: ElderlyCaseCardProps) {
       className="group flex flex-col justify-between rounded-xl border border-border bg-card p-5 shadow-sm transition hover:border-primary/40 hover:shadow-md"
     >
       <div>
-        <div className="flex items-start justify-between gap-2">
-          <div>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0">
             <h3 className="text-lg font-semibold text-foreground group-hover:text-primary">
               {item.display_name}
               {item.age ? `, ${item.age}` : ''}
             </h3>
             <p className="text-xs text-muted-foreground">{item.area}</p>
           </div>
-          <div className="flex shrink-0 flex-wrap justify-end gap-1.5">
+          <div className="flex flex-wrap gap-1.5 sm:shrink-0 sm:justify-end">
             {item.is_zakat_eligible && (
               <span className="rounded-full bg-success/15 px-2.5 py-0.5 text-xs font-medium text-success">
                 {t('sponsorships.zakatEligible')}
