@@ -1,0 +1,66 @@
+name: Deploy to Cloudflare Pages
+
+# Production is https://aidnet.shafi.me (Cloudflare Pages project `donate`).
+# Merging to main rebuilds the static export and deploys it as the production
+# deployment; workflow_dispatch re-ships the current main.
+#
+# Required repo secrets:
+#   NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY  (baked at build)
+#   CLOUDFLARE_API_TOKEN   (Pages:Edit for the account)
+#   CLOUDFLARE_ACCOUNT_ID
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Build · Cloudflare Pages deploy
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: client/package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: client/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify deployment secrets
+        run: |
+          missing=0
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::CLOUDFLARE_API_TOKEN secret is missing"; missing=1; }
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || { echo "::error::CLOUDFLARE_ACCOUNT_ID secret is missing"; missing=1; }
+          [ -n "$NEXT_PUBLIC_SUPABASE_URL" ] || { echo "::error::NEXT_PUBLIC_SUPABASE_URL secret is missing"; missing=1; }
+          [ -n "$NEXT_PUBLIC_SUPABASE_ANON_KEY" ] || { echo "::error::NEXT_PUBLIC_SUPABASE_ANON_KEY secret is missing"; missing=1; }
+          exit "$missing"
+
+      - name: Build static export
+        run: pnpm build
+
+      - name: Deploy to Cloudflare Pages
+        # --branch=main is what promotes the upload to the production
+        # deployment; without it wrangler creates a preview alias instead.
+        run: pnpm dlx wrangler@4 pages deploy out --project-name=donate --branch=main
