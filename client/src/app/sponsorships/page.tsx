@@ -11,8 +11,10 @@ import { ReportAllowanceDialog } from '@/components/sponsorship/ReportAllowanceD
 import { useAuth } from '@/hooks/useAuth'
 import { usePageTitle } from '@/hooks/usePageTitle'
 import { elderlyService } from '@/services/ElderlyService'
+import { registrationService } from '@/services/RegistrationService'
 import type {
   MyElderlyCaseRequest,
+  MyRegistration,
   MySponsorship,
   PublicElderlyCaseSummary,
   ReportAllowancePaymentDto,
@@ -29,6 +31,7 @@ export default function SponsorshipsPage() {
   const [cases, setCases] = useState<PublicElderlyCaseSummary[]>([])
   const [mySponsorships, setMySponsorships] = useState<MySponsorship[]>([])
   const [myRequests, setMyRequests] = useState<MyElderlyCaseRequest[]>([])
+  const [registrations, setRegistrations] = useState<MyRegistration[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [suggestOpen, setSuggestOpen] = useState(false)
@@ -42,12 +45,14 @@ export default function SponsorshipsPage() {
     else setCases(pubRes.data ?? [])
 
     if (user) {
-      const [spRes, reqRes] = await Promise.all([
+      const [spRes, reqRes, regRes] = await Promise.all([
         elderlyService.getMySponsorships(),
         elderlyService.getMyCaseRequests(),
+        registrationService.getMyRegistrations(),
       ])
       if (!spRes.error) setMySponsorships(spRes.data ?? [])
       if (!reqRes.error) setMyRequests(reqRes.data ?? [])
+      if (!regRes.error) setRegistrations(regRes.data ?? [])
     }
     setLoading(false)
   }, [user])
@@ -65,6 +70,12 @@ export default function SponsorshipsPage() {
     setTab('mine')
     return null
   }
+
+  // Enlisting an elderly case is volunteer work: the button appears only
+  // for approved volunteers — the DB enforces the same rule server-side.
+  const isApprovedVolunteer = registrations.some(
+    r => r.kind === 'volunteer' && r.status === 'approved'
+  )
 
   const handleReportPayment = async (
     dto: ReportAllowancePaymentDto
@@ -94,9 +105,11 @@ export default function SponsorshipsPage() {
                   {t('sponsorships.helpInPerson')}
                 </Button>
               </Link>
-              <Button onClick={() => setSuggestOpen(true)}>
-                {t('sponsorships.suggestCase')}
-              </Button>
+              {isApprovedVolunteer && (
+                <Button onClick={() => setSuggestOpen(true)}>
+                  {t('sponsorships.suggestCase')}
+                </Button>
+              )}
             </div>
           ) : (
             <div className="flex gap-2">

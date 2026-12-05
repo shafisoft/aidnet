@@ -35,12 +35,16 @@ export const ROUTE_ACCESS: AccessRule[] = [
   // Auth flows are public (they manage their own signed-in state)
   { prefix: '/auth/', level: 'public' },
 
-  // Public campaign, sponsorship & org browsing
+  // Public campaign & org browsing (sponsorships browse is public; the
+  // enlist form inside it is gated to approved volunteers)
   { exact: '/campaigns', level: 'public' },
   { prefix: '/campaigns/detail', level: 'public' },
   { exact: '/sponsorships', level: 'public' },
   { prefix: '/sponsorships/detail', level: 'public' },
-  { exact: '/join', level: 'public' },
+  // Join = sign in: opt-in forms (donor/volunteer) are account-linked so
+  // approvals become assignable. The RouteAccessGuard sends anon visitors
+  // to the login page.
+  { exact: '/join', level: 'authenticated' },
   { exact: '/orgs', level: 'public' },
   { exact: '/orgs/public', level: 'public' }, // legacy shim → /orgs
 

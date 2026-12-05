@@ -22,6 +22,32 @@ test.describe('Dashboard', () => {
     await expect(page).toHaveURL(/\/auth\/login/)
   })
 
+  test.describe('org-less user (personal hub)', () => {
+    test.use({ storageState: 'tests/e2e/.auth/individual.json' })
+
+    test('When org-less user opens dashboard, personal hub shows without org buttons', async ({
+      page,
+    }) => {
+      await gotoStable(page, '/dashboard/')
+
+      await expect(
+        page.getByRole('heading', { name: 'What would you like to do?' })
+      ).toBeVisible()
+      await expect(
+        page.getByRole('link', { name: /Donate Support a live campaign/ })
+      ).toBeVisible()
+      await expect(
+        page.getByRole('link', { name: /Volunteer Verify cases/ })
+      ).toBeVisible()
+      await expect(
+        page.getByRole('link', { name: /Start fundraising/ })
+      ).toBeVisible()
+      await expect(
+        page.getByRole('link', { name: 'Register a new organization' })
+      ).toHaveCount(0)
+    })
+  })
+
   test('When authenticated, the overview leads with stats and the attention queue', async ({
     page,
   }) => {
