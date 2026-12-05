@@ -46,13 +46,15 @@ export function buildNavModel(input: NavModelInput): NavModel {
 
   // Anonymous visitors: discovery is their only job — Campaigns and the
   // public org directory (DESIGN.md — Dashboard stays hidden and guarded).
+  // Discovery groups first; the participation CTA sits last, closest to
+  // the sign-in/sign-up buttons.
   if (!user) {
     return {
       items: [
         { kind: 'link', href: '/campaigns', label: 'nav.campaigns' },
         { kind: 'link', href: '/sponsorships', label: 'nav.sponsorships' },
-        { kind: 'link', href: '/join', label: 'nav.join' },
         { kind: 'link', href: '/orgs', label: 'nav.organizations' },
+        { kind: 'link', href: '/join', label: 'nav.join' },
       ],
       organizationsMenu: null,
       drawerGroups: [
@@ -61,8 +63,8 @@ export function buildNavModel(input: NavModelInput): NavModel {
           links: [
             { href: '/campaigns', label: 'nav.campaigns' },
             { href: '/sponsorships', label: 'nav.sponsorships' },
-            { href: '/join', label: 'nav.join' },
             { href: '/orgs', label: 'nav.organizations' },
+            { href: '/join', label: 'nav.join' },
           ],
         },
       ],
@@ -76,16 +78,16 @@ export function buildNavModel(input: NavModelInput): NavModel {
     return {
       items: [
         { kind: 'link', href: '/campaigns', label: 'nav.campaigns' },
-        ...(isSystemAdmin ? [{ kind: 'link' as const, ...ADMIN_LINK }] : []),
         { kind: 'link', href: '/sponsorships', label: 'nav.sponsorships' },
+        { kind: 'organizations-menu' },
         { kind: 'link', href: '/join', label: 'nav.join' },
         {
           kind: 'link',
           href: '/dashboard/campaigns/new',
           label: 'nav.startCampaign',
         },
-        { kind: 'organizations-menu' },
         { kind: 'link', href: '/dashboard', label: 'nav.dashboard' },
+        ...(isSystemAdmin ? [{ kind: 'link' as const, ...ADMIN_LINK }] : []),
       ],
       organizationsMenu: {
         contextOrgName: null,
@@ -100,9 +102,9 @@ export function buildNavModel(input: NavModelInput): NavModel {
           links: [
             { href: '/campaigns', label: 'nav.campaigns' },
             { href: '/sponsorships', label: 'nav.sponsorships' },
+            { href: '/orgs', label: 'nav.organizations' },
             { href: '/join', label: 'nav.join' },
             { href: '/dashboard/campaigns/new', label: 'nav.startCampaign' },
-            { href: '/manage/orgs', label: 'nav.organizations' },
             { href: '/org/request', label: 'nav.requestOrg' },
             { href: '/dashboard', label: 'nav.dashboard' },
             ...(isSystemAdmin ? [ADMIN_LINK] : []),
