@@ -1,6 +1,6 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import i18n from '@/i18n/config'
+import i18n, { loadEnglish } from '@/i18n/config'
 import { RouteAccessGuard } from './RouteAccessGuard'
 
 const push = vi.fn()
@@ -43,7 +43,9 @@ const renderGuard = () =>
 describe('RouteAccessGuard', () => {
   beforeEach(async () => {
     // i18n boots in Bangla for hydration parity; the provider applies the
-    // user's language after mount. Pin English so text assertions match.
+    // user's language after mount. English ships as a lazy chunk, so load it
+    // before pinning the language and asserting on its text.
+    await loadEnglish()
     await i18n.changeLanguage('en')
     push.mockClear()
     mockAuth = { user: null, loading: false }

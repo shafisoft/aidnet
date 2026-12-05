@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { useAuth } from '@/hooks/useAuth'
 import { usePublicCampaigns } from '@/hooks/usePublicCampaigns'
 import { CampaignCard } from '@/components/campaign/CampaignCard'
+import { CampaignGridSkeleton } from '@/components/campaign/CampaignCardSkeleton'
 import { Button } from '@/components/ui/button'
 import { Nav } from '@/components/layout/Nav'
 import { Footer } from '@/components/layout/Footer'
@@ -16,15 +17,7 @@ function LandingCampaigns() {
   const { campaigns, loading } = usePublicCampaigns({ limit: 12 })
 
   if (loading) {
-    return (
-      <div
-        className="py-8 text-center text-muted-foreground"
-        role="status"
-        aria-live="polite"
-      >
-        {t('home.loadingCampaigns')}
-      </div>
-    )
+    return <CampaignGridSkeleton count={4} label={t('home.loadingCampaigns')} />
   }
 
   if (!campaigns.length) {
@@ -126,22 +119,11 @@ function ForOrganizations() {
 export default function HomePage() {
   const { t } = useTranslation()
   usePageTitle(t('titles.home'))
-  const { user, loading } = useAuth()
-
-  if (loading) {
-    return (
-      <div
-        className="flex min-h-screen items-center justify-center"
-        role="status"
-        aria-live="polite"
-      >
-        <div className="text-center">
-          <div className="mx-auto h-12 w-12 animate-spin rounded-full border-b-2 border-foreground"></div>
-          <p className="mt-4 text-muted-foreground">{t('common.loading')}</p>
-        </div>
-      </div>
-    )
-  }
+  // Never gate the landing on the session: the baked HTML must carry the
+  // hero and sections so the page paints before any JS runs. Until
+  // getSession resolves `user` is null (same as the prerender), so the anon
+  // CTA hydrates without a mismatch and simply swaps for signed-in visitors.
+  const { user } = useAuth()
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/5 to-primary/10">

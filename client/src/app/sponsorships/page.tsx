@@ -1,10 +1,11 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useTranslation } from 'react-i18next'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/loading'
 import { ElderlyCaseCard } from '@/components/sponsorship/ElderlyCaseCard'
 import { SuggestCaseDialog } from '@/components/sponsorship/SuggestCaseDialog'
 import { ReportAllowanceDialog } from '@/components/sponsorship/ReportAllowanceDialog'
@@ -12,6 +13,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { usePageTitle } from '@/hooks/usePageTitle'
 import { elderlyService } from '@/services/ElderlyService'
 import { registrationService } from '@/services/RegistrationService'
+import { cacheKey, readListCache, writeListCache } from '@/lib/listCache'
 import type {
   MyElderlyCaseRequest,
   MyRegistration,
@@ -22,6 +24,36 @@ import type {
 } from '@/types'
 
 type Tab = 'browse' | 'mine'
+
+const PUBLIC_CASES_KEY = cacheKey('publicElderlyCases')
+
+function CaseGridSkeleton({ label }: { label: string }) {
+  return (
+    <div className="mt-6" role="status" aria-live="polite" aria-busy="true">
+      <span className="sr-only">{label}</span>
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 6 }).map((_, index) => (
+          <div
+            key={index}
+            className="flex flex-col justify-between rounded-xl border border-border bg-card p-5 shadow-sm"
+          >
+            <div>
+              <Skeleton className="h-6 w-1/2" />
+              <Skeleton className="mt-1 h-3 w-1/3" />
+              <Skeleton className="mt-3 h-4 w-full" />
+              <Skeleton className="mt-1 h-4 w-5/6" />
+            </div>
+            <div className="mt-5 space-y-2 border-t border-border pt-3">
+              <Skeleton className="h-4 w-2/3" />
+              <Skeleton className="h-2 w-full" />
+              <Skeleton className="h-3 w-1/2" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 export default function SponsorshipsPage() {
   const { t } = useTranslation()
@@ -37,12 +69,34 @@ export default function SponsorshipsPage() {
   const [suggestOpen, setSuggestOpen] = useState(false)
   const [reportingFor, setReportingFor] = useState<MySponsorship | null>(null)
 
+  // A readable list is on screen (cache or RPC) — refreshes stay silent.
+  const shownRef = useRef(false)
+
+  // Seed from the last successful fetch; runs in an effect so the first
+  // client render still matches the baked HTML. The RPC always revalidates.
+  useEffect(() => {
+    const cached =
+      readListCache<PublicElderlyCaseSummary>(PUBLIC_CASES_KEY) ?? []
+    if (cached.length === 0) return
+    shownRef.current = true
+    setCases(cached)
+    setLoading(false)
+  }, [])
+
   const loadData = useCallback(async () => {
-    setLoading(true)
+    if (!shownRef.current) setLoading(true)
     setError(null)
     const pubRes = await elderlyService.getPublicCases()
-    if (pubRes.error) setError(pubRes.error)
-    else setCases(pubRes.data ?? [])
+    if (pubRes.error) {
+      // A transient failure must not blank a readable list; only surface the
+      // error when there is nothing else to show.
+      if (!shownRef.current) setError(pubRes.error)
+    } else {
+      const rows = pubRes.data ?? []
+      shownRef.current = rows.length > 0
+      setCases(rows)
+      writeListCache(PUBLIC_CASES_KEY, rows)
+    }
 
     if (user) {
       const [spRes, reqRes, regRes] = await Promise.all([
@@ -161,9 +215,7 @@ export default function SponsorshipsPage() {
         )}
 
         {loading ? (
-          <p className="mt-10 text-center text-sm text-muted-foreground">
-            {t('common.loading')}
-          </p>
+          <CaseGridSkeleton label={t('common.loading')} />
         ) : tab === 'browse' ? (
           cases.length === 0 ? (
             <div className="mt-10 rounded-xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
