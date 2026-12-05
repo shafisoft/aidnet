@@ -228,7 +228,8 @@
     "error": "We couldn't load campaigns right now. Please try again.",
     "zakatHint": "The organization running the campaign determines and declares whether it is zakat-eligible.",
     "emptyZakat": "No zakat-eligible campaigns found.",
-    "emptyOrg": "No campaigns found for this organization."
+    "emptyOrg": "No campaigns found for this organization.",
+    "viewAll": "View all →"
   },
   "sponsorships": {
     "heading": "Together, a Month of Care",
